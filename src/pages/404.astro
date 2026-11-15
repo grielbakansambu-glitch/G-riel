@@ -1,0 +1,204 @@
+---
+// Tokens et styles de base du site, lus en texte brut et injectés dans cette page uniquement.
+// (Importer global.css comme feuille de style modifierait l'empaquetage CSS des accueils validés.)
+import tokensCss from "../styles/tokens.css?raw";
+import globalCss from "../styles/global.css?raw";
+
+const baseCss = `${tokensCss}\n${globalCss.replace(/@import\s+[^;]+;/g, "")}`;
+
+/*
+ * Page 404 — G-RIEL IT Garden V2
+ *
+ * Cloudflare Pages sert `404.html` pour toute route inexistante. Cette page est
+ * volontairement autonome (sans Header ni Footer) : le même fichier doit pouvoir
+ * s'afficher sous /fr/… comme sous /en/…, et le Header actuel est rédigé selon
+ * `Astro.currentLocale`, indisponible ici.
+ *
+ * Langue : les deux versions sont présentes dans le HTML (sans JavaScript, elles
+ * sont affichées l'une sous l'autre). Un court script synchrone choisit la langue
+ * à partir de l'adresse demandée (/en/… → anglais, /fr/… → français), sinon à
+ * partir de la langue du navigateur, puis masque l'autre version.
+ *
+ * Aucun lien vers une page qui n'existe pas encore : seuls les accueils FR/EN.
+ */
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#012448" />
+    <meta name="generator" content={Astro.generator} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+
+    <title>Erreur 404 — Page introuvable | G-RIEL IT Garden</title>
+
+    <style is:inline set:html={baseCss}></style>
+
+    <!-- CSS propre à la 404, en <style is:inline> : il n'entre pas dans le traitement CSS d'Astro,
+         donc n'est jamais injecté dans le <head> des autres pages. -->
+    <style is:inline>
+      /* Sélection de la langue (appliquée par le script synchrone du <head>). */
+      html[data-active-lang="fr"] .nf-lang[data-lang="en"],
+      html[data-active-lang="en"] .nf-lang[data-lang="fr"] {
+        display: none;
+      }
+
+      .nf-page {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: clamp(1.25rem, 5vw, 3rem);
+        background: var(--color-surface-subtle);
+      }
+
+      .nf-panel {
+        position: relative;
+        width: 100%;
+        max-width: 40rem;
+        padding: clamp(1.75rem, 5vw, 3rem);
+        background: var(--color-surface-base);
+        border: 1px solid var(--color-border-default);
+        border-top: 4px solid var(--color-brand-gold);
+        border-radius: 12px;
+      }
+
+      .nf-code {
+        margin-bottom: 1.25rem;
+        color: var(--color-border-strong);
+        font-size: clamp(3.5rem, 12vw, 5.5rem);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.04em;
+      }
+
+      .nf-lang + .nf-lang {
+        margin-top: 2.5rem;
+        padding-top: 2.5rem;
+        border-top: 1px solid var(--color-border-subtle);
+      }
+
+      .nf-eyebrow {
+        margin-bottom: 0.5rem;
+        color: var(--color-brand-blue);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .nf-lang h1 {
+        margin-bottom: 1rem;
+        color: var(--color-brand-navy);
+        font-size: clamp(1.75rem, 5vw, 2.5rem);
+      }
+
+      .nf-text {
+        max-width: 34rem;
+        margin-bottom: 1rem;
+        font-size: 1.0625rem;
+        line-height: 1.65;
+      }
+
+      .nf-path {
+        margin-bottom: 1.75rem;
+        font-size: 0.9rem;
+        color: var(--color-text-muted);
+      }
+
+      .nf-path code {
+        padding: 0.1rem 0.4rem;
+        overflow-wrap: anywhere;
+        background: var(--color-surface-muted);
+        border: 1px solid var(--color-border-subtle);
+        border-radius: 4px;
+        color: var(--color-text-primary);
+        font-size: 0.85em;
+      }
+
+      .nf-button {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+        padding: 0.65rem 1.4rem;
+        background: var(--color-brand-navy);
+        border: 1px solid var(--color-brand-navy);
+        border-radius: 10px;
+        color: var(--color-text-on-brand);
+        font-size: 0.95rem;
+        font-weight: 600;
+        transition: background-color 0.15s ease;
+      }
+
+      .nf-button:hover {
+        background: var(--color-brand-blue);
+        color: var(--color-text-on-brand);
+      }
+    </style>
+
+    <script is:inline>
+      (function () {
+        var path = window.location.pathname || "/";
+        var lang;
+        if (/^\/en(\/|$)/.test(path)) lang = "en";
+        else if (/^\/fr(\/|$)/.test(path)) lang = "fr";
+        else lang = /^en/i.test(navigator.language || "") ? "en" : "fr";
+
+        var root = document.documentElement;
+        root.setAttribute("lang", lang);
+        root.setAttribute("data-active-lang", lang);
+        document.title =
+          lang === "en"
+            ? "Error 404 — Page not found | G-RIEL IT Garden"
+            : "Erreur 404 — Page introuvable | G-RIEL IT Garden";
+
+        document.addEventListener("DOMContentLoaded", function () {
+          var targets = document.querySelectorAll("[data-requested-path]");
+          for (var i = 0; i < targets.length; i++) {
+            targets[i].textContent = path;
+          }
+        });
+      })();
+    </script>
+  </head>
+
+  <body>
+    <main class="nf-page">
+      <div class="nf-panel">
+        <div class="nf-code" aria-hidden="true">404</div>
+
+        <section class="nf-lang" data-lang="fr" lang="fr">
+          <p class="nf-eyebrow">Erreur 404</p>
+          <h1>Page introuvable</h1>
+          <p class="nf-text">
+            L’adresse demandée n’existe pas dans le G-RIEL IT Garden, ou son
+            contenu n’a pas encore été publié dans cette nouvelle version.
+          </p>
+          <p class="nf-path">
+            Adresse demandée : <code data-requested-path></code>
+          </p>
+          <a class="nf-button" href="/fr/">Retour à l’accueil</a>
+        </section>
+
+        <section class="nf-lang" data-lang="en" lang="en">
+          <p class="nf-eyebrow">Error 404</p>
+          <h1>Page not found</h1>
+          <p class="nf-text">
+            The requested address does not exist in the G-RIEL IT Garden, or its
+            content has not yet been published in this new version.
+          </p>
+          <p class="nf-path">
+            Requested address: <code data-requested-path></code>
+          </p>
+          <a class="nf-button" href="/en/">Back to the home page</a>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

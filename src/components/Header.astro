@@ -1,6 +1,9 @@
 ---
+import { getLanguageSwitchHref } from "../i18n/utils";
 const locale = Astro.currentLocale ?? "fr";
 const isEnglish = locale === "en";
+const frHref = getLanguageSwitchHref(Astro.url.pathname, "fr");
+const enHref = getLanguageSwitchHref(Astro.url.pathname, "en");
 
 const navItems = [
   {
@@ -69,7 +72,7 @@ const navItems = [
       <!-- LANGUAGE SWITCHER -->
       <nav class="language-switcher" aria-label={isEnglish ? "Language selection" : "Choix de la langue"}>
         <a
-          href="/fr/"
+          href={frHref}
           lang="fr"
           class:list={{ active: locale === "fr" }}
           aria-current={locale === "fr" ? "page" : undefined}
@@ -80,7 +83,7 @@ const navItems = [
         <span aria-hidden="true" class="lang-separator">|</span>
 
         <a
-          href="/en/"
+          href={enHref}
           lang="en"
           class:list={{ active: locale === "en" }}
           aria-current={locale === "en" ? "page" : undefined}
