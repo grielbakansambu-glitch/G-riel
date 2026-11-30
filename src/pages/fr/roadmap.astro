@@ -1,0 +1,9 @@
+---
+// Page migrée depuis la V1 : roadmap.html
+import DocLayout from "../../layouts/DocLayout.astro";
+import content from "../../data/pages/fr/roadmap.html?raw";
+---
+
+<DocLayout title={"Feuille de route — G-RIEL IT Garden"} description={"Feuille de route — G-RIEL IT Garden, Digital Garden de Gabriel Bakansambu."} lang="fr">
+  <Fragment set:html={content} />
+</DocLayout>

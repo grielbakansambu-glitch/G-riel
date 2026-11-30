@@ -1,0 +1,9 @@
+---
+// Page migrée depuis la V1 : projects.html
+import DocLayout from "../../layouts/DocLayout.astro";
+import content from "../../data/pages/fr/projects.html?raw";
+---
+
+<DocLayout title={"Projets — G-RIEL IT Garden"} description={"Projets — G-RIEL IT Garden, Digital Garden de Gabriel Bakansambu."} lang="fr">
+  <Fragment set:html={content} />
+</DocLayout>

@@ -1,0 +1,1198 @@
+<section
+    class="documentation-hero"
+    aria-labelledby="documentation-title"
+  >
+    <div class="documentation-hero-logo">
+      <img
+        src="/assets/images/logo.png"
+        alt="Logo G-RIEL"
+        class="documentation-logo"
+      >
+    </div>
+
+    <div class="documentation-hero-content">
+      <p class="documentation-kicker">Documentation technique</p>
+
+      <h1 id="documentation-title">
+        Comprendre le jardin
+      </h1>
+
+      <p class="documentation-lead">
+        Cette page présente la structure, les composants, les choix techniques
+        et les mécanismes qui font fonctionner G-RIEL IT Garden.
+      </p>
+    </div>
+
+    <figure class="documentation-hero-image">
+      <img
+        src="/assets/images/banner-doc.jpg"
+        alt="Illustration de la documentation technique de G-RIEL IT Garden"
+        loading="eager"
+      >
+    </figure>
+  </section>
+
+  <section
+    class="documentation-section documentation-introduction"
+    aria-labelledby="documentation-introduction-title"
+  >
+    <p class="documentation-section-number">Introduction</p>
+
+    <h2 id="documentation-introduction-title">
+      Un jardin numérique à comprendre par sa structure
+    </h2>
+
+    <p>
+      G-RIEL IT Garden est un espace numérique personnel consacré à
+      l’apprentissage, à l’expérimentation, à la documentation et à la
+      transmission autour de l’informatique et des technologies.
+    </p>
+
+    <p>
+      Le site ne se limite pas à un ensemble de pages statiques. Il rassemble
+      des contenus, des laboratoires pratiques, des ressources, des données
+      structurées, une cartographie du site, une Progressive Web App et un
+      assistant intégré.
+    </p>
+
+    <p>
+      Cette documentation permet donc de comprendre comment ces différents
+      éléments s’articulent, quelles responsabilités ils assurent et quelles
+      limites doivent être prises en compte.
+    </p>
+  </section>
+
+  <section
+    class="documentation-section"
+    aria-labelledby="documentation-identity-title"
+  >
+    <p class="documentation-section-number">01</p>
+
+    <h2 id="documentation-identity-title">
+      Identité et rôle du Garden
+    </h2>
+
+    <p>
+      G-RIEL IT Garden fonctionne comme un jardin numérique personnel :
+      les connaissances, les expériences et les projets y sont organisés
+      progressivement plutôt que présentés comme un simple portfolio.
+    </p>
+
+    <div class="documentation-list">
+
+      <div class="documentation-list-item">
+        <h3>Connaissances</h3>
+        <p>
+          Notes, ressources pédagogiques et contenus techniques constituent
+          la base documentaire du Garden.
+        </p>
+      </div>
+
+      <div class="documentation-list-item">
+        <h3>Expérimentation</h3>
+        <p>
+          Les laboratoires permettent de transformer les notions étudiées
+          en expériences pratiques.
+        </p>
+      </div>
+
+      <div class="documentation-list-item">
+        <h3>Projets</h3>
+        <p>
+          Les projets présentent des réalisations, des réflexions de
+          conception et des travaux menés individuellement ou en groupe.
+        </p>
+      </div>
+
+      <div class="documentation-list-item">
+        <h3>Transmission</h3>
+        <p>
+          La documentation rend les démarches, les choix et les résultats
+          consultables au-delà de l’expérience initiale.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section
+    class="documentation-section"
+    aria-labelledby="documentation-architecture-title"
+  >
+    <p class="documentation-section-number">02</p>
+
+    <h2 id="documentation-architecture-title">
+      Architecture générale
+    </h2>
+
+    <p>
+      Le Garden repose principalement sur des pages web statiques, des
+      fichiers JavaScript, des ressources structurées et quelques services
+      externes utilisés pour des fonctions précises.
+    </p>
+
+    <p>
+      L’architecture ci-dessous représente les principaux flux entre le
+      visiteur, les pages du Garden, les laboratoires, la cartographie,
+      l’assistant, la PWA et les services de données.
+    </p>
+
+    <div
+      class="documentation-diagram"
+      role="img"
+      aria-label="Diagramme de l’architecture technique de G-RIEL IT Garden"
+    >
+      <pre class="mermaid">
+flowchart TD
+
+subgraph group_presentation["Présentation du site"]
+  node_landing["Entrée du jardin&lt;br/&gt;index.html"]
+  node_site_pages["Pages du jardin&lt;br/&gt;pages HTML"]
+  node_navigation["Navigation et recherche&lt;br/&gt;navigation.js"]
+  node_welcome["Écran d'accueil&lt;br/&gt;welcome-smoke.js"]
+end
+
+subgraph group_knowledge["Jardin de connaissances"]
+  node_notes["Collection de notes&lt;br/&gt;notes.html"]
+  node_projects["Collection de projets&lt;br/&gt;projects.html"]
+  node_resource_library["Ressources PDF&lt;br/&gt;assets/PDF/"]
+end
+
+subgraph group_map["Cartographie"]
+  node_map["Carte du Garden&lt;br/&gt;map.html"]
+  node_site_map[("Index structurel&lt;br/&gt;site-map.json")]
+end
+
+subgraph group_labs["Laboratoires techniques"]
+  node_lab_catalog["Catalogue des laboratoires&lt;br/&gt;labs.html"]
+  node_lab_guides["Guides des laboratoires&lt;br/&gt;labs/*"]
+  node_lab_runtime["Interactions des laboratoires&lt;br/&gt;labs.js"]
+  node_supabase_db[("Supabase&lt;br/&gt;laboratories / feedback_types / lab_feedbacks")]
+end
+
+subgraph group_runtime["Services d'exécution"]
+  node_assistant["Assistant G-RIEL&lt;br/&gt;griel-assistant.js"]
+  node_garden_memory["Contexte du Garden&lt;br/&gt;griel-memory.json"]
+  node_assistant_backend["Backend Assistant&lt;br/&gt;Cloudflare Worker"]
+  node_pwa_registration["Enregistrement PWA&lt;br/&gt;pwa-register.js"]
+  node_service_worker["Service Worker&lt;br/&gt;sw.js"]
+  node_browser_cache[("Cache du navigateur")]
+end
+
+node_visitor(("Visiteur"))
+
+node_visitor -->|"ouvre"| node_landing
+node_landing -->|"affiche"| node_welcome
+
+node_visitor -->|"consulte"| node_site_pages
+node_visitor -->|"recherche / ouvre le menu"| node_navigation
+node_navigation -->|"filtre les éléments présents"| node_site_pages
+
+node_visitor -->|"lit"| node_notes
+node_visitor -->|"explore"| node_projects
+node_visitor -->|"télécharge"| node_resource_library
+
+node_visitor -->|"explore"| node_map
+node_map -->|"lit"| node_site_map
+
+node_visitor -->|"ouvre"| node_lab_catalog
+node_lab_catalog -->|"oriente vers"| node_lab_guides
+node_lab_guides -->|"initialise"| node_lab_runtime
+node_lab_runtime -->|"crée / retrouve le laboratoire"| node_supabase_db
+node_lab_runtime -->|"enregistre le feedback"| node_supabase_db
+
+node_visitor -->|"interroge"| node_assistant
+node_assistant -->|"charge"| node_garden_memory
+node_assistant -->|"charge"| node_site_map
+node_assistant -.->|"envoie message + contexte"| node_assistant_backend
+node_assistant_backend -.->|"retourne la réponse IA"| node_assistant
+
+node_pwa_registration -.->|"enregistre"| node_service_worker
+node_service_worker -->|"met en cache"| node_browser_cache
+node_service_worker -->|"lit le cache"| node_browser_cache
+
+classDef toneBlue fill:#dbeafe,stroke:#2563eb,stroke-width:1.5px,color:#172554
+classDef toneAmber fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f
+classDef toneMint fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d
+classDef toneRose fill:#ffe4e6,stroke:#e11d48,stroke-width:1.5px,color:#881337
+classDef toneIndigo fill:#e0e7ff,stroke:#4f46e5,stroke-width:1.5px,color:#312e81
+classDef toneTeal fill:#ccfbf1,stroke:#0f766e,stroke-width:1.5px,color:#134e4a
+
+class node_landing,node_site_pages,node_navigation,node_welcome toneBlue
+class node_notes,node_projects,node_resource_library toneAmber
+class node_map,node_site_map toneTeal
+class node_lab_catalog,node_lab_guides,node_lab_runtime,node_supabase_db toneMint
+class node_assistant,node_garden_memory,node_assistant_backend,node_pwa_registration,node_service_worker,node_browser_cache toneRose
+class node_visitor toneIndigo
+      </pre>
+    </div>
+
+    <figure class="documentation-figure">
+      <img
+        src="/assets/images/documentation-architecture.png"
+        alt="Architecture générale de G-RIEL IT Garden"
+        loading="lazy"
+      >
+
+      <figcaption>
+        <strong>Figure 1.</strong>
+        Vue d’ensemble de l’architecture technique du Garden.
+      </figcaption>
+    </figure>
+
+    <div class="documentation-subsection">
+      <h3>
+        Comment lire cette architecture ?
+      </h3>
+
+      <p>
+        Le visiteur constitue le point de départ. Il accède aux pages du
+        Garden, consulte les ressources, explore les laboratoires ou utilise
+        l’assistant.
+      </p>
+
+      <p>
+        Les différentes fonctions sont séparées selon leur responsabilité :
+        les pages présentent le contenu, les scripts assurent les interactions,
+        les fichiers JSON fournissent des informations structurées et les
+        services externes prennent en charge certaines fonctions spécialisées.
+      </p>
+
+      <p>
+        Cette séparation permet de conserver une architecture relativement
+        simple tout en laissant la possibilité de faire évoluer certaines
+        parties indépendamment.
+      </p>
+    </div>
+  </section>
+
+  <section
+    class="documentation-section"
+    aria-labelledby="documentation-map-title"
+  >
+    <p class="documentation-section-number">03</p>
+
+    <h2 id="documentation-map-title">
+      Cartographie du Garden
+    </h2>
+
+    <p>
+      Le fichier <code>map.html</code> constitue une interface destinée à
+      explorer la structure réelle du Garden sous forme de graphe.
+    </p>
+
+    <p>
+      Il s’appuie sur <code>site-map.json</code>, un fichier structuré qui
+      décrit les ressources et les relations détectées dans le projet.
+    </p>
+
+    <div class="documentation-facts">
+
+      <div class="documentation-fact">
+        <strong>34</strong>
+        <span>Nœuds recensés lors de la génération actuelle</span>
+      </div>
+
+      <div class="documentation-fact">
+        <strong>357</strong>
+        <span>Relations recensées lors de la génération actuelle</span>
+      </div>
+
+      <div class="documentation-fact">
+        <strong>1</strong>
+        <span>Ressource identifiée comme orpheline</span>
+      </div>
+
+    </div>
+
+    <p>
+      Ces valeurs correspondent à l’état de <code>site-map.json</code> au
+      moment de sa génération. Elles peuvent évoluer lorsque de nouvelles
+      pages ou ressources sont ajoutées au Garden.
+    </p>
+
+    <p>
+      La cartographie permet notamment de rechercher une ressource, de
+      visualiser ses relations et d’identifier plus facilement les éléments
+      isolés ou difficiles à retrouver.
+    </p>
+
+    <p class="documentation-inline-link">
+      <a href="/fr/map">
+        Explorer la cartographie du Garden
+        <span aria-hidden="true">→</span>
+      </a>
+    </p>
+
+    <figure class="documentation-figure">
+      <img
+        src="/assets/images/documentation-map.png"
+        alt="Cartographie interactive du Garden affichée dans map.html"
+        loading="lazy"
+      >
+
+      <figcaption>
+        <strong>Figure 2.</strong>
+        Graphe représentant la structure et les relations entre les ressources
+        du Garden.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section
+    class="documentation-section"
+    aria-labelledby="documentation-organization-title"
+  >
+    <p class="documentation-section-number">04</p>
+
+    <h2 id="documentation-organization-title">
+      Organisation du projet
+    </h2>
+
+    <p>
+      Le projet est organisé autour de plusieurs catégories de fichiers,
+      chacune correspondant à une responsabilité particulière.
+    </p>
+
+    <div class="documentation-table-wrapper">
+      <table class="documentation-table">
+        <thead>
+          <tr>
+            <th scope="col">Élément</th>
+            <th scope="col">Rôle</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <th scope="row">Pages HTML</th>
+            <td>
+              Présentation des contenus et des différentes sections du Garden.
+            </td>
+          </tr>
+
+          <tr>
+            <th scope="row">
+              <code>css/</code>
+            </th>
+            <td>
+              Feuilles de style utilisées pour l’interface et les composants
+              visuels.
+            </td>
+          </tr>
+
+          <tr>
+            <th scope="row">
+              <code>js/</code>
+            </th>
+            <td>
+              Scripts responsables des interactions et des fonctionnalités
+              dynamiques.
+            </td>
+          </tr>
+
+          <tr>
+            <th scope="row">
+              <code>labs/</code>
+            </th>
+            <td>
+              Pages et contenus consacrés aux laboratoires pratiques.
+            </td>
+          </tr>
+
+          <tr>
+            <th scope="row">
+              <code>assets/</code>
+            </th>
+            <td>
+              Images, icônes, documents PDF et autres ressources utilisées
+              par le site.
+            </td>
+          </tr>
+
+          <tr>
+            <th scope="row">
+              <code>griel-memory.json</code>
+            </th>
+            <td>
+              Contexte structuré utilisé par G-RIEL Assistant pour mieux
+              comprendre le Garden.
+            </td>
+          </tr>
+
+          <tr>
+            <th scope="row">
+              <code>site-map.json</code>
+            </th>
+            <td>
+              Index structurel utilisé notamment par la cartographie et
+              l’assistant.
+            </td>
+          </tr>
+
+          <tr>
+            <th scope="row">
+              <code>manifest.webmanifest</code>
+            </th>
+            <td>
+              Déclaration de l’application web progressive.
+            </td>
+          </tr>
+
+          <tr>
+            <th scope="row">
+              <code>sw.js</code>
+            </th>
+            <td>
+              Service Worker responsable de la stratégie de cache de la PWA.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section
+    class="documentation-section"
+    aria-labelledby="documentation-labs-title"
+  >
+    <p class="documentation-section-number">05</p>
+
+    <h2 id="documentation-labs-title">
+      Laboratoires et persistance des feedbacks
+    </h2>
+
+    <p>
+      Les laboratoires constituent la partie expérimentale du Garden.
+      Ils couvrent actuellement plusieurs domaines techniques :
+      développement web, Linux, Bash, réseaux, Python et cybersécurité.
+    </p>
+
+    <p>
+      Les pages de laboratoire présentent notamment les prérequis, les
+      objectifs, les notions à retenir, les manipulations et les exercices
+      associés.
+    </p>
+
+    <div class="documentation-flow">
+      <p>
+        <code>labs.html</code>
+        <span aria-hidden="true">→</span>
+        catalogue des laboratoires
+      </p>
+
+      <p>
+        <span aria-hidden="true">→</span>
+        pages et contenus des laboratoires
+      </p>
+
+      <p>
+        <span aria-hidden="true">→</span>
+        <code>labs.js</code>
+      </p>
+
+      <p>
+        <span aria-hidden="true">→</span>
+        Supabase
+      </p>
+    </div>
+
+    <p>
+      Le script <code>labs.js</code> utilise le client Supabase côté navigateur.
+      Il peut retrouver ou créer un laboratoire via une fonction distante et
+      enregistrer les feedbacks associés dans les tables prévues à cet effet.
+    </p>
+
+    <p>
+      Les principales structures utilisées sont
+      <code>laboratories</code>,
+      <code>feedback_types</code> et
+      <code>lab_feedbacks</code>.
+    </p>
+
+    <p>
+      La clé utilisée côté client est une clé publique destinée à cet usage.
+      La sécurité réelle des données dépend toutefois des règles d’accès et
+      des politiques RLS configurées dans Supabase.
+    </p>
+
+    <figure class="documentation-figure">
+      <img
+        src="/assets/images/documentation-supabase.png"
+        alt="Table Supabase contenant les feedbacks des laboratoires"
+        loading="lazy"
+      >
+
+      <figcaption>
+        <strong>Figure 3.</strong>
+        Exemple de données de feedback enregistrées pour les laboratoires.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section
+    class="documentation-section"
+    aria-labelledby="documentation-assistant-title"
+  >
+    <p class="documentation-section-number">06</p>
+
+    <h2 id="documentation-assistant-title">
+      G-RIEL Assistant et intelligence artificielle
+    </h2>
+
+    <p>
+      G-RIEL Assistant est une interface intégrée directement au Garden.
+      Son objectif est d’aider à explorer les contenus et à interagir avec
+      les connaissances disponibles dans le projet.
+    </p>
+
+    <p>
+      Le fonctionnement repose sur plusieurs éléments complémentaires :
+    </p>
+
+    <ul class="documentation-list">
+      <li>
+        <code>griel-assistant.js</code> construit l’interface et orchestre
+        les échanges.
+      </li>
+
+      <li>
+        <code>griel-memory.json</code> fournit un contexte structuré sur
+        le Garden.
+      </li>
+
+      <li>
+        <code>site-map.json</code> apporte une représentation structurelle
+        des ressources du site.
+      </li>
+
+      <li>
+        L’URL et certaines informations de la page courante peuvent être
+        intégrées au contexte envoyé à l’assistant.
+      </li>
+
+      <li>
+        Le message et son contexte sont transmis à un backend hébergé sur
+        Cloudflare Worker.
+      </li>
+
+      <li>
+        Le backend dialogue avec le service d’intelligence artificielle et
+        retourne le résultat à l’interface.
+      </li>
+    </ul>
+
+    <div class="documentation-subsection">
+      <h3>
+        Séparation entre interface et secret
+      </h3>
+
+      <p>
+        Le navigateur ne contient pas directement une clé secrète du service
+        d’intelligence artificielle. L’appel passe par le backend de
+        l’assistant, ce qui permet de séparer l’interface publique du site
+        et les informations sensibles nécessaires au service distant.
+      </p>
+    </div>
+
+    <div class="documentation-subsection">
+      <h3>
+        Rôle de l’IA
+      </h3>
+
+      <p>
+        L’intelligence artificielle intervient ici comme une couche
+        d’assistance au-dessus du contenu existant. Elle ne remplace pas
+        les sources du Garden : son contexte repose notamment sur les
+        informations structurées fournies par le projet.
+      </p>
+    </div>
+
+    <figure class="documentation-figure">
+      <img
+        src="/assets/images/documentation-assistant.png"
+        alt="Interface de G-RIEL Assistant intégrée au Garden"
+        loading="lazy"
+      >
+
+      <figcaption>
+        <strong>Figure 4.</strong>
+        Assistant intégré au Garden comme interface d’exploration et
+        d’apprentissage.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section
+    class="documentation-section"
+    aria-labelledby="documentation-pwa-title"
+  >
+    <p class="documentation-section-number">07</p>
+
+    <h2 id="documentation-pwa-title">
+      Progressive Web App
+    </h2>
+
+    <p>
+      G-RIEL IT Garden possède une configuration Progressive Web App basée
+      notamment sur un manifeste et un Service Worker.
+    </p>
+
+    <div class="documentation-table-wrapper">
+      <table class="documentation-table">
+        <thead>
+          <tr>
+            <th scope="col">Composant</th>
+            <th scope="col">Responsabilité</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <th scope="row">
+              <code>manifest.webmanifest</code>
+            </th>
+            <td>
+              Décrit l’identité de l’application, son nom, son icône,
+              son URL de démarrage et son mode d’affichage.
+            </td>
+          </tr>
+
+          <tr>
+            <th scope="row">
+              <code>sw.js</code>
+            </th>
+            <td>
+              Gère l’installation du cache et les stratégies de récupération
+              des ressources.
+            </td>
+          </tr>
+
+          <tr>
+            <th scope="row">
+              <code>navigation.js</code>
+            </th>
+            <td>
+              Assure les fonctions de navigation du Garden.
+            </td>
+          </tr>
+
+          <tr>
+            <th scope="row">
+              <code>pwa-register.js</code>
+            </th>
+            <td>
+              Contient le mécanisme dédié d’enregistrement du Service Worker,
+              lorsqu’il est utilisé par la configuration actuelle.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="documentation-subsection">
+      <h3>
+        Stratégie de cache
+      </h3>
+
+      <p>
+        Le Service Worker utilise notamment un cache initial pour certaines
+        ressources essentielles, une stratégie réseau prioritaire pour les
+        navigations et une stratégie de cache avec mise à jour en arrière-plan
+        pour certaines ressources du même domaine.
+      </p>
+
+      <p>
+        Les fichiers PDF ne sont pas traités comme des ressources devant être
+        systématiquement mises en cache de manière agressive.
+      </p>
+
+      <p>
+        La PWA permet donc une consultation dégradée ou hors connexion des
+        ressources effectivement disponibles dans le cache. Elle ne doit pas
+        être interprétée comme une copie hors ligne intégrale de l’ensemble
+        du Garden.
+      </p>
+    </div>
+
+    <figure class="documentation-figure">
+      <img
+        src="/assets/images/documentation-pwa.png"
+        alt="Vérification du Service Worker et des ressources mises en cache"
+        loading="lazy"
+      >
+
+      <figcaption>
+        <strong>Figure 5.</strong>
+        Vérification de l’enregistrement du Service Worker et du fonctionnement
+        de la Progressive Web App.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section
+    class="documentation-section"
+    aria-labelledby="documentation-data-title"
+  >
+    <p class="documentation-section-number">08</p>
+
+    <h2 id="documentation-data-title">
+      Données et persistance
+    </h2>
+
+    <p>
+      Le Garden utilise plusieurs formes de données, qui n’ont pas toutes
+      le même rôle.
+    </p>
+
+    <div class="documentation-table-wrapper">
+      <table class="documentation-table">
+        <thead>
+          <tr>
+            <th scope="col">Donnée</th>
+            <th scope="col">Nature</th>
+            <th scope="col">Rôle</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <th scope="row">
+              Contenus HTML
+            </th>
+            <td>
+              Statique
+            </td>
+            <td>
+              Présentation principale des pages et contenus.
+            </td>
+          </tr>
+
+          <tr>
+            <th scope="row">
+              <code>griel-memory.json</code>
+            </th>
+            <td>
+              JSON structuré
+            </td>
+            <td>
+              Contexte documentaire destiné à l’assistant.
+            </td>
+          </tr>
+
+          <tr>
+            <th scope="row">
+              <code>site-map.json</code>
+            </th>
+            <td>
+              JSON structuré
+            </td>
+            <td>
+              Représentation des ressources et relations du Garden.
+            </td>
+          </tr>
+
+          <tr>
+            <th scope="row">
+              Ressources PDF
+            </th>
+            <td>
+              Documents
+            </td>
+            <td>
+              Ressources pédagogiques et documentaires.
+            </td>
+          </tr>
+
+          <tr>
+            <th scope="row">
+              Supabase
+            </th>
+            <td>
+              Données distantes
+            </td>
+            <td>
+              Persistance des informations utilisées par les laboratoires,
+              notamment les feedbacks.
+            </td>
+          </tr>
+
+          <tr>
+            <th scope="row">
+              Cache du navigateur
+            </th>
+            <td>
+              Stockage local temporaire
+            </td>
+            <td>
+              Conservation de certaines ressources par le Service Worker.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Cette distinction est importante : un fichier JSON public servant de
+      contexte n’est pas une base de données, tandis que Supabase assure ici
+      une véritable persistance distante pour les données concernées.
+    </p>
+  </section>
+
+  <section
+    class="documentation-section"
+    aria-labelledby="documentation-technologies-title"
+  >
+    <p class="documentation-section-number">09</p>
+
+    <h2 id="documentation-technologies-title">
+      Technologies et choix techniques
+    </h2>
+
+    <p>
+      Le Garden privilégie des technologies web simples, largement
+      accessibles et adaptées à un projet statique évolutif.
+    </p>
+
+    <div class="documentation-technology-list">
+
+      <div class="documentation-technology">
+        <strong>HTML</strong>
+        <span>Structure et sémantique des pages</span>
+      </div>
+
+      <div class="documentation-technology">
+        <strong>CSS</strong>
+        <span>Présentation visuelle et responsive design</span>
+      </div>
+
+      <div class="documentation-technology">
+        <strong>JavaScript</strong>
+        <span>Interactions et fonctionnalités dynamiques</span>
+      </div>
+
+      <div class="documentation-technology">
+        <strong>Mermaid</strong>
+        <span>Représentation graphique de l’architecture</span>
+      </div>
+
+      <div class="documentation-technology">
+        <strong>Git / GitHub</strong>
+        <span>Versionnement et hébergement du projet</span>
+      </div>
+
+      <div class="documentation-technology">
+        <strong>GitHub Pages</strong>
+        <span>Publication du site statique</span>
+      </div>
+
+      <div class="documentation-technology">
+        <strong>Supabase</strong>
+        <span>Persistance des données liées aux feedbacks</span>
+      </div>
+
+      <div class="documentation-technology">
+        <strong>Cloudflare Worker</strong>
+        <span>Backend intermédiaire de l’assistant</span>
+      </div>
+
+    </div>
+
+    <p>
+      L’utilisation d’une architecture principalement statique réduit la
+      complexité d’hébergement et permet au Garden de rester facilement
+      consultable sur des environnements disposant de ressources limitées.
+    </p>
+  </section>
+
+  <section
+    class="documentation-section"
+    aria-labelledby="documentation-security-title"
+  >
+    <p class="documentation-section-number">10</p>
+
+    <h2 id="documentation-security-title">
+      Sécurité et limites
+    </h2>
+
+    <p>
+      La sécurité du Garden repose d’abord sur une séparation claire entre
+      les éléments publics nécessaires au fonctionnement du site et les
+      secrets qui doivent rester côté serveur.
+    </p>
+
+    <div class="documentation-subsection">
+      <h3>
+        Assistant
+      </h3>
+
+      <p>
+        Le site public communique avec le backend de l’assistant. La clé
+        secrète du service d’intelligence artificielle n’est pas placée
+        directement dans le JavaScript public du Garden.
+      </p>
+    </div>
+
+    <div class="documentation-subsection">
+      <h3>
+        Supabase
+      </h3>
+
+      <p>
+        Une clé publique Supabase peut être utilisée côté client. Cela ne
+        signifie pas que les données sont automatiquement sécurisées :
+        les politiques RLS et les permissions associées aux tables restent
+        déterminantes.
+      </p>
+    </div>
+
+    <div class="documentation-subsection">
+      <h3>
+        Données publiques
+      </h3>
+
+      <p>
+        Les fichiers comme <code>griel-memory.json</code> et
+        <code>site-map.json</code> sont accessibles publiquement lorsqu’ils
+        font partie du site publié. Ils ne doivent donc pas contenir de
+        secrets ou d’informations qui doivent rester privées.
+      </p>
+    </div>
+
+    <div class="documentation-subsection">
+      <h3>
+        Limites de la documentation
+      </h3>
+
+      <p>
+        Cette documentation décrit l’architecture telle qu’elle existe dans
+        le projet. Elle ne constitue pas à elle seule un audit complet de
+        sécurité. Les configurations externes, notamment les règles
+        Supabase et le backend Cloudflare, doivent être vérifiées séparément
+        lorsqu’une analyse de sécurité approfondie est nécessaire.
+      </p>
+    </div>
+  </section>
+
+  <section
+    class="documentation-section"
+    aria-labelledby="documentation-status-title"
+  >
+    <p class="documentation-section-number">11</p>
+
+    <h2 id="documentation-status-title">
+      État actuel du Garden
+    </h2>
+
+    <p>
+      Le projet dispose déjà d’une architecture fonctionnelle réunissant
+      publication statique, contenu documentaire, laboratoires, cartographie,
+      assistant, persistance des feedbacks et fonctionnalités PWA.
+    </p>
+
+    <div class="documentation-table-wrapper">
+      <table class="documentation-table">
+        <thead>
+          <tr>
+            <th scope="col">Composant</th>
+            <th scope="col">État</th>
+            <th scope="col">Observation</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <th scope="row">
+              Pages principales
+            </th>
+            <td>
+              Présentes
+            </td>
+            <td>
+              Ensemble de pages organisant l’identité, les notes, projets,
+              laboratoires et autres ressources.
+            </td>
+          </tr>
+
+          <tr>
+            <th scope="row">
+              Laboratoires
+            </th>
+            <td>
+              Présents
+            </td>
+            <td>
+              Plusieurs domaines techniques sont déjà structurés.
+            </td>
+          </tr>
+
+          <tr>
+            <th scope="row">
+              Cartographie
+            </th>
+            <td>
+              Fonctionnelle
+            </td>
+            <td>
+              <code>map.html</code> exploite <code>site-map.json</code>.
+            </td>
+          </tr>
+
+          <tr>
+            <th scope="row">
+              Assistant
+            </th>
+            <td>
+              Intégré
+            </td>
+            <td>
+              Interface publique, contexte structuré et backend distant.
+            </td>
+          </tr>
+
+          <tr>
+            <th scope="row">
+              Feedbacks des laboratoires
+            </th>
+            <td>
+              Persistants
+            </td>
+            <td>
+              Enregistrement via Supabase.
+            </td>
+          </tr>
+
+          <tr>
+            <th scope="row">
+              PWA
+            </th>
+            <td>
+              Configurée
+            </td>
+            <td>
+              Manifest, Service Worker et stratégie de cache.
+            </td>
+          </tr>
+
+          <tr>
+            <th scope="row">
+              Documentation technique
+            </th>
+            <td>
+              En construction
+            </td>
+            <td>
+              Cette page formalise l’architecture et les choix du projet.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section
+    class="documentation-section"
+    aria-labelledby="documentation-evolution-title"
+  >
+    <p class="documentation-section-number">12</p>
+
+    <h2 id="documentation-evolution-title">
+      Évolution de l’architecture
+    </h2>
+
+    <p>
+      G-RIEL IT Garden est conçu comme un projet évolutif. Les nouvelles
+      fonctionnalités doivent cependant rester cohérentes avec le rôle
+      principal du Garden : apprendre, expérimenter, documenter et transmettre.
+    </p>
+
+    <div class="documentation-evolution">
+
+      <div class="documentation-evolution-item">
+        <span class="documentation-evolution-marker">01</span>
+
+        <div>
+          <h3>Contenu</h3>
+
+          <p>
+            Ajouter et améliorer les connaissances, ressources et notes.
+          </p>
+        </div>
+      </div>
+
+      <div class="documentation-evolution-item">
+        <span class="documentation-evolution-marker">02</span>
+
+        <div>
+          <h3>Laboratoires</h3>
+
+          <p>
+            Développer progressivement de nouvelles expériences pratiques
+            et documenter les résultats.
+          </p>
+        </div>
+      </div>
+
+      <div class="documentation-evolution-item">
+        <span class="documentation-evolution-marker">03</span>
+
+        <div>
+          <h3>Architecture</h3>
+
+          <p>
+            Faire évoluer les composants uniquement lorsque les besoins
+            réels du Garden le justifient.
+          </p>
+        </div>
+      </div>
+
+      <div class="documentation-evolution-item">
+        <span class="documentation-evolution-marker">04</span>
+
+        <div>
+          <h3>Documentation</h3>
+
+          <p>
+            Conserver une trace claire des choix techniques, des expériences
+            et des évolutions du projet.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <p>
+      L’objectif n’est donc pas d’ajouter de la complexité pour elle-même,
+      mais de faire évoluer progressivement une architecture compréhensible,
+      maintenable et adaptée aux usages réels.
+    </p>
+  </section>
+
+  <nav
+    class="documentation-next"
+    aria-label="Navigation complémentaire"
+  >
+    <a
+      href="/fr/genesis"
+      class="documentation-next-link"
+    >
+      <span>Lire la genèse du Garden</span>
+      <span aria-hidden="true">←</span>
+    </a>
+
+    <a
+      href="/fr/map"
+      class="documentation-next-link"
+    >
+      <span>Explorer la cartographie</span>
+      <span aria-hidden="true">→</span>
+    </a>
+
+    <a
+      href="/fr/"
+      class="documentation-next-link"
+    >
+      <span>Retour à l’accueil</span>
+      <span aria-hidden="true">↑</span>
+    </a>
+  </nav>

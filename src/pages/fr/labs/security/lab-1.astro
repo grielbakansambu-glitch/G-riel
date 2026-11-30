@@ -1,0 +1,13 @@
+---
+// Page migrée depuis la V1 : labs/security/lab-1.html
+import DocLayout from "../../../../layouts/DocLayout.astro";
+import content from "../../../../data/pages/fr/labs/security/lab-1.html?raw";
+---
+
+<DocLayout title={"Laboratoire : Initiation aux Scans Réseau avec Nmap - G-RIEL IT Garden"} description={"Laboratoire : Initiation aux Scans Réseau avec Nmap - G-RIEL IT Garden"} lang="fr">
+  <div>
+  <Fragment set:html={content} />
+  </div>
+  <script is:inline src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+  <script>import "../../../../scripts/labs.js";</script>
+</DocLayout>

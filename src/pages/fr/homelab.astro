@@ -1,0 +1,9 @@
+---
+// Page migrée depuis la V1 : homelab.html
+import DocLayout from "../../layouts/DocLayout.astro";
+import content from "../../data/pages/fr/homelab.html?raw";
+---
+
+<DocLayout title={"Homelab — G-RIEL IT Garden"} description={"Homelab — G-RIEL IT Garden, Digital Garden de Gabriel Bakansambu."} lang="fr">
+  <Fragment set:html={content} />
+</DocLayout>

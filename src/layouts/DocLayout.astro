@@ -1,0 +1,24 @@
+---
+import Layout from "./Layout.astro";
+// Feuille chargée comme fichier séparé (?url) : elle ne doit pas être fusionnée au CSS partagé des accueils.
+import docCssUrl from "../styles/doc.css?url";
+
+interface Props {
+  title?: string;
+  description?: string;
+  lang?: "fr" | "en";
+  noindex?: boolean;
+}
+
+const { title, description, lang, noindex } = Astro.props;
+---
+
+<Layout title={title} description={description} lang={lang} noindex={noindex}>
+  <link slot="head" rel="stylesheet" href={docCssUrl} />
+  <Fragment slot="head"><slot name="head" /></Fragment>
+  <div class="doc-page">
+    <div class="doc-container">
+      <slot />
+    </div>
+  </div>
+</Layout>

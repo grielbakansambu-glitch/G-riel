@@ -1,0 +1,9 @@
+---
+// Page migrée depuis la V1 : labs.html
+import DocLayout from "../../layouts/DocLayout.astro";
+import content from "../../data/pages/fr/labs.html?raw";
+---
+
+<DocLayout title={"Laboratoires — G-RIEL IT Garden"} description={"Explorez les laboratoires du G-RIEL IT Garden : Web, Linux, Bash, Réseaux, Python et Cybersécurité."} lang="fr">
+  <Fragment set:html={content} />
+</DocLayout>

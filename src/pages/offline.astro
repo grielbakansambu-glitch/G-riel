@@ -1,0 +1,162 @@
+---
+// Page affichée par le service worker lorsque le réseau est indisponible et que la page demandée n'est pas en cache.
+import tokensCss from "../styles/tokens.css?raw";
+import globalCss from "../styles/global.css?raw";
+
+const baseCss = `${tokensCss}\n${globalCss.replace(/@import\s+[^;]+;/g, "")}`;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#012448" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Hors ligne | G-RIEL IT Garden</title>
+
+    <style is:inline set:html={baseCss}></style>
+    <!-- CSS propre à la page : <style is:inline>, hors du traitement CSS d'Astro (aucun impact sur les autres pages). -->
+    <style is:inline> : il n'entre pas dans le traitement CSS d'Astro,
+         donc n'est jamais injecté dans le <head> des autres pages. -->
+    <style is:inline>
+      /* Sélection de la langue (appliquée par le script synchrone du <head>). */
+      html[data-active-lang="fr"] .nf-lang[data-lang="en"],
+      html[data-active-lang="en"] .nf-lang[data-lang="fr"] {
+        display: none;
+      }
+
+      .nf-page {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: clamp(1.25rem, 5vw, 3rem);
+        background: var(--color-surface-subtle);
+      }
+
+      .nf-panel {
+        position: relative;
+        width: 100%;
+        max-width: 40rem;
+        padding: clamp(1.75rem, 5vw, 3rem);
+        background: var(--color-surface-base);
+        border: 1px solid var(--color-border-default);
+        border-top: 4px solid var(--color-brand-gold);
+        border-radius: 12px;
+      }
+
+      .nf-code {
+        margin-bottom: 1.25rem;
+        color: var(--color-text-muted);
+        font-size: clamp(3.5rem, 12vw, 5.5rem);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.04em;
+      }
+
+      .nf-lang + .nf-lang {
+        margin-top: 2.5rem;
+        padding-top: 2.5rem;
+        border-top: 1px solid var(--color-border-subtle);
+      }
+
+      .nf-eyebrow {
+        margin-bottom: 0.5rem;
+        color: var(--color-brand-blue);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .nf-lang h1 {
+        margin-bottom: 1rem;
+        color: var(--color-brand-navy);
+        font-size: clamp(1.75rem, 5vw, 2.5rem);
+      }
+
+      .nf-text {
+        max-width: 34rem;
+        margin-bottom: 1rem;
+        font-size: 1.0625rem;
+        line-height: 1.65;
+      }
+
+      .nf-path {
+        margin-bottom: 1.75rem;
+        font-size: 0.9rem;
+        color: var(--color-text-muted);
+      }
+
+      .nf-path code {
+        padding: 0.1rem 0.4rem;
+        overflow-wrap: anywhere;
+        background: var(--color-surface-muted);
+        border: 1px solid var(--color-border-subtle);
+        border-radius: 4px;
+        color: var(--color-text-primary);
+        font-size: 0.85em;
+      }
+
+      .nf-button {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+        padding: 0.65rem 1.4rem;
+        background: var(--color-brand-navy);
+        border: 1px solid var(--color-brand-navy);
+        border-radius: 10px;
+        color: var(--color-text-on-brand);
+        font-size: 0.95rem;
+        font-weight: 600;
+        transition: background-color 0.15s ease;
+      }
+
+      .nf-button:hover {
+        background: var(--color-brand-blue);
+        color: var(--color-text-on-brand);
+      }
+    </style>
+
+    <script is:inline>
+      (function () {
+        var lang = /^en/i.test(navigator.language || "") ? "en" : "fr";
+        var root = document.documentElement;
+        root.setAttribute("lang", lang);
+        root.setAttribute("data-active-lang", lang);
+        document.title = lang === "en" ? "Offline | G-RIEL IT Garden" : "Hors ligne | G-RIEL IT Garden";
+      })();
+    </script>
+  </head>
+
+  <body>
+    <main class="nf-page">
+      <div class="nf-panel">
+        <div class="nf-code" aria-hidden="true">···</div>
+
+        <section class="nf-lang" data-lang="fr" lang="fr">
+          <p class="nf-eyebrow">Hors ligne</p>
+          <h1>Connexion indisponible</h1>
+          <p class="nf-text">
+            Cette page n’a pas été enregistrée sur cet appareil et le réseau est inaccessible.
+            Reconnectez-vous pour la consulter, ou revenez aux pages déjà visitées.
+          </p>
+          <a class="nf-button" href="/fr/">Retour à l’accueil</a>
+        </section>
+
+        <section class="nf-lang" data-lang="en" lang="en">
+          <p class="nf-eyebrow">Offline</p>
+          <h1>Connection unavailable</h1>
+          <p class="nf-text">
+            This page has not been saved on this device and the network is unreachable.
+            Reconnect to view it, or go back to pages you have already visited.
+          </p>
+          <a class="nf-button" href="/en/">Back to the home page</a>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

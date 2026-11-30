@@ -1,0 +1,10 @@
+---
+// Page migrée depuis la V1 : STAGE PÉDAGOGIQUE/index.html
+import DocLayout from "../../../layouts/DocLayout.astro";
+import content from "../../../data/pages/fr/publications/stage-pedagogique-ii.html?raw";
+---
+
+<DocLayout title={"Stage pédagogique II — Lycée Kivuvu | G-RIEL IT Garden"} description={"Documentation de mon deuxième stage pédagogique au Lycée Kivuvu, dans le cadre de ma formation en Informatique et Technologie."} lang="fr">
+  <Fragment set:html={content} />
+  <script>import "../../../scripts/stage.js";</script>
+</DocLayout>

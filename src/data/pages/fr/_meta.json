@@ -1,0 +1,176 @@
+{
+  "about": {
+    "v1": "about.html",
+    "title": "À propos — G-RIEL IT Garden",
+    "description": "À propos — G-RIEL IT Garden, Digital Garden de Gabriel Bakansambu.",
+    "bytes": 10650
+  },
+  "certifications": {
+    "v1": "certifications.html",
+    "title": "Certifications — G-RIEL IT Garden",
+    "description": "Certifications — G-RIEL IT Garden, Digital Garden de Gabriel Bakansambu.",
+    "bytes": 5677
+  },
+  "contact": {
+    "v1": "contact.html",
+    "title": "Contact — G-RIEL IT Garden",
+    "description": "Contact — G-RIEL IT Garden, Digital Garden de Gabriel Bakansambu.",
+    "bytes": 7320
+  },
+  "documentation": {
+    "v1": "documentation.html",
+    "title": "Documentation — G-RIEL IT Garden",
+    "description": "Documentation de G-RIEL IT Garden : architecture, organisation, fonctionnement et technologies du jardin numérique personnel.",
+    "bytes": 34231
+  },
+  "genesis": {
+    "v1": "genese.html",
+    "title": "Genèse — G-RIEL IT Garden",
+    "description": "Découvrez la genèse de G-RIEL IT Garden : un jardin numérique personnel né de l'expérimentation, de la documentation et d'une volonté de construire, maîtriser, protéger et transmettre.",
+    "bytes": 8142
+  },
+  "homelab": {
+    "v1": "homelab.html",
+    "title": "Homelab — G-RIEL IT Garden",
+    "description": "Homelab — G-RIEL IT Garden, Digital Garden de Gabriel Bakansambu.",
+    "bytes": 20063
+  },
+  "labs": {
+    "v1": "labs.html",
+    "title": "Laboratoires — G-RIEL IT Garden",
+    "description": "Explorez les laboratoires du G-RIEL IT Garden : Web, Linux, Bash, Réseaux, Python et Cybersécurité.",
+    "bytes": 5778
+  },
+  "manifesto": {
+    "v1": "manifeste.html",
+    "title": "Manifeste & Discipline — G-RIEL IT Garden",
+    "description": "Manifeste & Parcours — G-RIEL IT Garden, Gabriel Bakansambu.",
+    "bytes": 16227
+  },
+  "notes": {
+    "v1": "notes.html",
+    "title": "Notes — G-RIEL IT Garden",
+    "description": "Notes — G-RIEL IT Garden, Digital Garden de Gabriel Bakansambu.",
+    "bytes": 20787
+  },
+  "profile": {
+    "v1": "profil.html",
+    "title": "Profil & Mention Académique — G-RIEL IT Garden",
+    "description": "Profil académique — G-RIEL IT Garden, Gabriel Bakansambu.",
+    "bytes": 7343
+  },
+  "projects": {
+    "v1": "projects.html",
+    "title": "Projets — G-RIEL IT Garden",
+    "description": "Projets — G-RIEL IT Garden, Digital Garden de Gabriel Bakansambu.",
+    "bytes": 7877
+  },
+  "roadmap": {
+    "v1": "roadmap.html",
+    "title": "Feuille de route — G-RIEL IT Garden",
+    "description": "Feuille de route — G-RIEL IT Garden, Digital Garden de Gabriel Bakansambu.",
+    "bytes": 3593
+  },
+  "shadowops": {
+    "v1": "shadowops.html",
+    "title": "0x430 Shadow Ops — G-RIEL IT Garden",
+    "description": "0x430 Shadow Ops — Collectif étudiant en Didactique de l'Informatique et Technologie. G-RIEL IT Garden, Digital Garden de Gabriel Bakansambu.",
+    "bytes": 24943
+  },
+  "labs/bash": {
+    "v1": "labs/bash.html",
+    "title": "Laboratoires Bash — G-RIEL IT Garden",
+    "description": "Laboratoires Bash — G-RIEL IT Garden",
+    "bytes": 785
+  },
+  "labs/linux": {
+    "v1": "labs/linux.html",
+    "title": "Laboratoires Linux — G-RIEL IT Garden",
+    "description": "Laboratoires Linux — G-RIEL IT Garden",
+    "bytes": 790
+  },
+  "labs/network": {
+    "v1": "labs/network.html",
+    "title": "Laboratoires Réseaux — G-RIEL IT Garden",
+    "description": "Laboratoires Réseaux — G-RIEL IT Garden",
+    "bytes": 779
+  },
+  "labs/python": {
+    "v1": "labs/python.html",
+    "title": "Laboratoires Python — G-RIEL IT Garden",
+    "description": "Laboratoires Python — G-RIEL IT Garden",
+    "bytes": 799
+  },
+  "labs/security": {
+    "v1": "labs/security.html",
+    "title": "Laboratoires Cybersécurité — G-RIEL IT Garden",
+    "description": "Laboratoires Cybersécurité — G-RIEL IT Garden",
+    "bytes": 822
+  },
+  "labs/web": {
+    "v1": "labs/web.html",
+    "title": "Laboratoires Web — G-RIEL IT Garden",
+    "description": "Laboratoires Web — G-RIEL IT Garden",
+    "bytes": 872
+  },
+  "labs/bash/lab-1": {
+    "v1": "labs/bash/lab-1.html",
+    "title": "Laboratoire : Automatisation de Sauvegarde Bash - G-RIEL IT Garden",
+    "description": "",
+    "bytes": 9113
+  },
+  "labs/linux/lab-1": {
+    "v1": "labs/linux/lab-1.html",
+    "title": "Laboratoire : Gestion des Utilisateurs et Permissions - G-RIEL IT Garden",
+    "description": "",
+    "bytes": 9842
+  },
+  "labs/network/lab-1": {
+    "v1": "labs/network/lab-1.html",
+    "title": "Laboratoire : Routage Statique et Topologie Réseau - G-RIEL IT Garden",
+    "description": "",
+    "bytes": 9772
+  },
+  "labs/python/lab-1": {
+    "v1": "labs/python/lab-1.html",
+    "title": "Laboratoire : Automatisation Système avec Python - G-RIEL IT Garden",
+    "description": "",
+    "bytes": 10755
+  },
+  "labs/security/lab-1": {
+    "v1": "labs/security/lab-1.html",
+    "title": "Laboratoire : Initiation aux Scans Réseau avec Nmap - G-RIEL IT Garden",
+    "description": "",
+    "bytes": 9561
+  },
+  "labs/web/lab-1": {
+    "v1": "labs/web/lab-1.html",
+    "title": "Laboratoire : Interface Interactive en HTML, CSS et JavaScript - G-RIEL IT Garden",
+    "description": "",
+    "bytes": 11248
+  },
+  "labs/web/lab-2": {
+    "v1": "labs/web/lab-2.html",
+    "title": "TaskFlow — G-RIEL IT Garden",
+    "description": "",
+    "bytes": 1092
+  },
+  "publications/projet-tfc": {
+    "v1": "labs/TFC/presetation.html",
+    "title": "TFC — G-RIEL IT Garden",
+    "description": "Laboratoires issus de la construction du TFC : analyse, modélisation, conception, développement, tests et expérimentation.",
+    "bytes": 11953
+  },
+  "publications/stage-pedagogique-ii": {
+    "v1": "STAGE PÉDAGOGIQUE/index.html",
+    "title": "Stage pédagogique II — Lycée Kivuvu | G-RIEL IT Garden",
+    "description": "Documentation de mon deuxième stage pédagogique au Lycée Kivuvu, dans le cadre de ma formation en Informatique et Technologie.",
+    "bytes": 17787
+  },
+  "publications/stage-pedagogique-ii/activites-et-taches": {
+    "v1": "STAGE PÉDAGOGIQUE/documents/planification/activites-et-taches-stage-ii.html",
+    "title": "Transcription : Activités et tâches du Stage II - ISP Mbanza-Ngungu",
+    "description": "",
+    "bytes": 12130
+  }
+}

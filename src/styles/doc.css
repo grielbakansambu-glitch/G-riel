@@ -1,0 +1,691 @@
+/* ==========================================================================
+   G-RIEL IT GARDEN V2 — PAGES DOCUMENTAIRES (contenus migrés de la V1)
+   Style documentaire universitaire (B), densité (B). Uniquement des tokens V2.
+   Le vocabulaire de classes de la V1 est conservé dans les contenus ; il est
+   stylé ici de façon générique (motifs d'attributs) plutôt que classe par classe.
+   ========================================================================== */
+
+.doc-page {
+  background: var(--color-surface-subtle);
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 2rem)
+    clamp(3rem, 6vw, 5rem);
+}
+
+.doc-container {
+  max-width: 68rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.doc-container > * {
+  min-width: 0;
+}
+
+/* ---- Typographie de contenu ---- */
+.doc-container p,
+.doc-container li {
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+.doc-container p {
+  margin: 0 0 1rem;
+}
+.doc-container p:last-child {
+  margin-bottom: 0;
+}
+.doc-container strong {
+  color: var(--color-text-primary);
+}
+.doc-container h1 {
+  color: var(--color-brand-navy);
+  margin-bottom: 1rem;
+}
+.doc-container h2 {
+  color: var(--color-brand-navy);
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  margin-bottom: 1rem;
+}
+.doc-container h3 {
+  color: var(--color-brand-navy);
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+.doc-container h4 {
+  color: var(--color-text-primary);
+  font-size: 1.05rem;
+  margin-bottom: 0.4rem;
+}
+.doc-container ul,
+.doc-container ol {
+  margin: 0 0 1rem;
+  padding-left: 1.4rem;
+}
+.doc-container li + li {
+  margin-top: 0.3rem;
+}
+.doc-container a {
+  color: var(--color-text-link);
+  text-underline-offset: 3px;
+}
+.doc-container a:hover {
+  color: var(--color-brand-blue);
+}
+.doc-container a:focus-visible,
+.doc-container button:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+.doc-container img {
+  max-width: 100%;
+  height: auto;
+}
+.doc-container hr {
+  border: 0;
+  border-top: 1px solid var(--color-border-subtle);
+  margin: 1.5rem 0;
+}
+.doc-container blockquote {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1.25rem;
+  border-left: 4px solid var(--color-brand-gold);
+  background: var(--color-surface-base);
+  color: var(--color-text-secondary);
+}
+
+/* ---- Sections et en-têtes ---- */
+.doc-container section,
+.doc-container [class$="-section"],
+.doc-container .content-section {
+  background: var(--color-surface-base);
+  border: 1px solid var(--color-border-default);
+  border-radius: 12px;
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+.doc-container section section,
+.doc-container section [class$="-section"] {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.doc-container .section-header,
+.doc-container .lab-header,
+.doc-container .genese-hero,
+.doc-container [class$="-hero"] {
+  margin-bottom: 0.5rem;
+}
+.doc-container .container {
+  max-width: 100%;
+  padding: 0;
+}
+.doc-container .text-center {
+  text-align: center;
+}
+.doc-container .mt-3 {
+  margin-top: 1rem;
+}
+.doc-container .mt-4 {
+  margin-top: 1.5rem;
+}
+.doc-container .mt-5 {
+  margin-top: 2rem;
+}
+.doc-container .mb-3 {
+  margin-bottom: 1rem;
+}
+.doc-container .mb-5 {
+  margin-bottom: 2rem;
+}
+
+/* ---- Bandeaux d'introduction (hero) ---- */
+.doc-container [class*="hero-split"],
+.doc-container .about-hero,
+.doc-container .profile-hero,
+.doc-container .documentation-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 4vw, 2.5rem);
+  align-items: center;
+}
+.doc-container .hero-title {
+  color: var(--color-brand-navy);
+}
+.doc-container .hero-desc,
+.doc-container .genese-lead,
+.doc-container .documentation-lead {
+  font-size: 1.1rem;
+}
+.doc-container .hero-image img,
+.doc-container .rounded-img {
+  border-radius: 12px;
+  border: 1px solid var(--color-border-default);
+}
+.doc-container .hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+/* ---- Grilles ---- */
+.doc-container [class$="-grid"],
+.doc-container [class*="-grid "],
+.doc-container .lab-list,
+.doc-container .lab-grid,
+.doc-container .card-badges + .card-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
+}
+.doc-container .lab-list {
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+/* ---- Cartes et encadrés ---- */
+.doc-container [class$="-card"],
+.doc-container [class*="-card "],
+.doc-container .glass-panel,
+.doc-container .panel,
+.doc-container [class$="-box"],
+.doc-container [class*="-box "],
+.doc-container .lab-list-item,
+.doc-container .timeline-entry,
+.doc-container .timeline-item,
+.doc-container .documentation-fact {
+  background: var(--color-surface-base);
+  border: 1px solid var(--color-border-default);
+  border-radius: 10px;
+  padding: 1.25rem;
+  min-width: 0;
+}
+.doc-container section [class$="-card"],
+.doc-container section [class*="-card "],
+.doc-container section .glass-panel {
+  background: var(--color-surface-subtle);
+}
+.doc-container .lab-list-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
+}
+.doc-container .lab-list-item:hover,
+.doc-container a[class$="-card"]:hover {
+  border-color: var(--color-border-brand);
+  background: var(--color-surface-muted);
+}
+.doc-container .takeaway-box,
+.doc-container .result-box {
+  border-left: 4px solid var(--color-brand-green);
+}
+.doc-container .challenge-box,
+.doc-container .prereq-box,
+.doc-container .archive-note {
+  border-left: 4px solid var(--color-brand-gold);
+}
+.doc-container [class$="-image"],
+.doc-container .card-image-wrapper,
+.doc-container .semester-image {
+  overflow: hidden;
+  border-radius: 8px;
+}
+.doc-container .lab-number,
+.doc-container .stat-number,
+.doc-container .rm-num,
+.doc-container .timeline-year,
+.doc-container .year {
+  color: var(--color-brand-blue);
+  font-weight: 700;
+}
+.doc-container .lab-arrow {
+  margin-left: auto;
+  color: var(--color-brand-blue);
+}
+
+/* ---- Pastilles et étiquettes ---- */
+.doc-container .badge,
+.doc-container .tag,
+.doc-container [class^="tag-"],
+.doc-container .cat-chip,
+.doc-container .tech-tag,
+.doc-container .tech-badge,
+.doc-container .sem-badge,
+.doc-container .section-tag,
+.doc-container .hero-tag,
+.doc-container .badge-tag,
+.doc-container .documentation-kicker,
+.doc-container .genese-kicker,
+.doc-container .stage-eyebrow,
+.doc-container .profile-badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  margin: 0 0.35rem 0.35rem 0;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-brand-navy);
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border-default);
+}
+.doc-container .tag-green,
+.doc-container .badge-green,
+.doc-container .status-valid,
+.doc-container .status-ok {
+  background: var(--color-text-success);
+  border-color: var(--color-text-success);
+  color: var(--color-text-on-brand);
+}
+.doc-container .tag-orange,
+.doc-container .level-learning {
+  background: var(--color-surface-muted);
+}
+
+/* ---- Boutons et actions ---- */
+.doc-container .btn,
+.doc-container [class^="btn-"],
+.doc-container .action-btn,
+.doc-container .action-link,
+.doc-container .copy-btn,
+.doc-container button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 1.1rem;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-text-on-brand);
+  background: var(--color-brand-navy);
+  border: 1px solid var(--color-brand-navy);
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.doc-container .btn:hover,
+.doc-container [class^="btn-"]:hover,
+.doc-container .action-btn:hover,
+.doc-container button:hover {
+  background: var(--color-brand-blue);
+  color: var(--color-text-on-brand);
+}
+.doc-container .btn-secondary,
+.doc-container .secondary-link,
+.doc-container .btn-sm.btn-secondary {
+  color: var(--color-brand-navy);
+  background: var(--color-surface-base);
+}
+.doc-container .btn-secondary:hover {
+  background: var(--color-surface-muted);
+  color: var(--color-brand-navy);
+}
+.doc-container .action-btn {
+  color: var(--color-brand-navy);
+  background: var(--color-surface-base);
+  border-color: var(--color-border-strong);
+}
+.doc-container .action-btn:hover {
+  color: var(--color-brand-navy);
+  background: var(--color-surface-muted);
+}
+.doc-container .lab-footer-nav,
+.doc-container .lab-action-bar,
+.doc-container .card-actions,
+.doc-container .pdf-actions,
+.doc-container .project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+/* ---- Liens vers des contenus absents de la V1 ---- */
+.doc-container .link-unavailable {
+  color: var(--color-text-muted);
+  border-bottom: 1px dashed var(--color-border-strong);
+  cursor: not-allowed;
+}
+.doc-container .btn.link-unavailable,
+.doc-container [class*="card"].link-unavailable,
+.doc-container .link-unavailable.action-btn {
+  display: inline-flex;
+  padding: 0.5rem 1.1rem;
+  background: var(--color-surface-muted);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: 8px;
+}
+
+/* ---- Code et tableaux ---- */
+.doc-container pre,
+.doc-container code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+.doc-container code {
+  padding: 0.1rem 0.35rem;
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 4px;
+  color: var(--color-text-primary);
+}
+.doc-container pre {
+  margin: 0 0 1rem;
+  padding: 1rem;
+  overflow-x: auto;
+  background: var(--color-brand-navy);
+  color: #e8eef6;
+  border-radius: 8px;
+  line-height: 1.55;
+}
+.doc-container pre code {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: inherit;
+}
+.doc-container .code-wrapper {
+  border: 1px solid var(--color-border-default);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+.doc-container .code-wrapper pre {
+  margin: 0;
+  border-radius: 0;
+}
+.doc-container .code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.4rem 0.75rem;
+  background: var(--color-surface-muted);
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+}
+.doc-container .code-header .copy-btn {
+  min-height: 2rem;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.78rem;
+}
+.doc-container table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-surface-base);
+  font-size: 0.92rem;
+}
+.doc-container th,
+.doc-container td {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--color-border-default);
+  text-align: left;
+  vertical-align: top;
+}
+.doc-container th {
+  background: var(--color-surface-muted);
+  color: var(--color-brand-navy);
+}
+.doc-container .table-responsive,
+.doc-container .documentation-table-wrapper {
+  overflow-x: auto;
+  padding: 0;
+  border: 0;
+}
+
+/* ---- Progression ---- */
+.doc-container .progress-bar {
+  height: 0.5rem;
+  background: var(--color-surface-muted);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--color-border-subtle);
+}
+.doc-container .progress-bar > * {
+  display: block;
+  height: 100%;
+  background: var(--color-brand-green);
+}
+.doc-container .progress-label {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+/* ---- Icônes, accessibilité ---- */
+.doc-container .icon-svg,
+.doc-container .tech-icon svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  flex: none;
+}
+.doc-container .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.doc-container .hidden,
+.doc-container [hidden] {
+  display: none !important;
+}
+.doc-container .mermaid {
+  overflow-x: auto;
+}
+
+/* ---- Page « traduction en attente » ---- */
+.translation-pending {
+  background: var(--color-surface-base);
+  border: 1px solid var(--color-border-default);
+  border-top: 4px solid var(--color-brand-gold);
+  border-radius: 12px;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  max-width: 42rem;
+}
+.translation-pending__kicker {
+  color: var(--color-brand-blue);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.translation-pending h1 {
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+}
+.translation-pending .btn {
+  margin: 0.5rem 0.75rem 0 0;
+}
+
+@media (max-width: 760px) {
+  .doc-container [class*="hero-split"],
+  .doc-container .about-hero,
+  .doc-container .profile-hero,
+  .doc-container .documentation-hero {
+    grid-template-columns: 1fr;
+  }
+  .doc-container .lab-list-item {
+    flex-wrap: wrap;
+  }
+}
+
+/* ---- Éléments pilotés par JavaScript (notes, stage) ---- */
+.doc-container .semester-details-drawer {
+  display: none;
+}
+.doc-container .hidden-row {
+  display: none;
+}
+.doc-container .modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(1, 36, 72, 0.55);
+}
+.doc-container .modal.is-open,
+.doc-container .modal.active,
+.doc-container .modal.show {
+  display: flex;
+}
+.doc-container .modal-content,
+.doc-container .modal-body {
+  width: 100%;
+  max-width: 36rem;
+  max-height: 90vh;
+  overflow: auto;
+  padding: 1.5rem;
+  background: var(--color-surface-base);
+  border: 1px solid var(--color-border-default);
+  border-radius: 12px;
+}
+.doc-container .modal-body .modal-img {
+  max-width: 100%;
+  height: auto;
+}
+.doc-container .modal input,
+.doc-container .modal select,
+.doc-container .modal textarea {
+  width: 100%;
+  margin-bottom: 0.75rem;
+  padding: 0.55rem 0.7rem;
+  font: inherit;
+  color: var(--color-text-primary);
+  background: var(--color-surface-base);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+}
+.doc-container .modal-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+}
+#reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  z-index: 1100;
+  background: var(--color-brand-gold);
+}
+
+/* ---- Shadow Ops : liste des membres (le défilement animé de la V1 n'est pas repris) ---- */
+.doc-container .skills-ticker-container {
+  overflow: visible;
+}
+.doc-container .ticker-track {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  animation: none;
+  width: auto;
+}
+
+/* ---- Cartes dont la cible n'existe pas (absente de la V1) : bloc, estompé, mention visible ---- */
+.doc-container [class*="card"].link-unavailable {
+  display: block;
+  opacity: 0.8;
+  background: var(--color-surface-muted);
+  border: 1px dashed var(--color-border-strong);
+  cursor: not-allowed;
+}
+.doc-container [class*="card"].link-unavailable::after {
+  content: "Contenu non disponible";
+  display: block;
+  margin-top: 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+.doc-container [class*="card"].link-unavailable * {
+  overflow-wrap: anywhere;
+}
+
+/* ---- Laboratoires : colonne de contenu + sommaire latéral ---- */
+.doc-container .lab-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15rem;
+  gap: 2rem;
+  align-items: start;
+}
+.doc-container .lab-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+}
+.doc-container .lab-sidebar {
+  position: sticky;
+  top: 5.5rem;
+  padding: 1rem 1.1rem;
+  background: var(--color-surface-base);
+  border: 1px solid var(--color-border-default);
+  border-radius: 10px;
+}
+.doc-container .lab-sidebar h3 {
+  margin: 0 0 0.6rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+}
+.doc-container .lab-sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.doc-container .lab-sidebar li + li {
+  margin-top: 0.2rem;
+}
+.doc-container .lab-sidebar a {
+  display: block;
+  padding: 0.3rem 0.6rem;
+  border-left: 3px solid transparent;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.doc-container .lab-sidebar a:hover {
+  color: var(--color-brand-navy);
+  background: var(--color-surface-muted);
+}
+.doc-container .lab-sidebar a.active {
+  color: var(--color-brand-navy);
+  font-weight: 700;
+  border-left-color: var(--color-brand-gold);
+  background: var(--color-surface-muted);
+}
+@media (max-width: 900px) {
+  .doc-container .lab-layout {
+    grid-template-columns: 1fr;
+  }
+  .doc-container .lab-sidebar {
+    position: static;
+    order: -1;
+  }
+}
+
+/* ---- Citation de l'accueil V1 (reprise dans la page Genèse) ---- */
+.doc-container .philosophy-dark-massive {
+  border-left: 4px solid var(--color-brand-gold);
+  background: var(--color-surface-base);
+  padding: 1.25rem 1.5rem;
+  color: var(--color-brand-navy);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.doc-container .philosophy-dark-massive * {
+  color: inherit;
+  margin: 0;
+}

@@ -1,3 +1,4 @@
+
 ---
 /**
  * G-RIEL IT GARDEN — V2
@@ -9,19 +10,19 @@ const isEnglish = locale === "en";
 
 const cards = [
   {
-    title: isEnglish ? "Technical Notes" : "Notes techniques",
+    title: isEnglish ? "Notes & Courses" : "Notes & cours",
     description: isEnglish
-      ? "Documentation, research, procedures and feedback from learning and experimentation."
-      : "Documentation, recherches, procédures et retours d'expérience issus des apprentissages et des expérimentations.",
+      ? "Courses, concepts, research and documentation to organize, deepen and share knowledge."
+      : "Des cours, des notions, des recherches et des documentations pour organiser, approfondir et partager les connaissances.",
     image: "/assets/images/card-notes.jpg",
     href: `/${locale}/notes`,
-    alt: isEnglish ? "Technical documentation" : "Documentation technique",
+    alt: isEnglish ? "Technical documentation and study notes" : "Documentation technique et notes de cours",
   },
   {
     title: "Home Lab",
     description: isEnglish
-      ? "An environment to explore systems, networks, virtualization and information security through experimentation."
-      : "Un environnement pour explorer les systèmes, les réseaux, la virtualisation et la sécurité informatique par l'expérimentation.",
+      ? "An experimental environment to explore systems, networks, virtualization and information security through practice."
+      : "Un environnement d'expérimentation pour explorer les systèmes, les réseaux, la virtualisation et la sécurité informatique par la pratique.",
     image: "/assets/images/card-homelab.jpg",
     href: `/${locale}/homelab`,
     alt: isEnglish ? "Home laboratory" : "Laboratoire informatique personnel",
@@ -29,8 +30,8 @@ const cards = [
   {
     title: isEnglish ? "Roadmap" : "Feuille de route",
     description: isEnglish
-      ? "Learning directions, goals and paths that progressively shape the learning journey."
-      : "Les orientations, objectifs et pistes d'apprentissage qui structurent progressivement le parcours.",
+      ? "Directions, goals and areas to explore to progressively shape the next stages of the journey."
+      : "Les orientations, objectifs et domaines à explorer pour structurer les prochaines étapes du parcours.",
     image: "/assets/images/card-roadmap.jpg",
     href: `/${locale}/roadmap`,
     alt: isEnglish ? "Learning roadmap" : "Feuille de route d'apprentissage",
@@ -38,8 +39,8 @@ const cards = [
   {
     title: isEnglish ? "Projects" : "Projets",
     description: isEnglish
-      ? "Personal, academic and collaborative ideas, designs and achievements at different stages of development."
-      : "Des idées, conceptions et réalisations personnelles, académiques ou collaboratives, à différents stades d'évolution.",
+      ? "Personal, academic and collaborative ideas, designs and achievements documented at different stages of development."
+      : "Des idées, des conceptions et des réalisations personnelles, académiques ou collaboratives, documentées à différentes étapes de leur évolution.",
     image: "/assets/images/card-projects.jpg",
     href: `/${locale}/projects`,
     alt: isEnglish ? "Projects and experiments" : "Projets et expérimentations",
@@ -63,8 +64,8 @@ const cards = [
       <p class="section-subtitle">
         {
           isEnglish
-            ? "A digital space organized into complementary areas to discover knowledge, explore experiments and follow projects as they evolve."
-            : "Un espace numérique organisé en plusieurs domaines complémentaires, pour retrouver les connaissances, découvrir les expérimentations et suivre les projets en évolution."
+            ? "A space organized into complementary areas to explore knowledge, experiment with technologies and discover evolving projects."
+            : "Un espace organisé en plusieurs domaines complémentaires pour explorer des connaissances, expérimenter des technologies et découvrir des projets en évolution."
         }
       </p>
 
@@ -118,6 +119,7 @@ const cards = [
 
   </div>
 </section>
+
 
 <style>
   /* =========================================

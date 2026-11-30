@@ -1,0 +1,13 @@
+---
+// Page migrée depuis la V1 : labs/web/lab-1.html
+import DocLayout from "../../../../layouts/DocLayout.astro";
+import content from "../../../../data/pages/fr/labs/web/lab-1.html?raw";
+---
+
+<DocLayout title={"Laboratoire : Interface Interactive en HTML, CSS et JavaScript - G-RIEL IT Garden"} description={"Laboratoire : Interface Interactive en HTML, CSS et JavaScript - G-RIEL IT Garden"} lang="fr">
+  <div data-lab-slug="lab-interactive-javascript" data-lab-category="Développement Web / Frontend">
+  <Fragment set:html={content} />
+  </div>
+  <script is:inline src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+  <script>import "../../../../scripts/labs.js";</script>
+</DocLayout>

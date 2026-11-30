@@ -1,0 +1,323 @@
+<div class="container">
+      
+      <div
+        class="toolbar-top"
+        role="toolbar"
+        aria-label="Outils de consultation et navigation"
+      >
+        <div class="search-container">
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Rechercher une activité, une tâche ou un document..."
+            aria-label="Filtrer les activités et tâches"
+          />
+        </div>
+        <div class="action-buttons">
+          <a
+            href="/fr/publications/stage-pedagogique-ii"
+            class="btn"
+          >
+            <svg
+              class="btn-icon"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              <polyline points="9 22 9 12 15 12 15 22" />
+            </svg>
+            Accueil
+          </a>
+          <button class="btn" onclick="openOriginalModal()">
+            <svg
+              class="btn-icon"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"
+              />
+              <circle cx="12" cy="13" r="3" />
+            </svg>
+            Document original (PNG)
+          </button>
+          <button class="btn" onclick="window.print()">
+            <svg
+              class="btn-icon"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="6 9 6 2 18 2 18 9" />
+              <path
+                d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"
+              />
+              <rect x="6" y="14" width="12" height="8" />
+            </svg>
+            Imprimer / PDF
+          </button>
+        </div>
+      </div>
+
+      <div class="doc-card">
+        
+        <header class="doc-header">
+          <div class="header-country">République Démocratique du Congo</div>
+          <div class="header-institution">Institut Supérieur Pédagogique</div>
+          <div class="header-sub">B.P. 127 / MBANZA-NGUNGU</div>
+          <div class="header-sub" style="font-weight: 700; margin-top: 0.4rem">
+            CENTRE D'ANIMATION PÉDAGOGIQUE ET COORDINATION DE STAGE
+          </div>
+        </header>
+
+        <div style="text-align: center">
+          <span class="badge-transcription"
+            >Transcription Numérique Fidèle</span
+          >
+        </div>
+
+        <h1 class="doc-title">
+          Description des activités et tâches à exécuter au cours du stage II
+        </h1>
+
+        <section
+          class="doc-objective"
+          aria-label="Objectif de l'unité d'enseignement"
+        >
+          <strong>Objectif de l'U.E. :</strong> mettre en application les
+          compétences professionnelles et disciplinaires dans les classes de
+          7<sup>ème</sup>, 8<sup>ème</sup> de l'EB, 1<sup>ère</sup> et 2<sup
+            >ème</sup
+          >
+          des humanités du secondaire sous la supervision d'un encadrant.
+        </section>
+
+        <div class="table-responsive">
+          <table class="doc-table" id="planning-table">
+            <thead>
+              <tr>
+                <th scope="col" class="col-activity">Activité</th>
+                <th scope="col" class="col-tasks">Tâches à exécuter</th>
+                <th scope="col" class="col-hours">Heures hebdom.</th>
+                <th scope="col" class="col-doc">Document de vérification</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+              <tr class="section-row" data-section="I">
+                <td>I. Activités en classe</td>
+                <td></td>
+                <td class="hours-cell">Total : 12 h</td>
+                <td></td>
+              </tr>
+
+              <tr data-section="I">
+                <td rowspan="5">
+                  Planification des activités d'enseignement et Apprentissage
+                </td>
+                <td>Elaboration prévision des matières</td>
+                <td class="hours-cell">0.1 h</td>
+                <td rowspan="3">Carnets de prévision des matières</td>
+              </tr>
+              <tr data-section="I">
+                <td>Tenue régulière de la prévision de matières</td>
+                <td class="hours-cell">0.1 h</td>
+              </tr>
+              <tr data-section="I">
+                <td>Elaboration des fiches d'exploitation de matrices</td>
+                <td class="hours-cell">0.2 h</td>
+              </tr>
+              <tr data-section="I">
+                <td>Conception des matériels didactiques</td>
+                <td class="hours-cell">0.2 h</td>
+                <td>Fiches techniques</td>
+              </tr>
+              <tr data-section="I">
+                <td>Tenue des documents pédagogiques</td>
+                <td class="hours-cell">0.1 h</td>
+                <td>Documents pédag</td>
+              </tr>
+
+              <tr data-section="I">
+                <td>Pilotage des séquences didactiques</td>
+                <td>Pilotage des séquences d'enseignement / Apprentissage</td>
+                <td class="hours-cell">10 h</td>
+                <td>FEM ; et autres doc. Pédag.</td>
+              </tr>
+
+              <tr data-section="I">
+                <td>Consolidation</td>
+                <td>Séances d'exercices et travaux pratiques</td>
+                <td class="hours-cell">0.5 h</td>
+                <td>FEM</td>
+              </tr>
+
+              <tr data-section="I">
+                <td rowspan="3">Evaluation des élèves et remédiation</td>
+                <td>T. D ; Interrogations, Devoirs, etc.</td>
+                <td class="hours-cell">0.5 h</td>
+                <td>Questionnaires et cahiers de côtes.</td>
+              </tr>
+              <tr data-section="I">
+                <td>Séances de remédiation</td>
+                <td class="hours-cell">0.1 h</td>
+                <td>FEM</td>
+              </tr>
+              <tr data-section="I">
+                <td>Surveillance des évaluations et examens</td>
+                <td class="hours-cell">0.2 h</td>
+                <td>Cahier de stage</td>
+              </tr>
+
+              <tr class="section-row" data-section="II">
+                <td>II. Activités Hors – Classe</td>
+                <td></td>
+                <td class="hours-cell">Total : 9 h</td>
+                <td></td>
+              </tr>
+
+              <tr data-section="II">
+                <td rowspan="7">
+                  Participation aux activités administratives et pédagogiques
+                </td>
+                <td>
+                  Participation aux réunions administratives et pédagogiques
+                </td>
+                <td class="hours-cell">0.2 h</td>
+                <td>Cahier de stage</td>
+              </tr>
+              <tr data-section="II">
+                <td>Participation aux séances du Sernafor</td>
+                <td class="hours-cell">1 h</td>
+                <td>Cahier de stage</td>
+              </tr>
+              <tr data-section="II">
+                <td>
+                  Accompagnement du Préfet des Etudes / Conseiller Pédagogique
+                  de l'école à la visite des classes et assistance à la séance
+                  de critique des leçons visitées (Au moins deux séances au
+                  cours du stage)
+                </td>
+                <td class="hours-cell">0.3 h</td>
+                <td>Cahier de stage</td>
+              </tr>
+              <tr data-section="II">
+                <td>
+                  Accompagnement du Directeur de Discipline (DD) à la gestion de
+                  l'ordre, de la discipline à l'école.
+                </td>
+                <td class="hours-cell">2.5 h</td>
+                <td>Cahier de stage</td>
+              </tr>
+              <tr data-section="II">
+                <td>
+                  Accompagnement du DD à la supervision du maintien de la
+                  propreté, d'un environnement salubre à l'école et de la bonne
+                  santé des élèves
+                </td>
+                <td class="hours-cell">2.5 h</td>
+                <td>Cahier de stage</td>
+              </tr>
+              <tr data-section="II">
+                <td>
+                  Séance d'échange hebdomadaire avec le Conseiller pédagogique
+                  de l'école et le titulaire sur le déroulement de s activités
+                  du stage et de la suite du stage.
+                </td>
+                <td class="hours-cell">1.5 h</td>
+                <td>Cahier de stage</td>
+              </tr>
+              <tr data-section="II">
+                <td>
+                  Accompagnement du C.E./C.P. à la tenue de certains documents
+                  de bureaux
+                </td>
+                <td class="hours-cell">0.2 h</td>
+                <td>Cahier de stage</td>
+              </tr>
+
+              <tr data-section="II">
+                <td rowspan="2">
+                  Participation à l'encadrement des élèves durant les activités
+                  parascolaires
+                </td>
+                <td>
+                  Participation aux activités culturelles et/ou religieuses
+                </td>
+                <td class="hours-cell">0.6 h</td>
+                <td>Cahier de stage</td>
+              </tr>
+              <tr data-section="II">
+                <td>Participation aux activités sportives</td>
+                <td class="hours-cell">0.2 h</td>
+                <td>Cahier de stage</td>
+              </tr>
+
+              <tr class="section-row" data-section="III">
+                <td>III. Rédaction du rapport de stage</td>
+                <td></td>
+                <td class="hours-cell">Total : 1 h</td>
+                <td>Brouillon R. Stage</td>
+              </tr>
+
+              <tr class="total-row">
+                <td colspan="2">Total</td>
+                <td class="hours-cell">22 heures</td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <footer class="doc-footer-note">
+          <p>
+            <strong>Note de transparence documentaire :</strong>
+            Cette page présente une transcription numérique réalisée à partir
+            d'un document remis dans le cadre du stage pédagogique II à
+            l'Institut Supérieur Pédagogique de Mbanza-Ngungu. Elle est proposée
+            à des fins de consultation et d'archivage documentaire dans le
+            <em>G-RIEL IT Garden.</em> Cette transcription ne constitue pas une
+            publication officielle de l'établissement et ne remplace pas le
+            document original.
+          </p>
+        </footer>
+      </div>
+    </div>
+
+    <div
+      id="original-modal"
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Photographie du document original"
+    >
+      <div class="modal-body">
+        <button class="modal-close" onclick="closeOriginalModal()">
+          ✕ Fermer
+        </button>
+        <h3 style="margin-bottom: 0.75rem; color: var(--color-brand-navy)">
+          Document original (Source numérisée)
+        </h3>
+        
+        <img
+          src="/assets/stage/documents/planification/activites-taches-original.png"
+          alt="Numérisation du document officiel de l'ISP Mbanza-Ngungu"
+          class="modal-img"
+        />
+      </div>
+    </div>

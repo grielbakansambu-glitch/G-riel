@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && pagefind --site dist && node scripts/generate-site-map.mjs && node scripts/generate-sitemap.mjs && node scripts/generate-sw.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
@@ -16,5 +16,8 @@
   },
   "allowScripts": {
     "esbuild": true
+  },
+  "devDependencies": {
+    "pagefind": "^1.6.0"
   }
 }

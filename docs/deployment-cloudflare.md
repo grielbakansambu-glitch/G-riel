@@ -1,80 +1,87 @@
-# Déploiement sur Cloudflare Pages
+# Déploiement sur Cloudflare Pages — préparation
 
-> Document de configuration cible, rédigé au Lot 0. **Aucun déploiement n'a été effectué** : les éléments marqués « à valider » seront confirmés lors du premier déploiement d'aperçu.
+> Documentation de configuration. **Aucun déploiement n'a été effectué** et aucune configuration distante (Cloudflare, Supabase, Worker) n'a été modifiée. Les éléments « à valider » le seront sur le premier déploiement d'aperçu.
 
-## 1. Paramètres du projet
+## 1. Paramètres du projet Pages
 
 | Paramètre | Valeur |
 |---|---|
-| Hébergeur | Cloudflare Pages |
-| URL cible | `https://griel-it-garden.pages.dev` (si indisponible, **ne pas choisir un autre nom sans décision du propriétaire**) |
-| Dépôt de code | GitHub, dépôt `G-riel` |
-| Branche de production | **`v2`** — la branche `main` contient la V1 destinée à GitHub Pages et ne doit pas être déployée sur ce projet |
-| Framework | Astro, génération statique (mode par défaut, aucun adaptateur) |
-| Commande de build | `npm run build` |
+| URL cible | `https://griel-it-garden.pages.dev` (si indisponible : ne pas choisir un autre nom sans décision du propriétaire ; `site` dans `astro.config.mjs` devra alors être mis à jour) |
+| Dépôt | GitHub, dépôt `G-riel` — branche de production **`v2`** (la branche `main` contient la V1 pour GitHub Pages et ne doit pas être déployée ici) |
+| Framework | Astro, génération statique, aucun adaptateur |
+| Commande de build | `npm run build` (voir §2) |
 | Répertoire de sortie | `dist` |
-| Préfixe (`base`) | Aucun : le site est servi à la racine |
-| `site` (Astro) | `https://griel-it-garden.pages.dev` (`astro.config.mjs`) |
+| Préfixe `base` | Aucun : site servi à la racine |
+| Node.js | `22` via `.node-version` (Pages ne lit pas `engines` ; Astro 7 exige ≥ 22.12) |
 
-## 2. Version de Node.js
+## 2. Ce que fait `npm run build`
 
-- La V2 (Astro 7) exige Node.js ≥ 22.12 (`package.json`, champ `engines`).
-- Cloudflare Pages **ne lit pas** le champ `engines` : la version est fixée par le fichier `.node-version` (contenu : `22`).
-- Une variable `NODE_VERSION` définie dans le tableau de bord aurait priorité sur ce fichier. Elle n'est volontairement pas définie, pour conserver une seule source.
-- À valider : relever la version de Node affichée dans le journal du premier build (doit être ≥ 22.12).
+`astro build` puis trois générateurs (sans dépendance supplémentaire) :
+1. `scripts/generate-site-map.mjs` → `dist/site-map.json` : carte du Garden générée à partir des pages réellement construites (liens du contenu principal) + des PDF présents + des liens de la page Notes (issus de `src/data/isp-courses.json`).
+2. `scripts/generate-sitemap.mjs` → `dist/sitemap.xml` et `dist/robots.txt` : uniquement les pages indexables ; `hreflang` repris des pages (donc uniquement les traductions validées).
+3. `scripts/generate-sw.mjs` → `dist/sw.js` : service worker dont l'identifiant de cache change à chaque contenu différent.
 
-## 3. Variables d'environnement
+Toute nouvelle page ajoutée dans `src/pages/fr/` est automatiquement prise en compte par la carte et le sitemap.
 
-Les noms attendus figurent dans `.env.example` (aucune valeur dans le dépôt). Elles seront utilisées dans les lots Assistant et Laboratoires. Le préfixe `PUBLIC_` rend la valeur visible dans le navigateur : n'y placer que des valeurs publiques.
+## 3. Variables d'environnement (noms uniquement)
 
-## 4. URL, barres obliques finales et canonical
+À définir dans Cloudflare Pages (Settings > Variables and Secrets) — **jamais dans le dépôt**. Voir `.env.example`.
 
-- Astro génère des pages au format dossier (`/fr/about/index.html`).
-- Cloudflare Pages sert ces pages à l'adresse avec barre finale et redirige l'adresse sans barre vers la version avec barre (à valider en aperçu).
-- Les liens de l'accueil V2 sont écrits sans barre finale (`/fr/about`) : ils fonctionneront avec une redirection. Ils ne sont pas modifiés (accueil validé).
-- Les balises `canonical`, `hreflang` et Open Graph utilisent la forme **avec** barre finale.
-- Les `hreflang` ne sont émis que pour des routes réellement publiées dans les deux langues (découverte automatique à partir de `src/pages`, voir `src/i18n/utils.ts`).
+| Variable | Usage | Obligatoire |
+|---|---|---|
+| `PUBLIC_SUPABASE_URL` | URL du projet Supabase des laboratoires | Pour activer l'envoi d'avis |
+| `PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Clé **publishable** Supabase (jamais service_role) | Pour activer l'envoi d'avis |
+| `PUBLIC_ASSISTANT_WORKER_URL` | URL du Worker de l'assistant | Non : la valeur de la V1 est utilisée par défaut |
 
-## 5. En-têtes HTTP
+Sans les variables Supabase, les laboratoires restent consultables ; l'envoi d'avis affiche « n'est pas disponible » et aucun appel distant n'est émis. Ces variables sont lues **au build** : un nouveau déploiement est nécessaire après modification.
 
-Le fichier `public/_headers` est copié à la racine de `dist` au build. Il définit uniquement :
-- `/sw.js` et `/manifest.webmanifest` : `Cache-Control: no-cache` (fichiers à créer au lot PWA) ;
-- `/_astro/*` : cache long et immuable (fichiers à empreinte de contenu).
+## 4. URL, barres obliques finales, pages introuvables
 
-## 5 bis. Pages introuvables (404)
+- Pages au format dossier (`/fr/about/index.html`) ; Pages redirige l'adresse sans barre finale vers la version avec barre. `canonical`, `hreflang` et `sitemap.xml` utilisent la forme avec barre.
+- `src/pages/404.astro` → `dist/404.html` : sans ce fichier, Pages renverrait la racine avec un statut 200 pour toute route inconnue. Vérifié en émulation locale : routes inconnues → 404 avec la page 404. À revalider en aperçu.
 
-- Cloudflare Pages suppose une application monopage lorsqu'il n'existe pas de `404.html` à la racine : une route inconnue renvoie alors le contenu de la racine, avec un statut 200 (« soft 404 », défavorable au référencement).
-- `src/pages/404.astro` génère `dist/404.html` : Pages renvoie alors un vrai statut 404 avec cette page.
-- La page est autonome (sans Header ni Footer, dont le contenu dépend de la langue de la page) et bilingue : les deux versions sont dans le HTML ; un court script choisit la langue d'après l'adresse (`/en/…` → anglais, `/fr/…` → français), sinon d'après la langue du navigateur. Sans JavaScript, les deux versions s'affichent l'une sous l'autre.
-- Elle ne contient que des liens vers les accueils `/fr/` et `/en/` : aucune page non migrée n'est proposée.
-- Ses tokens et styles de base sont lus en texte brut (`?raw`) depuis `src/styles/` et injectés dans la page elle-même, et son CSS est en `<style is:inline>`. Cela évite qu'Astro modifie l'empaquetage CSS des accueils (vérifié : `/fr/` et `/en/` restent identiques octet pour octet).
-- Vérifié en émulation locale de Pages : `/fr/about`, `/en/zzz/deep/path` et toute route inconnue répondent 404 avec cette page. À revalider sur le premier déploiement d'aperçu.
+## 5. En-têtes HTTP (`public/_headers`)
 
-## 6. Stockage des PDF
+`/sw.js` et `/manifest.webmanifest` : `Cache-Control: no-cache` ; `/_astro/*` : cache long immuable.
 
-- 50 PDF (≈ 119 Mo) à conserver intégralement.
-- Cloudflare Pages limite un fichier de site à 25 MiB (26 214 400 octets) et le site à 20 000 fichiers.
-- **49 PDF** respectent la limite et seront servis comme ressources statiques (`public/assets/PDF/…`).
-- **`angla-1.pdf`** (28 053 355 octets) dépasse la limite : l'original sera conservé dans un bucket R2 et servi, à la même URL, par une fonction Pages liée à ce bucket. Ce PDF ne doit donc **pas** être placé dans `public/`.
-  - SHA-256 de l'original : `074f1c0bfd4b77b1aa692c68f434ae4f2c2f10ef5c42c3730d20b9b506503b5c`.
-  - Prototype testé en émulation locale (GET complet, plages d'octets, 416, HEAD, ETag, MIME, téléchargement). Non encore testé sur le vrai R2.
-  - Mise en œuvre prévue au lot Notes/PDF : fonction, liaison R2 (tableau de bord : Settings > Bindings), vérification du SHA-256 en production.
+## 6. PDF et R2
 
-## 7. Worker de G-RIEL Assistant et CORS
+- 49 PDF statiques dans `public/assets/PDF/` (≤ 25 MiB, limite de Pages par fichier).
+- `angla-1.pdf` (28053355 octets > 26 214 400) **ne doit pas** se trouver dans `public/` (le déploiement échouerait). Original conservé dans `migration-archive/r2-originals/isp/s1/angla-1.pdf`, SHA-256 `074f1c0bfd4b77b1aa692c68f434ae4f2c2f10ef5c42c3730d20b9b506503b5c`.
+- `functions/assets/PDF/isp/s1/angla-1.pdf.js` le sert à l'URL historique depuis R2 (type `application/pdf`, requêtes Range, ETag, téléchargement via `?download`).
 
-- Le widget envoie un `POST` JSON au Worker existant : le navigateur effectue donc une pré-vérification `OPTIONS`.
-- Le Worker doit autoriser l'origine `https://griel-it-garden.pages.dev`, la méthode `POST` et l'en-tête `content-type`. Les URL d'aperçu (`<hash>.griel-it-garden.pages.dev`) devront suivre un motif strict.
-- La liste d'origines actuellement autorisées est **inconnue** (code du Worker non fourni). Contrôle à effectuer depuis un poste ayant accès au Worker :
+**Configuration externe à réaliser (non faite) :**
+1. Créer un bucket R2, par exemple `griel-pdf-originals` (tableau de bord Cloudflare > R2).
+2. Téléverser l'original sans le modifier :
+   `npx wrangler r2 object put griel-pdf-originals/isp/s1/angla-1.pdf --file migration-archive/r2-originals/isp/s1/angla-1.pdf --content-type application/pdf --remote`
+3. Dans le projet Pages : Settings > Bindings > **R2 bucket** : nom de variable **`PDF_BUCKET`**, bucket `griel-pdf-originals` (Production et Preview). Puis redéployer.
+4. Vérifier sur l'aperçu :
+   - `curl -s https://<aperçu>/assets/PDF/isp/s1/angla-1.pdf | sha256sum` doit donner `074f1c0bfd4b77b1aa692c68f434ae4f2c2f10ef5c42c3730d20b9b506503b5c` ;
+   - `curl -s -D - -o /dev/null -H "Range: bytes=0-99" <URL>` doit répondre `206` avec `Content-Range: bytes 0-99/28053355` ;
+   - `curl -sI <URL>` : `Content-Type: application/pdf`.
+5. Vérifier que `_routes.json` (généré par Pages) n'invoque la fonction que pour ce chemin.
 
-```
-curl -i -X OPTIONS "<URL_DU_WORKER>" \
-  -H "Origin: https://griel-it-garden.pages.dev" \
-  -H "Access-Control-Request-Method: POST" \
-  -H "Access-Control-Request-Headers: content-type"
-```
+Tests réalisés : émulation locale uniquement (voir `MIGRATION.md`). **Le fonctionnement sur le vrai R2 n'est pas vérifié.**
+Sauvegarde/intégrité : `node scripts/sync-v1-assets.mjs "<dossier V1>"` recopie les 50 PDF et vérifie leur SHA-256 d'après `src/data/pdf-registry.json`.
 
-## 8. Après la mise en ligne
+## 7. G-RIEL Assistant : Worker et CORS (bloqué par dépendance externe)
 
-- Google Search Console : la nouvelle origine doit être vérifiée séparément (le fichier de vérification V1 est lié à l'ancienne adresse).
-- Anciennes URL GitHub Pages : prévoir des pages de redirection sur la V1 (table de correspondance au lot final).
-- `sitemap.xml` et `robots.txt` : à créer une fois les pages migrées (lot de contrôle qualité).
+- Le widget envoie un `POST` JSON `{message, context}` au Worker existant (réponse au format Gemini Interactions API). Contexte : `/griel-memory.json` + `/site-map.json` + page courante, servis à la racine.
+- Le navigateur effectue une pré-vérification `OPTIONS` : le Worker doit autoriser l'origine `https://griel-it-garden.pages.dev`, la méthode `POST` et l'en-tête `content-type` ; les URL d'aperçu (`<hash>.griel-it-garden.pages.dev`) nécessitent un motif strict sur ce projet (pas de joker sur tout `pages.dev`).
+- Code du Worker non fourni : sa liste d'origines, ses variables, son modèle, ses limites de débit et sa journalisation sont **inconnus** ; il n'est pas modifié.
+- Contrôle à lancer depuis un poste qui atteint le Worker :
+  `curl -i -X OPTIONS "<URL_DU_WORKER>" -H "Origin: https://griel-it-garden.pages.dev" -H "Access-Control-Request-Method: POST" -H "Access-Control-Request-Headers: content-type"`
+
+## 8. Supabase (laboratoires)
+
+Un seul projet partagé par les labs (RPC `get_or_create_laboratory`, tables `feedback_types` et `lab_feedbacks`, d'après le code client). Aucune modification distante. Le lab « security » n'a pas de `data-lab-slug` en V1 (aucun enregistrement) et `lab-2` est « en préparation » (aucun enregistrement) : **aucun slug n'a été inventé**, pour ne pas créer de lignes dans la base distante. Politiques RLS et schéma : non vérifiables sans accès.
+
+## 9. PWA
+
+Manifest `/manifest.webmanifest` (`start_url` `/fr/`, `scope` `/`) ; service worker `/sw.js` enregistré en production uniquement. Pages HTML : réseau d'abord (jamais de page obsolète en ligne), cache puis `/offline/` en secours ; `/_astro/*` : cache d'abord ; PDF, requêtes Range, autres origines : jamais interceptés. À valider après déploiement : installation sur mobile, audit Lighthouse, icône « maskable » (non fournie).
+
+## 10. Après la mise en ligne
+
+- Google Search Console : vérifier la nouvelle origine (le fichier de vérification V1 est lié à l'ancienne adresse) puis soumettre `/sitemap.xml`.
+- Anciennes URL GitHub Pages : ajouter des pages de redirection sur la V1 (correspondances dans `MIGRATION.md` §2).
+- Traductions anglaises : à fournir/valider page par page (31 pages en attente).

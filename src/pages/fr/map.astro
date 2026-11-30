@@ -1,0 +1,52 @@
+---
+// Carte automatique du Garden. Les données (/site-map.json) sont générées à chaque build
+// par scripts/generate-site-map.mjs à partir des pages réellement présentes dans dist/.
+import DocLayout from "../../layouts/DocLayout.astro";
+import mapCssUrl from "../../styles/map.css?url";
+---
+
+<DocLayout title="Carte du Garden — G-RIEL IT Garden" description="Carte interactive et automatique du G-RIEL IT Garden : pages, laboratoires, ressources PDF et relations entre les contenus." lang="fr">
+  <link slot="head" rel="stylesheet" href={mapCssUrl} />
+  <section class="map-intro">
+    <h1>Carte du Garden</h1>
+    <p>
+      Cette carte est générée automatiquement à partir des pages et des liens réellement présents dans le Garden.
+      Chaque nœud est une page ou un document PDF ; chaque trait est un lien entre deux contenus.
+    </p>
+  </section>
+
+  <div class="garden-map" role="region" aria-label="Carte interactive du Garden">
+    <div id="status">Chargement de la carte G-RIEL…</div>
+    <div id="header-ui" class="panel">
+      <h2>Structure du Garden</h2>
+      <p>Explorer la structure réelle du Garden</p>
+      <div id="stats-badge">Chargement des données…</div>
+    </div>
+    <div id="search-panel" class="panel">
+      <input id="search-input" type="search" placeholder="Rechercher une page, un lab, un PDF…" autocomplete="off" aria-label="Rechercher dans la carte" />
+      <div id="search-result"></div>
+    </div>
+    <div id="legend" class="panel">
+      <div class="legend-item"><div class="legend-dot" style="background: #0368cd"></div>Racine</div>
+      <div class="legend-item"><div class="legend-dot" style="background: #012448"></div>Pages &amp; identité</div>
+      <div class="legend-item"><div class="legend-dot" style="background: #1c8d06"></div>Laboratoires</div>
+      <div class="legend-item"><div class="legend-dot" style="background: #dba10f"></div>Ressources &amp; PDF</div>
+      <div class="legend-item"><div class="legend-dot" style="background: #dc2626"></div>Orphelin</div>
+    </div>
+    <div id="details-panel" class="panel">
+      <h2 id="details-title"></h2>
+      <p id="details-path"></p>
+      <div id="details-meta"></div>
+      <button id="details-open" class="control-btn" type="button">Ouvrir</button>
+    </div>
+    <div id="controls">
+      <button id="reset-view" class="control-btn" type="button">⊙ Recentrer</button>
+      <button id="toggle-labels" class="control-btn" type="button">Aa Libellés</button>
+      <button id="clear-selection" class="control-btn" type="button">✕ Effacer</button>
+    </div>
+    <div id="canvas-container"></div>
+  </div>
+
+  <script is:inline src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script>import "../../scripts/garden-map.js";</script>
+</DocLayout>

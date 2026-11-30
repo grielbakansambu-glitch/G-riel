@@ -1,0 +1,306 @@
+{
+ "description": "Registre d'intégrité des PDF de la V1 (50 originaux). 'static' : public/<path> ; 'r2' : migration-archive/r2-originals/<path sans assets/PDF/> + bucket R2 servi par functions/.",
+ "limitCloudflarePagesBytes": 26214400,
+ "files": [
+  {
+   "path": "assets/PDF/CV_de_Gabriel_BAKANSAMBU.pdf",
+   "bytes": 822555,
+   "sha256": "54e0ea21fe1e3bc64c8f86af54254522f6fe5ca820050b1b87a4b1fcd55a8d2f",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/SIGADP_Dossier_Analyse.pdf",
+   "bytes": 592022,
+   "sha256": "21c12dcfadb8cfb8ffa251be8c8751dba94733654b752d66ffb41e9263a82cf5",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/ccna-introduction.pdf",
+   "bytes": 2484046,
+   "sha256": "a14c8d155cf844d76a11b8f912ab6d9bb75ab167892c3e879be6d22694b55333",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s1/angla-1.pdf",
+   "bytes": 28053355,
+   "sha256": "074f1c0bfd4b77b1aa692c68f434ae4f2c2f10ef5c42c3730d20b9b506503b5c",
+   "storage": "r2"
+  },
+  {
+   "path": "assets/PDF/isp/s1/expression-francaise.pdf",
+   "bytes": 903449,
+   "sha256": "a1dc580e74f2dc70ae394b58cb9cf18caf9c18d9b9987b2772052454a0f56d6c",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s1/informatique-bureautique.pdf",
+   "bytes": 10557924,
+   "sha256": "96f6ef0212515b7caf6ec9e1a6c406f14cc09dd2e23f3a4529676eb68d389669",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s1/informatique-societe.pdf",
+   "bytes": 641440,
+   "sha256": "f9c63b4865a5e31661b8fa8db7f47ac332328d9d4a4e202a82a374b4eb674e64",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s1/intro-recherche.pdf",
+   "bytes": 165759,
+   "sha256": "f9765207531a53b98fd4f8758ad0b5ab7bf2c27e7cfba8558872898483c8ee28",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s1/mathematiques.pdf",
+   "bytes": 1478485,
+   "sha256": "834146239d756ad4b287d465561560bd31aae4be01822ff0caccb920ffa3401c",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s1/theorie-systemes.pdf",
+   "bytes": 1689951,
+   "sha256": "09bd57989089d6a28da3bd7819eb587626ba71fbb2c07afadb06070e9df0be13",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s2/algorithmique.pdf",
+   "bytes": 1874625,
+   "sha256": "405b3aed0ce662a77cc04a2d4db8d85084dcbb4a771826ba920006af2ea29e56",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s2/comptabilite.pdf",
+   "bytes": 864065,
+   "sha256": "c5037f4295176b41e570c415ba35942f50554ca453890c3a9c5c82cf9eb4a1b7",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s2/didactique-informatique.pdf",
+   "bytes": 1241369,
+   "sha256": "ef509c38b0e40d732f91e268f387eda26518a79e2b71fd1ead5f78af1bd75ccf",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s2/statistique.pdf",
+   "bytes": 1324875,
+   "sha256": "d1e0535f3cfd9beda0a4e787b9de63438e6307ed0d3224e1829ef68f53ea098e",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s2/tech-construction.pdf",
+   "bytes": 1706402,
+   "sha256": "4a2c9fba01b404233e99a87b715e5acbc01a3319a3b092b082f44eeb299d945d",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s2/tech-mecanique.pdf",
+   "bytes": 1730016,
+   "sha256": "0d4c9e42feed89353d2f0bdebfadf74836d9f41595d79bd8031bcfc828f492c9",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s2/valeurs-rdc.pdf",
+   "bytes": 674226,
+   "sha256": "afcbf299c7bf5c7205e680a9f96da158fdf8da253e581b73bda45d28ae4de813",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s3/anglais-2.pdf",
+   "bytes": 196384,
+   "sha256": "d8ce8bf98177efa24a4fffeacfbae0083652e89369c750d5fa15c6fc724840d5",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s3/diversite-culturelle.pdf",
+   "bytes": 518965,
+   "sha256": "d86def93df38c1809ee13ceabba2d7bca77dd94e4cf86f1a6102efe7c2525916",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s3/enjeux-env.pdf",
+   "bytes": 2304233,
+   "sha256": "5c981c15330b75ab97d91584b760f674c19db0bac85e3a67adb5e1cd54709b20",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s3/marketing-digital.pdf",
+   "bytes": 5916276,
+   "sha256": "048dc9131f2e0cd507750d0fc658d2d7b54e4aa4cb884fbf44a862cac8322f19",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s3/materiels-didactiques.pdf",
+   "bytes": 3285970,
+   "sha256": "c97ec563d3373373ae2890cdb802b617fc2071f464b53392b3c7f4fdc6d68dfd",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s3/modelisation-bd.pdf",
+   "bytes": 1319332,
+   "sha256": "a66a122461a05a95f37fa79dd4ac8ea15c81796a0c9dae132bebd6729b587ed4",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s3/prog-imperative.pdf",
+   "bytes": 5139816,
+   "sha256": "bcf07ff94f7da16fa5880a51d560591ebe96e9ba195e690981fff96651f035a4",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s3/tech-commerce.pdf",
+   "bytes": 363591,
+   "sha256": "1cb0bf8bc1cf18400ca0b02b4e69e04c3c7cdba18b86dcff446a9f6474bd8d48",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s4/aols.pdf",
+   "bytes": 468512,
+   "sha256": "863993e9b7ab4f934d772a62a9d6b4c0cc32ad3558ae650d10088b5bb52ebbe3",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s4/architecture-ordinateurs.pdf",
+   "bytes": 9841576,
+   "sha256": "d76fefc3941fbb32c4938c653f73f6f8af8296b761cde718f941bc993785e4e6",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s4/comptabilite-2.pdf",
+   "bytes": 3625033,
+   "sha256": "b7f40d6786b7882df54c2b3aa50c77c62cc6f55937e64613806c223e6b66b5d5",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s4/programmation-web.pdf",
+   "bytes": 2249635,
+   "sha256": "662a6c38c0e66ef4564e836f8d2e4f77220b5de26d7742154453fb85d8da3622",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s4/psychologie.pdf",
+   "bytes": 905558,
+   "sha256": "13a4598e4bd9bee537cb19fce9f4fa7998a16f3f93799f36eac487d07e35d5b3",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s4/stage-1.pdf",
+   "bytes": 1016038,
+   "sha256": "618a66dbe3bf2a3b25af7065c53682afa4f48ef0fda25f61129a42ca27b04dfb",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s4/structures-donnees.pdf",
+   "bytes": 1874625,
+   "sha256": "405b3aed0ce662a77cc04a2d4db8d85084dcbb4a771826ba920006af2ea29e56",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s5/didactique-physique.pdf",
+   "bytes": 1612188,
+   "sha256": "ce248e68897e2b98906c9e21a14c74655812c919738598532b96c332869599b3",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s5/didactique-tech.pdf",
+   "bytes": 246014,
+   "sha256": "196320ff4e86e8d7763db6957c7716ef26e3d983f23de339cade3f9443e6ae15",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s5/gestion-classe.pdf",
+   "bytes": 8192,
+   "sha256": "24a26be5d13e553bc41a418cc8bede6d5626edc90dc2a4ce139bcc39a6a13b9a",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s5/logiciel-tableur.pdf",
+   "bytes": 688240,
+   "sha256": "52e06fbb77abaebbdddf766e8dbc51ce836fa3c695b985edafaf7212871c4857",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s5/mesure-evaluation.pdf",
+   "bytes": 11513845,
+   "sha256": "efa3908e74cf121211120462efe21888db5a5b027fbebb83bddb691b77161a8f",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s5/securite-informatique.pdf",
+   "bytes": 381322,
+   "sha256": "35286302b1764fd3648bd281c8094ede1e041101f9cafdd38c5d3436265d5209",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s5/soutenance-stage2.pdf",
+   "bytes": 1121750,
+   "sha256": "7cb030cff7047705a39605d57cca06cbf796b20a9d6fa855bcdfa1946f951880",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s6/anglais-3.pdf",
+   "bytes": 363870,
+   "sha256": "20ec528a3e74901510ed4c1dc343ffdc5e12147749350a8688af0209291b9d19",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s6/commerce-electronique.pdf",
+   "bytes": 1850215,
+   "sha256": "9770304f3a4e6f000ce55c94988c05db2fc0ad30fc299ecceaccd9eb9010ab2c",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s6/genie-logiciel.pdf",
+   "bytes": 32519,
+   "sha256": "38a9508188a2ecce3c32e4810a2b71d0c633d09d564b33e6e14109f3f34cfe19",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s6/prog-mobile.pdf",
+   "bytes": 1407047,
+   "sha256": "f6f2c7dd12a784605c893743fee3f3ab618d108c3fa22067e460dfa5a4d01a1a",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s6/recherche-operationnelle.pdf",
+   "bytes": 910681,
+   "sha256": "b7874d22b968c1ca576a0f73b3aa8d7c21785b6ed4c086deb4a922a3f052134c",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s6/reseaux-informatiques.pdf",
+   "bytes": 1540957,
+   "sha256": "8abc756c22f0dc02397ae29f0e6863d1ee3d02fb5c43f636aa4ec00d5aa00194",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/isp/s6/tech-electronique.pdf",
+   "bytes": 3045267,
+   "sha256": "709eebc13ddd48fca3e896085a337bf47b7361a7e58455e4054560c9dfeea6f8",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/kali-linux.pdf",
+   "bytes": 1667228,
+   "sha256": "9c44903fe7267df60e0c23234ffa59e53f8c13d3d54b66be19c5084d83d4222b",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/linux-admin.pdf",
+   "bytes": 487944,
+   "sha256": "0acbabb53de149b34106f387892d2de78142219a75557110ecbf5d388d4daa30",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/rapport-stage-badika.pdf",
+   "bytes": 1134122,
+   "sha256": "57bb87f25e7a941be8172b4b50612e6c8db786a0d6ebc412d17470505e4f7b17",
+   "storage": "static"
+  },
+  {
+   "path": "assets/PDF/sacerdoce_batisseur.pdf",
+   "bytes": 276402,
+   "sha256": "98467524461e3ee983b678d2af07d45f9a5016ef8171694d579588c79197676b",
+   "storage": "static"
+  }
+ ]
+}

@@ -1,0 +1,290 @@
+{
+  "s1": {
+    "title": "Licence 1 • Semestre 1",
+    "courses": [
+      {
+        "name": "Expression orale et écrite en français",
+        "teacher": "Ass. Bafueni",
+        "pdf": "/assets/PDF/isp/s1/expression-francaise.pdf",
+        "source": "Support fourni dans le cadre du cours"
+      },
+      {
+        "name": "Théorie des systèmes d'exploitation",
+        "teacher": "CT Mpemba",
+        "pdf": "/assets/PDF/isp/s1/theorie-systemes.pdf",
+        "source": "Support fourni dans le cadre du cours"
+      },
+      {
+        "name": "Introduction à la recherche et méthodologie du travail",
+        "teacher": "Ass. Lulengo",
+        "pdf": "/assets/PDF/isp/s1/intro-recherche.pdf",
+        "source": "Support fourni dans le cadre du cours"
+      },
+      {
+        "name": "Histoire et épistémologie de l'informatique/bureautique",
+        "teacher": "Ass. Kizodisa",
+        "pdf": "/assets/PDF/isp/s1/informatique-bureautique.pdf",
+        "source": "Support fourni dans le cadre du cours"
+      },
+      {
+        "name": "Anglais I",
+        "teacher": "Ass. Lukau",
+        "pdf": "/assets/PDF/isp/s1/angla-1.pdf",
+        "source": "Ressource complémentaire personnelle"
+      },
+      {
+        "name": "Informatique et société",
+        "teacher": "Ass. Kanyinda",
+        "pdf": "/assets/PDF/isp/s1/informatique-societe.pdf",
+        "source": "Support fourni dans le cadre du cours"
+      },
+      {
+        "name": "Mathématiques pour informaticiens",
+        "teacher": "CT Lesa",
+        "pdf": "/assets/PDF/isp/s1/mathematiques.pdf",
+        "source": "Support fourni dans le cadre du cours"
+      }
+    ]
+  },
+  "s2": {
+    "title": "Licence 1 • Semestre 2",
+    "courses": [
+      {
+        "name": "Didactique de l'informatique",
+        "teacher": "CT Dikiavovako",
+        "pdf": "/assets/PDF/isp/s2/didactique-informatique.pdf",
+        "source": "Support fourni dans le cadre du cours"
+      },
+      {
+        "name": "Valeurs, principes et symboles de la RDC",
+        "teacher": "CT Mansanga",
+        "pdf": "/assets/PDF/isp/s2/valeurs-rdc.pdf",
+        "source": "Support fourni dans le cadre du cours"
+      },
+      {
+        "name": "Algorithmique",
+        "teacher": "Ass. Ngunda",
+        "pdf": "/assets/PDF/isp/s2/algorithmique.pdf",
+        "source": "Support fourni dans le cadre du cours"
+      },
+      {
+        "name": "Statistique descriptive",
+        "teacher": "Ass. Rumbaim",
+        "pdf": "/assets/PDF/isp/s2/statistique.pdf",
+        "source": "Support fourni dans le cadre du cours"
+      },
+      {
+        "name": "Comptabilité générale",
+        "teacher": "CT Mbaka",
+        "pdf": "/assets/PDF/isp/s2/comptabilite.pdf",
+        "source": "Ressource complémentaire personnelle"
+      },
+      {
+        "name": "Technologie mécanique",
+        "teacher": "Ass. Diavova",
+        "pdf": "/assets/PDF/isp/s2/tech-mecanique.pdf",
+        "source": "Support fourni dans le cadre du cours"
+      },
+      {
+        "name": "Technologie construction",
+        "teacher": "Ass. Sola K",
+        "pdf": "/assets/PDF/isp/s2/tech-construction.pdf",
+        "source": "Support fourni dans le cadre du cours"
+      }
+    ]
+  },
+  "s3": {
+    "title": "Licence 2 • Semestre 3",
+    "courses": [
+      {
+        "name": "Conception et développement des matériels didactiques",
+        "teacher": "Ass. Nkelani",
+        "pdf": "/assets/PDF/isp/s3/materiels-didactiques.pdf",
+        "source": "Support fourni dans le cadre du cours"
+      },
+      {
+        "name": "Programmation impérative",
+        "teacher": "Ass. Mukoko",
+        "pdf": "/assets/PDF/isp/s3/prog-imperative.pdf",
+        "source": "PDF transmis par l'enseignant — origine externe"
+      },
+      {
+        "name": "Anglais II",
+        "teacher": "Ass. Lukau",
+        "pdf": "/assets/PDF/isp/s3/anglais-2.pdf",
+        "source": "Ressource complémentaire personnelle"
+      },
+      {
+        "name": "Enjeux environnementaux et sanitaires",
+        "teacher": "CT Makubungu",
+        "pdf": "/assets/PDF/isp/s3/enjeux-env.pdf",
+        "source": "Support fourni dans le cadre du cours"
+      },
+      {
+        "name": "Modélisation et bases de données",
+        "teacher": "Ass. Ngunda",
+        "pdf": "/assets/PDF/isp/s3/modelisation-bd.pdf",
+        "source": "Support fourni dans le cadre du cours"
+      },
+      {
+        "name": "Enseignement et diversité culturelle",
+        "teacher": "CT Mbamba",
+        "pdf": "/assets/PDF/isp/s3/diversite-culturelle.pdf",
+        "source": "Support fourni dans le cadre du cours"
+      },
+      {
+        "name": "Techniques de commerce",
+        "teacher": "CT Mbaka",
+        "pdf": "/assets/PDF/isp/s3/tech-commerce.pdf",
+        "source": "Ressource complémentaire personnelle"
+      },
+      {
+        "name": "Marketing digital",
+        "teacher": "CT Mbaka",
+        "pdf": "/assets/PDF/isp/s3/marketing-digital.pdf",
+        "source": "Ressource complémentaire personnelle"
+      }
+    ]
+  },
+  "s4": {
+    "title": "Licence 2 • Semestre 4",
+    "courses": [
+      {
+        "name": "Psychologie",
+        "teacher": "CT Meno",
+        "pdf": "/assets/PDF/isp/s4/psychologie.pdf",
+        "source": "Support fourni dans le cadre du cours"
+      },
+      {
+        "name": "Comptabilité générale",
+        "teacher": "Ass. Lulengo",
+        "pdf": "/assets/PDF/isp/s4/comptabilite-2.pdf",
+        "source": "Ressource complémentaire personnelle"
+      },
+      {
+        "name": "AOLS",
+        "teacher": "Dr Bonzeke",
+        "pdf": "/assets/PDF/isp/s4/aols.pdf",
+        "source": "Support fourni dans le cadre du cours"
+      },
+      {
+        "name": "Architecture et maintenance des ordinateurs",
+        "teacher": "Ass. Nkelani",
+        "pdf": "/assets/PDF/isp/s4/architecture-ordinateurs.pdf",
+        "source": "Support fourni dans le cadre du cours"
+      },
+      {
+        "name": "Programmation Web",
+        "teacher": "Ass. Kanyinda",
+        "pdf": "/assets/PDF/isp/s4/programmation-web.pdf",
+        "source": "Support fourni dans le cadre du cours"
+      },
+      {
+        "name": "Algorithmique et structures de données",
+        "teacher": "Ass. Mukoko",
+        "pdf": "/assets/PDF/isp/s4/structures-donnees.pdf",
+        "source": "PDF transmis par l'enseignant — origine externe"
+      },
+      {
+        "name": "Stage I",
+        "teacher": "CT Lesa",
+        "pdf": "/assets/PDF/isp/s4/stage-1.pdf",
+        "source": "Ressource complémentaire personnelle"
+      }
+    ]
+  },
+  "s5": {
+    "title": "Licence 3 • Semestre 5",
+    "courses": [
+      {
+        "name": "Didactique de l'informatique et de la technologie",
+        "teacher": "CT Dikiavovako",
+        "pdf": "/assets/PDF/isp/s5/didactique-tech.pdf",
+        "source": "Ressource complémentaire personnelle"
+      },
+      {
+        "name": "Mesure et évaluation des apprentissages",
+        "teacher": "P. Ngoie",
+        "pdf": "/assets/PDF/isp/s5/mesure-evaluation.pdf",
+        "source": "Ressource complémentaire personnelle"
+      },
+      {
+        "name": "Didactique de la physique et de la technologie",
+        "teacher": "Enseignant titulaire",
+        "pdf": "/assets/PDF/isp/s5/didactique-physique.pdf",
+        "source": "Ressource complémentaire personnelle"
+      },
+      {
+        "name": "Gestion de classe",
+        "teacher": "CT Mbaka",
+        "pdf": "/assets/PDF/isp/s5/gestion-classe.pdf",
+        "source": "Ressource complémentaire personnelle"
+      },
+      {
+        "name": "Sécurité informatique",
+        "teacher": "P. Ngoie",
+        "pdf": "/assets/PDF/isp/s5/securite-informatique.pdf",
+        "source": "Ressource complémentaire personnelle"
+      },
+      {
+        "name": "Logiciel tableur",
+        "teacher": "Ass. Yamba",
+        "pdf": "/assets/PDF/isp/s5/logiciel-tableur.pdf",
+        "source": "Ressource complémentaire personnelle"
+      },
+      {
+        "name": "Soutenance de rapport de stage II",
+        "teacher": "Comité scientifique",
+        "pdf": "/assets/PDF/isp/s5/soutenance-stage2.pdf",
+        "source": "Ressource complémentaire personnelle"
+      }
+    ]
+  },
+  "s6": {
+    "title": "Licence 3 • Semestre 6",
+    "courses": [
+      {
+        "name": "Technologie électronique",
+        "teacher": "Ass. Nzambi / CT Lozolo Nkasa",
+        "pdf": "/assets/PDF/isp/s6/tech-electronique.pdf",
+        "source": "Ressource complémentaire personnelle"
+      },
+      {
+        "name": "Programmation mobile",
+        "teacher": "Ass. Kanyinda",
+        "pdf": "/assets/PDF/isp/s6/prog-mobile.pdf",
+        "source": "Ressource complémentaire personnelle"
+      },
+      {
+        "name": "Réseaux informatiques",
+        "teacher": "P. Selain / Ass. Nsumbu",
+        "pdf": "/assets/PDF/isp/s6/reseaux-informatiques.pdf",
+        "source": "Ressource complémentaire personnelle"
+      },
+      {
+        "name": "Commerce électronique",
+        "teacher": "CT Mbaka",
+        "pdf": "/assets/PDF/isp/s6/commerce-electronique.pdf",
+        "source": "Ressource complémentaire personnelle"
+      },
+      {
+        "name": "Recherche opérationnelle",
+        "teacher": "P. Ngoie R.B.",
+        "pdf": "/assets/PDF/isp/s6/recherche-operationnelle.pdf",
+        "source": "Ressource complémentaire personnelle"
+      },
+      {
+        "name": "Anglais III",
+        "teacher": "Ass. Lukau R.",
+        "pdf": "/assets/PDF/isp/s6/anglais-3.pdf",
+        "source": "Ressource complémentaire personnelle"
+      },
+      {
+        "name": "Génie logiciel",
+        "teacher": "Ass. Mampasi",
+        "pdf": "/assets/PDF/isp/s6/genie-logiciel.pdf",
+        "source": "Ressource complémentaire personnelle"
+      }
+    ]
+  }
+}

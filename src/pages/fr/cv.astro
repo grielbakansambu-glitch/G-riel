@@ -1,0 +1,24 @@
+---
+import DocLayout from "../../layouts/DocLayout.astro";
+
+const pdf = "/assets/PDF/CV_de_Gabriel_BAKANSAMBU.pdf";
+---
+
+<DocLayout title="Curriculum vitae — G-RIEL IT Garden" description="Curriculum vitae de Gabriel Bakansambu, au format PDF." lang="fr">
+  <section>
+    <h1>Curriculum vitae</h1>
+    <p>Le curriculum vitae de Gabriel Bakansambu est disponible au format PDF.</p>
+    <p class="pdf-actions">
+      <a class="btn" href={pdf} target="_blank" rel="noopener noreferrer">Consulter le PDF</a>
+      <a class="btn btn-secondary" href={pdf} download>Télécharger</a>
+    </p>
+  </section>
+  <section>
+    <object data={pdf} type="application/pdf" width="100%" height="720" aria-label="Curriculum vitae (PDF)">
+      <p>
+        L’aperçu du PDF n’est pas disponible dans ce navigateur.
+        <a href={pdf} target="_blank" rel="noopener noreferrer">Ouvrir le document</a>.
+      </p>
+    </object>
+  </section>
+</DocLayout>

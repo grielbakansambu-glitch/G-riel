@@ -1,0 +1,9 @@
+---
+// Page migrée depuis la V1 : profil.html
+import DocLayout from "../../layouts/DocLayout.astro";
+import content from "../../data/pages/fr/profile.html?raw";
+---
+
+<DocLayout title={"Profil & Mention Académique — G-RIEL IT Garden"} description={"Profil académique — G-RIEL IT Garden, Gabriel Bakansambu."} lang="fr">
+  <Fragment set:html={content} />
+</DocLayout>

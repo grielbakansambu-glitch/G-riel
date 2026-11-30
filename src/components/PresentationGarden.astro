@@ -1,40 +1,61 @@
+
 ---
 /**
  * G-RIEL IT GARDEN — V2
- * Présentation du Garden et principes directeurs
+ * Présentation du Garden — Carrousel éditorial automatique
  */
 
 const locale = Astro.currentLocale ?? "fr";
 const isEnglish = locale === "en";
 
-const principles = [
+const slides = [
   {
     number: "01",
-    title: isEnglish ? "Learn" : "Apprendre",
+    category: isEnglish ? "EXPLORATION" : "EXPLORATION",
+    title: isEnglish
+      ? "Explore knowledge."
+      : "Explorer les connaissances.",
+    subtitle: isEnglish
+      ? "Understand before building."
+      : "Comprendre avant de construire.",
     description: isEnglish
-      ? "Study, understand concepts and build solid foundations through curiosity and research."
-      : "Étudier, comprendre les notions et construire des bases solides par la curiosité et la recherche.",
+      ? "Concepts, research and resources provide a space to discover and deepen knowledge in computing, technology, science and education."
+      : "Des notions, des recherches et des ressources pour découvrir et approfondir les connaissances en informatique, technologie, sciences et didactique.",
+    keyword: isEnglish
+      ? "Discover · Understand · Connect"
+      : "Découvrir · Comprendre · Relier",
   },
   {
     number: "02",
-    title: isEnglish ? "Practice" : "Pratiquer",
+    category: isEnglish ? "EXPERIMENTATION" : "EXPÉRIMENTATION",
+    title: isEnglish
+      ? "Experiment and build."
+      : "Expérimenter et construire.",
+    subtitle: isEnglish
+      ? "Practice gives knowledge another dimension."
+      : "La pratique donne une autre dimension aux connaissances.",
     description: isEnglish
-      ? "Put theoretical knowledge into practice through experiments and personal projects."
-      : "Mettre les connaissances théoriques à l'épreuve par des expérimentations et des projets pratiques.",
+      ? "Technical environments, practical tests and personal projects help confront ideas with reality and turn theory into experience."
+      : "Des environnements techniques, des essais pratiques et des projets permettent de confronter les idées à la réalité et de transformer la théorie en expérience.",
+    keyword: isEnglish
+      ? "Test · Build · Improve"
+      : "Tester · Construire · Améliorer",
   },
   {
     number: "03",
-    title: isEnglish ? "Document" : "Documenter",
+    category: isEnglish ? "DOCUMENTATION" : "DOCUMENTATION",
+    title: isEnglish
+      ? "Document and share."
+      : "Documenter et partager.",
+    subtitle: isEnglish
+      ? "Every discovery deserves to leave a trace."
+      : "Une découverte mérite de laisser une trace.",
     description: isEnglish
-      ? "Explain and organize discoveries, mistakes, lessons and methods to preserve and share knowledge."
-      : "Expliquer et organiser les découvertes, les erreurs, les leçons et les méthodes pour conserver et partager les connaissances.",
-  },
-  {
-    number: "04",
-    title: isEnglish ? "Progress" : "Progresser",
-    description: isEnglish
-      ? "Revisit what has been learned, deepen understanding and keep improving over time."
-      : "Revenir sur les acquis, approfondir sa compréhension et continuer à s'améliorer au fil du temps.",
+      ? "Notes, explanations and feedback preserve discoveries, make knowledge easier to revisit and create opportunities to learn from one another."
+      : "Des notes, des explications et des retours d'expérience permettent de conserver les découvertes, de retrouver les connaissances et de favoriser leur transmission.",
+    keyword: isEnglish
+      ? "Record · Explain · Share"
+      : "Conserver · Expliquer · Transmettre",
   },
 ];
 
@@ -44,28 +65,32 @@ const content = {
     : "À PROPOS DE CET ESPACE NUMÉRIQUE",
 
   title: isEnglish
-    ? "A space to learn, explore and build knowledge."
-    : "Un espace pour apprendre, explorer et construire des connaissances.",
+    ? "Knowledge is not meant to stand still."
+    : "Les connaissances ne sont pas faites pour rester immobiles.",
 
   introduction: isEnglish
-    ? "G-RIEL IT Garden is a personal digital space dedicated to learning, exploring knowledge and documenting discoveries. I bring together notes, research, practical experiments and projects from my journey through computer science, technology, science and education."
-    : "G-RIEL IT Garden est un espace numérique personnel consacré à l'apprentissage, à l'exploration des connaissances et à la documentation des découvertes. J'y rassemble des notes, des recherches, des expériences pratiques et des projets issus de mon parcours en informatique, technologie, sciences et didactique.",
-
-  continuation: isEnglish
-    ? "Knowledge is progressively organized, connected and enriched. Some publications explain concepts I have studied; others document experiments, reflections and lessons learned. I also share resources and explanations that may help others learn. The Garden grows alongside this journey."
-    : "Les connaissances y sont progressivement organisées, reliées et enrichies. Certaines publications présentent des notions étudiées ; d'autres documentent des expérimentations, des réflexions et des enseignements tirés de la pratique. Je partage également des ressources et des explications susceptibles d'aider d'autres personnes à apprendre. Le Garden évolue avec ce parcours.",
+    ? "G-RIEL IT Garden is a personal digital space where ideas develop, knowledge connects and discoveries take shape through exploration, practice and documentation."
+    : "G-RIEL IT Garden est un espace numérique personnel où les idées se développent, les connaissances se relient et les découvertes prennent forme à travers l'exploration, la pratique et la documentation.",
 
   quote: isEnglish
-    ? "Knowledge gains value when it is understood, practiced, connected and shared."
-    : "Les connaissances prennent de la valeur lorsqu'elles sont comprises, mises en pratique, reliées et partagées.",
+    ? "Knowledge understood opens a path. Knowledge experienced leaves a trace. Knowledge shared creates new possibilities."
+    : "Une connaissance comprise ouvre une voie. Une connaissance expérimentée laisse une trace. Une connaissance partagée ouvre d'autres possibilités.",
 
   quoteCaption: isEnglish
-    ? "THE GARDEN'S GUIDING PRINCIPLE"
-    : "LA PHILOSOPHIE DU GARDEN",
+    ? "THE SPIRIT OF THE GARDEN"
+    : "L'ESPRIT DU GARDEN",
+
+  genesis: isEnglish
+    ? "Discover the Garden's genesis"
+    : "Découvrir la genèse du Garden",
 
   footer: isEnglish
     ? "Not a finished destination, but a continuous journey of learning and discovery."
     : "Pas une destination achevée, mais un parcours continu d'apprentissage et de découverte.",
+
+  previous: isEnglish ? "Previous slide" : "Diapositive précédente",
+  next: isEnglish ? "Next slide" : "Diapositive suivante",
+  slide: isEnglish ? "Go to slide" : "Aller à la diapositive",
 };
 ---
 
@@ -76,7 +101,9 @@ const content = {
 >
   <div class="presentation-container">
 
-    <div class="presentation-heading">
+    <!-- EDITORIAL INTRODUCTION -->
+
+    <header class="presentation-heading">
       <span class="presentation-eyebrow">
         {content.eyebrow}
       </span>
@@ -86,51 +113,145 @@ const content = {
       </h2>
 
       <p>{content.introduction}</p>
+    </header>
 
-      <p>{content.continuation}</p>
-    </div>
+    <!-- AUTOMATIC EDITORIAL CAROUSEL -->
 
-    <div class="presentation-content">
+    <div
+      class="garden-carousel"
+      data-garden-carousel
+      aria-label={isEnglish ? "The Garden's activities" : "Les activités du Garden"}
+    >
+      <div class="carousel-topline">
+        <span class="carousel-label">
+          {isEnglish ? "A LIVING KNOWLEDGE SPACE" : "UN ESPACE DE CONNAISSANCES VIVANT"}
+        </span>
 
-      <div class="presentation-quote">
-        <span class="quote-mark" aria-hidden="true">“</span>
-
-        <blockquote>
-          {content.quote}
-        </blockquote>
-
-        <span class="quote-caption">
-          {content.quoteCaption}
+        <span class="carousel-counter" aria-live="off">
+          <span data-current-number>01</span>
+          <span class="counter-separator">/</span>
+          <span>03</span>
         </span>
       </div>
 
-      <div class="principles">
-        {principles.map((principle) => (
-          <article class="principle">
-            <span class="principle-number">
-              {principle.number}
-            </span>
+      <div class="carousel-stage">
 
-            <div>
-              <h3>{principle.title}</h3>
-              <p>{principle.description}</p>
+        {slides.map((slide, index) => (
+          <article
+            class:list={[
+              "carousel-slide",
+              { "is-active": index === 0 },
+            ]}
+            data-carousel-slide
+            aria-hidden={index !== 0 ? "true" : "false"}
+          >
+            <div class="slide-visual" aria-hidden="true">
+              <span class="slide-visual-number">{slide.number}</span>
+              <span class="slide-visual-line"></span>
+              <span class="slide-visual-word">
+                {index === 0
+                  ? (isEnglish ? "EXPLORE" : "EXPLORER")
+                  : index === 1
+                    ? (isEnglish ? "EXPERIMENT" : "EXPÉRIMENTER")
+                    : (isEnglish ? "DOCUMENT" : "DOCUMENTER")}
+              </span>
+              <span class="slide-visual-index">
+                G-RIEL / IT GARDEN
+              </span>
+            </div>
+
+            <div class="slide-content">
+              <span class="slide-category">
+                {slide.category}
+              </span>
+
+              <h3>{slide.title}</h3>
+
+              <h4>{slide.subtitle}</h4>
+
+              <p>{slide.description}</p>
+
+              <span class="slide-keywords">
+                {slide.keyword}
+              </span>
             </div>
           </article>
         ))}
+
       </div>
 
+      <!-- CAROUSEL CONTROLS -->
+
+      <div class="carousel-controls">
+
+        <div class="carousel-navigation">
+          <button
+            class="carousel-arrow"
+            type="button"
+            data-carousel-prev
+            aria-label={content.previous}
+          >
+            <span aria-hidden="true">←</span>
+          </button>
+
+          <button
+            class="carousel-arrow"
+            type="button"
+            data-carousel-next
+            aria-label={content.next}
+          >
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <div class="carousel-indicators" aria-label={isEnglish ? "Slide selection" : "Sélection des diapositives"}>
+          {slides.map((slide, index) => (
+            <button
+              class:list={[
+                "carousel-indicator",
+                { "is-active": index === 0 },
+              ]}
+              type="button"
+              data-carousel-indicator
+              data-slide-index={index}
+              aria-label={`${content.slide} ${index + 1}`}
+              aria-current={index === 0 ? "true" : undefined}
+            >
+              <span>{slide.number}</span>
+              <span class="indicator-track">
+                <span class="indicator-progress"></span>
+              </span>
+            </button>
+          ))}
+        </div>
+
+      </div>
     </div>
+
+    <!-- CLOSING EDITORIAL QUOTE -->
+
+    <div class="presentation-quote">
+      <span class="quote-mark" aria-hidden="true">“</span>
+
+      <blockquote>
+        {content.quote}
+      </blockquote>
+
+      <span class="quote-caption">
+        {content.quoteCaption}
+      </span>
+    </div>
+
+    <!-- GENESIS LINK -->
 
     <div class="presentation-genesis">
       <a href={`/${locale}/genesis`} class="genesis-button">
-        <span>
-          {isEnglish
-            ? "Discover the Garden's genesis"
-            : "Découvrir la genèse du Garden"}
-        </span>
+        <span>{content.genesis}</span>
         <span class="genesis-arrow" aria-hidden="true">→</span>
       </a>
     </div>
+
+    <!-- SECTION FOOTER -->
 
     <div class="presentation-footer">
       <span class="footer-line" aria-hidden="true"></span>
@@ -141,16 +262,179 @@ const content = {
   </div>
 </section>
 
+<script>
+  function initializeGardenCarousel() {
+    const carousels = document.querySelectorAll<HTMLElement>("[data-garden-carousel]");
+
+    carousels.forEach((carousel) => {
+      if (carousel.dataset.initialized === "true") return;
+      carousel.dataset.initialized = "true";
+
+      const slides = Array.from(
+        carousel.querySelectorAll("[data-carousel-slide]")
+      );
+
+      const indicators = Array.from(
+        carousel.querySelectorAll<HTMLElement>("[data-carousel-indicator]")
+      );
+
+      const previousButton = carousel.querySelector("[data-carousel-prev]");
+      const nextButton = carousel.querySelector("[data-carousel-next]");
+      const currentNumber = carousel.querySelector("[data-current-number]");
+
+      if (!slides.length || !indicators.length) return;
+
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      );
+
+      const intervalDuration = 6500;
+
+      let currentIndex = 0;
+      let timer: number | null = null;
+      let isPaused = false;
+
+      function updateCarousel(index: number) {
+        currentIndex = (index + slides.length) % slides.length;
+
+        slides.forEach((slide, slideIndex) => {
+          const isActive = slideIndex === currentIndex;
+
+          slide.classList.toggle("is-active", isActive);
+          slide.setAttribute("aria-hidden", String(!isActive));
+        });
+
+        indicators.forEach((indicator, indicatorIndex) => {
+          const isActive = indicatorIndex === currentIndex;
+
+          indicator.classList.toggle("is-active", isActive);
+
+          if (isActive) {
+            indicator.setAttribute("aria-current", "true");
+          } else {
+            indicator.removeAttribute("aria-current");
+          }
+
+          const progress = indicator.querySelector<HTMLElement>(".indicator-progress");
+
+          if (progress) {
+            progress.style.animation = "none";
+
+            if (isActive && !reducedMotion.matches) {
+              void progress.offsetWidth;
+              progress.style.animation = "";
+            }
+          }
+        });
+
+        if (currentNumber) {
+          currentNumber.textContent = String(currentIndex + 1).padStart(2, "0");
+        }
+      }
+
+      function stopAutoplay() {
+        if (timer) {
+          window.clearInterval(timer);
+          timer = null;
+        }
+      }
+
+      function startAutoplay() {
+        stopAutoplay();
+
+        if (isPaused || reducedMotion.matches || slides.length < 2) return;
+
+        timer = window.setInterval(() => {
+          updateCarousel(currentIndex + 1);
+        }, intervalDuration);
+      }
+
+      function navigateTo(index: number) {
+        updateCarousel(index);
+        startAutoplay();
+      }
+
+      previousButton?.addEventListener("click", () => {
+        navigateTo(currentIndex - 1);
+      });
+
+      nextButton?.addEventListener("click", () => {
+        navigateTo(currentIndex + 1);
+      });
+
+      indicators.forEach((indicator) => {
+        indicator.addEventListener("click", () => {
+          const index = Number(indicator.dataset.slideIndex);
+
+          if (Number.isInteger(index)) {
+            navigateTo(index);
+          }
+        });
+      });
+
+      carousel.addEventListener("mouseenter", () => {
+        isPaused = true;
+        stopAutoplay();
+      });
+
+      carousel.addEventListener("mouseleave", () => {
+        isPaused = false;
+        startAutoplay();
+      });
+
+      carousel.addEventListener("focusin", () => {
+        isPaused = true;
+        stopAutoplay();
+      });
+
+      carousel.addEventListener("focusout", (event: FocusEvent) => {
+        if (!carousel.contains(event.relatedTarget as Node | null)) {
+          isPaused = false;
+          startAutoplay();
+        }
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          stopAutoplay();
+        } else {
+          startAutoplay();
+        }
+      });
+
+      reducedMotion.addEventListener("change", () => {
+        if (reducedMotion.matches) {
+          stopAutoplay();
+        } else {
+          startAutoplay();
+        }
+      });
+
+      updateCarousel(0);
+      startAutoplay();
+    });
+  }
+
+  initializeGardenCarousel();
+
+  document.addEventListener("astro:page-load", initializeGardenCarousel);
+</script>
+
 <style>
   /* =========================================
-     GARDEN PRESENTATION — EDITORIAL DESIGN
-     G-RIEL IT GARDEN
+     GARDEN PRESENTATION
+     EDITORIAL CAROUSEL — G-RIEL IT GARDEN
   ========================================= */
 
   .garden-presentation {
     padding: 110px 5%;
-    /* Fond coloré subtil et texturé pour rompre la monotonie visuelle */
-    background: linear-gradient(135deg, rgba(34, 61, 108, 0.04) 0%, rgba(46, 189, 79, 0.04) 100%), var(--color-surface-base, #FFFFFF);
+    background:
+      linear-gradient(
+        135deg,
+        rgba(34, 61, 108, 0.035) 0%,
+        rgba(46, 189, 79, 0.035) 100%
+      ),
+      var(--color-surface-base, #FFFFFF);
     color: var(--color-text-primary, #0B132A);
     overflow: hidden;
     border-top: 1px solid var(--color-border-subtle, #DCE3EC);
@@ -162,16 +446,16 @@ const content = {
     margin: 0 auto;
   }
 
-  /* PRESENTATION HEADING */
+  /* EDITORIAL INTRODUCTION */
 
   .presentation-heading {
-    max-width: 820px;
-    margin-bottom: 60px;
+    max-width: 850px;
+    margin-bottom: 55px;
   }
 
   .presentation-eyebrow {
     display: inline-block;
-    margin-bottom: 16px;
+    margin-bottom: 18px;
     color: var(--color-brand-green, #2EBD4F);
     font-size: 0.7rem;
     font-weight: 800;
@@ -181,122 +465,375 @@ const content = {
   }
 
   .presentation-heading h2 {
-    max-width: 780px;
+    max-width: 820px;
     margin: 0;
     color: var(--color-brand-navy, #0B132A);
     font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+    font-size: clamp(2.4rem, 5vw, 4rem);
     font-weight: 600;
-    line-height: 1.15;
-    letter-spacing: -1.2px;
+    line-height: 1.12;
+    letter-spacing: -1.5px;
   }
 
   .presentation-heading > p {
-    max-width: 700px;
-    margin: 24px 0 0;
+    max-width: 720px;
+    margin: 25px 0 0;
     color: var(--color-text-secondary, #475467);
-    font-size: 1rem;
-    line-height: 1.8;
+    font-size: 1.02rem;
+    line-height: 1.85;
   }
 
-  .presentation-heading > p + p {
-    margin-top: 16px;
+  /* CAROUSEL */
+
+  .garden-carousel {
+    position: relative;
+    padding: 30px 38px 25px;
+    background: var(--color-surface-base, #FFFFFF);
+    border: 1px solid var(--color-border-default, #DCE3EC);
+    border-radius: 16px;
+    box-shadow: 0 16px 45px rgba(11, 19, 42, 0.055);
   }
 
-  /* MAIN CONTENT */
-
-  .presentation-content {
-    display: grid;
-    grid-template-columns: 0.95fr 1.05fr;
-    gap: 60px;
+  .carousel-topline {
+    display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--color-border-subtle, #DCE3EC);
   }
 
-  /* PHILOSOPHY QUOTE */
+  .carousel-label {
+    color: var(--color-text-muted, #667085);
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+  }
+
+  .carousel-counter {
+    color: var(--color-brand-navy, #0B132A);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .counter-separator {
+    margin: 0 5px;
+    color: var(--color-text-muted, #667085);
+  }
+
+  /* SLIDE STAGE */
+
+  .carousel-stage {
+    position: relative;
+    min-height: 340px;
+    display: grid;
+    align-items: stretch;
+  }
+
+  .carousel-slide {
+    grid-area: 1 / 1;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 55px;
+    align-items: center;
+    min-width: 0;
+    padding: 38px 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition:
+      opacity 500ms ease,
+      transform 500ms ease,
+      visibility 500ms ease;
+    pointer-events: none;
+  }
+
+  .carousel-slide.is-active {
+    position: relative;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+    z-index: 1;
+  }
+
+  /* TYPOGRAPHIC VISUAL */
+
+  .slide-visual {
+    position: relative;
+    min-height: 270px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    padding: 28px;
+    border-radius: 12px;
+    background:
+      linear-gradient(
+        145deg,
+        rgba(34, 61, 108, 0.98),
+        rgba(11, 19, 42, 1)
+      );
+    color: #FFFFFF;
+  }
+
+  .slide-visual::before {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    right: -85px;
+    top: -95px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 50%;
+  }
+
+  .slide-visual::after {
+    content: "";
+    position: absolute;
+    width: 170px;
+    height: 170px;
+    right: -48px;
+    top: -60px;
+    border: 1px solid rgba(46, 189, 79, 0.45);
+    border-radius: 50%;
+  }
+
+  .slide-visual-number {
+    position: relative;
+    z-index: 1;
+    color: var(--color-brand-green, #2EBD4F);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .slide-visual-line {
+    position: relative;
+    z-index: 1;
+    width: 42px;
+    height: 3px;
+    margin-top: auto;
+    margin-bottom: 20px;
+    background: var(--color-brand-green, #2EBD4F);
+  }
+
+  .slide-visual-word {
+    position: relative;
+    z-index: 1;
+    color: #FFFFFF;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.7rem, 3vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    overflow-wrap: anywhere;
+  }
+
+  .slide-visual-index {
+    position: relative;
+    z-index: 1;
+    margin-top: 24px;
+    color: rgba(255, 255, 255, 0.58);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+  }
+
+  /* SLIDE TEXT */
+
+  .slide-content {
+    max-width: 560px;
+  }
+
+  .slide-category {
+    display: inline-block;
+    margin-bottom: 17px;
+    color: var(--color-brand-green, #2EBD4F);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+  }
+
+  .slide-content h3 {
+    margin: 0;
+    color: var(--color-brand-navy, #0B132A);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.9px;
+  }
+
+  .slide-content h4 {
+    margin: 14px 0 0;
+    color: var(--color-brand-blue, #223D6C);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .slide-content p {
+    margin: 20px 0 0;
+    color: var(--color-text-secondary, #475467);
+    font-size: 0.94rem;
+    line-height: 1.85;
+  }
+
+  .slide-keywords {
+    display: inline-block;
+    margin-top: 25px;
+    padding-top: 13px;
+    border-top: 1px solid var(--color-border-default, #DCE3EC);
+    color: var(--color-text-muted, #667085);
+    font-size: 0.7rem;
+    font-weight: 750;
+    letter-spacing: 1px;
+  }
+
+  /* CONTROLS */
+
+  .carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding-top: 22px;
+    border-top: 1px solid var(--color-border-subtle, #DCE3EC);
+  }
+
+  .carousel-navigation {
+    display: flex;
+    gap: 9px;
+  }
+
+  .carousel-arrow {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-border-default, #DCE3EC);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-brand-navy, #0B132A);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease,
+      border-color 180ms ease,
+      transform 180ms ease;
+  }
+
+  .carousel-arrow:hover {
+    background: var(--color-brand-navy, #0B132A);
+    border-color: var(--color-brand-navy, #0B132A);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+  }
+
+  .carousel-arrow:focus-visible,
+  .carousel-indicator:focus-visible {
+    outline: 3px solid var(--color-brand-green, #2EBD4F);
+    outline-offset: 4px;
+  }
+
+  .carousel-indicators {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .carousel-indicator {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-text-muted, #667085);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.75rem;
+    cursor: pointer;
+  }
+
+  .carousel-indicator.is-active {
+    color: var(--color-brand-navy, #0B132A);
+    font-weight: 700;
+  }
+
+  .indicator-track {
+    position: relative;
+    width: 42px;
+    height: 3px;
+    overflow: hidden;
+    background: var(--color-border-default, #DCE3EC);
+    border-radius: 10px;
+  }
+
+  .indicator-progress {
+    position: absolute;
+    inset: 0;
+    display: block;
+    background: var(--color-brand-green, #2EBD4F);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .carousel-indicator.is-active .indicator-progress {
+    animation: garden-progress 6.5s linear forwards;
+  }
+
+  @keyframes garden-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  /* CLOSING QUOTE */
 
   .presentation-quote {
     position: relative;
-    padding: 40px;
-    background: var(--color-surface-base, #FFFFFF);
-    border: 1px solid var(--color-border-default, #DCE3EC);
-    border-left: 4px solid var(--color-brand-green, #2EBD4F);
-    border-radius: 12px;
-    box-shadow: 0 8px 24px rgba(11, 19, 42, 0.05);
+    max-width: 900px;
+    margin: 75px auto 0;
+    padding: 15px 35px 15px 40px;
+    border-left: 3px solid var(--color-brand-green, #2EBD4F);
   }
 
   .quote-mark {
     display: block;
     color: var(--color-brand-green, #2EBD4F);
     font-family: Georgia, serif;
-    font-size: 4.8rem;
-    line-height: 0.75;
+    font-size: 3.7rem;
+    line-height: 0.8;
   }
 
   .presentation-quote blockquote {
-    margin: 24px 0 28px;
+    margin: 17px 0 20px;
     color: var(--color-brand-navy, #0B132A);
     font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-size: clamp(1.35rem, 2.5vw, 1.9rem);
     font-weight: 600;
-    line-height: 1.4;
-    letter-spacing: -0.3px;
+    line-height: 1.5;
   }
 
   .quote-caption {
     color: var(--color-brand-blue, #223D6C);
-    font-size: 0.68rem;
-    font-weight: 750;
-    letter-spacing: 1.4px;
-    line-height: 1.5;
-    text-transform: uppercase;
-  }
-
-  /* PRINCIPLES */
-
-  .principles {
-    display: grid;
-    gap: 0;
-  }
-
-  .principle {
-    display: grid;
-    grid-template-columns: 48px 1fr;
-    gap: 20px;
-    padding: 24px 0;
-    border-bottom: 1px solid var(--color-border-subtle, #DCE3EC);
-  }
-
-  .principle:first-child {
-    border-top: 1px solid var(--color-border-subtle, #DCE3EC);
-  }
-
-  .principle-number {
-    color: var(--color-brand-blue, #223D6C);
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.1rem;
-    font-weight: 600;
-    padding-top: 2px;
-  }
-
-  .principle h3 {
-    margin: 0 0 6px;
-    color: var(--color-brand-navy, #0B132A);
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.2rem;
-    font-weight: 600;
-  }
-
-  .principle p {
-    margin: 0;
-    color: var(--color-text-secondary, #475467);
-    font-size: 0.9rem;
-    line-height: 1.8;
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 1.6px;
   }
 
   /* GENESIS BUTTON */
 
   .presentation-genesis {
-    margin-top: 50px;
+    margin-top: 45px;
     display: flex;
     justify-content: flex-start;
   }
@@ -315,7 +852,7 @@ const content = {
     font-size: 0.88rem;
     font-weight: 750;
     text-decoration: none;
-    box-shadow: 0 8px 24px rgba(46, 189, 79, 0.22);
+    box-shadow: 0 8px 24px rgba(46, 189, 79, 0.18);
     transition:
       transform 180ms ease,
       background-color 180ms ease,
@@ -327,7 +864,7 @@ const content = {
     transform: translateY(-2px);
     background: #34cf58;
     border-color: #34cf58;
-    box-shadow: 0 12px 28px rgba(46, 189, 79, 0.3);
+    box-shadow: 0 12px 28px rgba(46, 189, 79, 0.26);
   }
 
   .genesis-arrow {
@@ -350,7 +887,7 @@ const content = {
     display: flex;
     align-items: center;
     gap: 20px;
-    margin-top: 60px;
+    margin-top: 65px;
   }
 
   .presentation-footer p {
@@ -376,45 +913,151 @@ const content = {
       padding: 80px 4%;
     }
 
-    .presentation-content {
-      grid-template-columns: 1fr;
-      gap: 40px;
+    .carousel-slide {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 30px;
     }
 
-    .presentation-heading {
-      margin-bottom: 45px;
+    .slide-visual {
+      min-height: 250px;
+      padding: 22px;
+    }
+
+    .slide-content h3 {
+      font-size: 2rem;
+    }
+
+    .presentation-quote {
+      margin-top: 60px;
     }
   }
 
   /* MOBILE */
 
-  @media (max-width: 480px) {
+  @media (max-width: 600px) {
     .garden-presentation {
-      padding: 64px 4%;
+      padding: 65px 4%;
+    }
+
+    .presentation-heading {
+      margin-bottom: 35px;
+    }
+
+    .presentation-heading h2 {
+      font-size: clamp(2.1rem, 9vw, 2.8rem);
+      letter-spacing: -1px;
+    }
+
+    .presentation-heading > p {
+      font-size: 0.94rem;
+      line-height: 1.8;
+    }
+
+    .garden-carousel {
+      padding: 22px 18px 18px;
+      border-radius: 12px;
+    }
+
+    .carousel-topline {
+      padding-bottom: 15px;
+    }
+
+    .carousel-label {
+      font-size: 0.58rem;
+      letter-spacing: 1.2px;
+    }
+
+    .carousel-stage {
+      min-height: 0;
+    }
+
+    .carousel-slide {
+      grid-template-columns: 1fr;
+      gap: 25px;
+      padding: 25px 0;
+    }
+
+    .slide-visual {
+      min-height: 155px;
+      padding: 20px;
+    }
+
+    .slide-visual-word {
+      font-size: 1.9rem;
+    }
+
+    .slide-visual-line {
+      margin-bottom: 12px;
+    }
+
+    .slide-visual-index {
+      margin-top: 14px;
+      font-size: 0.55rem;
+    }
+
+    .slide-content h3 {
+      font-size: 2rem;
+    }
+
+    .slide-content h4 {
+      font-size: 0.94rem;
+    }
+
+    .slide-content p {
+      margin-top: 15px;
+      font-size: 0.9rem;
+    }
+
+    .slide-keywords {
+      margin-top: 18px;
+    }
+
+    .carousel-controls {
+      align-items: center;
+      gap: 12px;
+      padding-top: 17px;
+    }
+
+    .carousel-arrow {
+      width: 38px;
+      height: 38px;
+    }
+
+    .carousel-indicators {
+      gap: 10px;
+    }
+
+    .carousel-indicator {
+      gap: 5px;
+      font-size: 0.68rem;
+    }
+
+    .indicator-track {
+      width: 22px;
     }
 
     .presentation-quote {
-      padding: 28px;
+      margin-top: 50px;
+      padding: 12px 15px 12px 22px;
     }
 
-    .principle {
-      grid-template-columns: 36px 1fr;
-      gap: 14px;
+    .presentation-quote blockquote {
+      font-size: 1.35rem;
     }
 
     .presentation-genesis {
-      margin-top: 36px;
+      margin-top: 35px;
     }
 
     .genesis-button {
       width: 100%;
-      min-height: 48px;
+      min-height: 50px;
     }
 
     .presentation-footer {
+      flex-direction: column;
       gap: 12px;
       margin-top: 45px;
-      flex-direction: column;
     }
 
     .presentation-footer p {
@@ -432,13 +1075,18 @@ const content = {
     .garden-presentation *,
     .garden-presentation *::before,
     .garden-presentation *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
     }
 
-    .genesis-button:hover {
-      transform: none !important;
+    .carousel-slide {
+      transform: none;
+    }
+
+    .genesis-button:hover,
+    .carousel-arrow:hover {
+      transform: none;
     }
   }
 </style>

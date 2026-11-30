@@ -1,114 +1,126 @@
 # Registre de migration — G-RIEL IT Garden V1 → V2 (Astro)
 
-Document vivant, mis à jour à chaque lot. **Seul ce qui a été réellement vérifié est marqué comme tel.**
+Document vivant. États utilisés : **Migré et testé** · **Migré, test partiel** · **Non migré** · **Bloqué par dépendance externe**.
+Seul ce qui a été réellement vérifié est marqué « testé ». Les tests décrits ont été exécutés dans un Chromium réel (sans interface) contre le build `dist/` servi par l'émulateur local de Cloudflare Pages ; les détails figurent dans `docs/rapport-final-migration.md`.
 
-- Référence V2 : commit `1722657` (tag `v2-baseline`), branche `v2`.
+- Référence V2 : commit `1722657` (tag `v2-baseline`), puis Lot 0 (fondations).
 - Référence V1 : branche `main` du même dépôt (GitHub Pages) — **non modifiée**.
-- Hébergement cible : Cloudflare Pages, `https://griel-it-garden.pages.dev` (voir `docs/deployment-cloudflare.md`).
+- Hébergement cible : Cloudflare Pages, `https://griel-it-garden.pages.dev` (voir `docs/deployment-cloudflare.md`). **Aucun déploiement effectué.**
 
 ## 1. Décisions validées
 
 | Sujet | Décision |
 |---|---|
-| Direction artistique | Palette A, style documentaire universitaire B, densité B |
-| Accueil V2 | Validé, strictement préservé |
-| Accueil V1 | Contenu réparti dans les pages spécialisées (aucune information importante supprimée) |
-| Langues | Français = référence ; traductions anglaises proposées puis validées avant publication |
-| PWA | À conserver ; corriger enregistrement, cache, chemins, routes bilingues |
-| G-RIEL Assistant | Conserver le widget et le Cloudflare Worker existant |
-| Carte du Garden | Dynamique, alimentée par les pages réelles |
-| Supabase | Intégration conservée ; aucune modification distante sans autorisation |
-| PDF | 50 originaux conservés ; `angla-1.pdf` via R2 + fonction Pages (autres PDF statiques) |
-| Technologies | Destination `/homelab` |
-| CV | Route `/cv` à créer |
-| Shadow Ops | Aucun numéro personnel republié sans consentement |
-| Animation `welcome-smoke` | Non réintroduite ; code archivé |
-| Fichiers inutilisés V2 | Aucune suppression sans autorisation |
+| Direction artistique | Palette A, style documentaire universitaire B, densité B ; accueil V2 strictement préservé |
+| Langues | Français = référence ; anglais : pages « traduction en attente » tant que le texte n'est pas validé |
+| Assistant | Widget conservé, Cloudflare Worker existant conservé (contrat d'API inchangé) |
+| Carte | Dynamique, générée au build à partir des pages réelles |
+| Supabase | Intégration conservée ; aucune modification distante |
+| PDF | 50 originaux conservés ; `angla-1.pdf` (> 25 MiB) via R2 + fonction Pages |
+| Animation `welcome-smoke` | Non réintroduite ; code archivé dans `migration-archive/v1-sources/` |
+| Données personnelles | Aucun numéro de membre de Shadow Ops republié |
 
-## 2. Archives de migration (`migration-archive/v1-sources/`)
+## 2. Matrice V1 → V2 : pages (32 fichiers HTML V1)
 
-| Fichier | Origine | SHA-256 |
-|---|---|---|
-| `welcome-smoke.js` | V1, `js/welcome-smoke.js`, branche `main` (fins de ligne LF) | `5f73970c97f21ed6a0ac78ed7fdf848a7f2e149633fe04214038c1149024daaf` |
-| `it-masterlab.html` | V1, page supprimée au commit `e9d37fe` (18/09/2026, remplacée par la page TFC) ; extraite de `e9d37fe^` | `a68d6759538543f3dfded551c36758ebd98b35519b0b88ff0c63a1eb01128360` |
-
-Ces fichiers sont conservés comme sources de référence. Ils ne sont pas servis par le site (hors de `src/` et `public/`).
-
-## 3. Inventaire des 32 pages HTML de la V1
-
-État : **Non commencé** pour toutes les pages (hors accueil, déjà refondu). Les destinations sont des propositions à valider lot par lot.
-
-| # | Page V1 | Destination proposée | État |
+| Page V1 | Destination V2 (FR) | État | Remarque |
 |---|---|---|---|
-| 1 | `index.html` | Accueil V2 (existant) ; contenu réparti (voir §4) | Accueil V2 validé |
-| 2 | `about.html` | `/{fr,en}/about` | Non commencé |
-| 3 | `certifications.html` | `/{fr,en}/certifications` | Non commencé |
-| 4 | `contact.html` | `/{fr,en}/contact` | Non commencé |
-| 5 | `documentation.html` | `/{fr,en}/documentation` (Mermaid à charger) | Non commencé |
-| 6 | `genese.html` | `/{fr,en}/genesis` | Non commencé |
-| 7 | `homelab.html` | `/{fr,en}/homelab` (+ technologies) | Non commencé |
-| 8 | `labs.html` | `/{fr,en}/labs` | Non commencé |
-| 9–14 | `labs/{bash,linux,network,python,security,web}.html` | `/{fr,en}/labs/[domaine]` | Non commencé |
-| 15–20 | `labs/{bash,linux,network,python,security,web}/lab-1.html` | `/{fr,en}/labs/[domaine]/lab-1` | Non commencé |
-| 21 | `labs/web/lab-2.html` (en préparation) | page « à venir » | Non commencé |
-| 22 | `labs/TFC/presetation.html` | `/{fr,en}/publications/projet-tfc` | Non commencé |
-| 23 | `manifeste.html` | `/{fr,en}/manifesto` | Non commencé |
-| 24 | `map.html` | `/{fr,en}/map` | Non commencé |
-| 25 | `notes.html` | `/{fr,en}/notes` | Non commencé |
-| 26 | `profil.html` | `/{fr,en}/profile` | Non commencé |
-| 27 | `projects.html` | `/{fr,en}/projects` | Non commencé |
-| 28 | `roadmap.html` | `/{fr,en}/roadmap` | Non commencé |
-| 29 | `shadowops.html` | `/{fr,en}/shadowops` (sans numéros personnels) | Non commencé |
-| 30 | `STAGE PÉDAGOGIQUE/index.html` | `/{fr,en}/publications/stage-pedagogique-ii` | Non commencé |
-| 31 | `STAGE …/documents/planification/activites-et-taches-stage-ii.html` | sous-page du Stage | Non commencé |
-| 32 | `googlec9d8f6001a4262b8.html` | `public/` (à revérifier pour la nouvelle origine) | Non commencé |
+| `index.html` | `/fr/` (accueil V2 inchangé) | Accueil V2 conservé ; contenu réparti | Sections reprises dans `about`, `homelab`, `genesis`, `labs` ; projets/roadmap déjà couverts par leurs pages |
+| `STAGE PÉDAGOGIQUE/documents/planification/activites-et-taches-stage-ii.html` | `/fr/publications/stage-pedagogique-ii/activites-et-taches/` | Migré et testé | filtre et fenêtre du document original |
+| `STAGE PÉDAGOGIQUE/index.html` | `/fr/publications/stage-pedagogique-ii/` | Migré et testé | 4 sections absentes de la V1 (liens désactivés) ; carrousel |
+| `about.html` | `/fr/about/` | Migré et testé | + introduction reprise de l'accueil V1 |
+| `certifications.html` | `/fr/certifications/` | Migré et testé |  |
+| `contact.html` | `/fr/contact/` | Migré et testé |  |
+| `documentation.html` | `/fr/documentation/` | Migré et testé | Diagramme Mermaid désormais chargé (absent en V1) |
+| `genese.html` | `/fr/genesis/` | Migré et testé | + principes et citation repris de l'accueil V1 |
+| `homelab.html` | `/fr/homelab/` | Migré et testé | + technologies et « Mon Homelab » repris de l'accueil V1 |
+| `labs.html` | `/fr/labs/` | Migré et testé | + « Notes de laboratoire » repris de l'accueil V1 |
+| `labs/TFC/presetation.html` | `/fr/publications/projet-tfc/` | Migré et testé | 5 laboratoires TFC absents de la V1 (liens désactivés) |
+| `labs/bash.html` | `/fr/labs/bash/` | Migré et testé |  |
+| `labs/bash/lab-1.html` | `/fr/labs/bash/lab-1/` | Migré, test partiel |  |
+| `labs/linux.html` | `/fr/labs/linux/` | Migré et testé |  |
+| `labs/linux/lab-1.html` | `/fr/labs/linux/lab-1/` | Migré, test partiel |  |
+| `labs/network.html` | `/fr/labs/network/` | Migré et testé |  |
+| `labs/network/lab-1.html` | `/fr/labs/network/lab-1/` | Migré, test partiel |  |
+| `labs/python.html` | `/fr/labs/python/` | Migré et testé |  |
+| `labs/python/lab-1.html` | `/fr/labs/python/lab-1/` | Migré, test partiel |  |
+| `labs/security.html` | `/fr/labs/security/` | Migré et testé |  |
+| `labs/security/lab-1.html` | `/fr/labs/security/lab-1/` | Migré, test partiel | Aucun slug d'enregistrement en V1 : feedback inactif (aucun slug inventé) |
+| `labs/web.html` | `/fr/labs/web/` | Migré et testé |  |
+| `labs/web/lab-1.html` | `/fr/labs/web/lab-1/` | Migré, test partiel |  |
+| `labs/web/lab-2.html` | `/fr/labs/web/lab-2/` | Migré (page « en préparation ») | « En préparation » (aucun enregistrement Supabase, comme en V1) |
+| `manifeste.html` | `/fr/manifesto/` | Migré et testé |  |
+| `notes.html` | `/fr/notes/` | Migré et testé | 43 PDF via `src/data/isp-courses.json` ; recherche et semestres |
+| `profil.html` | `/fr/profile/` | Migré et testé |  |
+| `projects.html` | `/fr/projects/` | Migré et testé |  |
+| `roadmap.html` | `/fr/roadmap/` | Migré et testé |  |
+| `shadowops.html` | `/fr/shadowops/` | Migré et testé | Numéros WhatsApp et duplication animée retirés |
+| `map.html` | `/fr/map/` | Migré et testé | Générée automatiquement (`/site-map.json`) |
+| `(nouveau, à partir du PDF existant)` | `/fr/cv/` | Migré et testé | Route demandée ; aperçu et téléchargement du CV PDF de la V1 |
+| `googlec9d8f6001a4262b8.html` | — | Non migré (volontaire) | Vérification Google liée à l'ancienne adresse ; la nouvelle origine doit être vérifiée séparément |
 
-## 4. Répartition du contenu de l'accueil V1
+Anglais : **31 routes `/en/…`** existent et affichent « page disponible en français seulement » (`noindex`, sans `hreflang`). Aucune traduction n'est publiée ; liste dans `src/i18n/pages.ts` (`EN_PENDING`). Pour publier une traduction validée : créer la vraie page EN et retirer son slug de cette liste.
 
-| Section V1 | Destination |
-|---|---|
-| Introduction « Construire des compétences par la pratique » | `/about` |
-| Technologies (16 outils) | `/homelab` |
-| Projets (G-Lisolo, SIGADP, Digital Campus) | `/projects` |
-| Homelab, feuille de route | `/homelab`, `/roadmap` |
-| Notes de laboratoire (3 cartes) | `/labs` |
-| Principes du Garden et citation | `/genesis` |
-| Lien vers le CV (PDF) | route `/cv` |
+## 3. Contenu de l'accueil V1 : répartition
 
-## 5. Références cassées héritées de la V1 (à signaler, sans inventer de contenu)
+| Section de l'accueil V1 | Destination | État |
+|---|---|---|
+| Introduction « Construire des compétences par la pratique » | `/fr/about/` | Migré et testé |
+| Technologies & outils | `/fr/homelab/` | Migré et testé |
+| Mon Homelab | `/fr/homelab/` | Migré et testé |
+| Principes du Garden et citation | `/fr/genesis/` | Migré et testé |
+| Notes de laboratoire (3 cartes) | `/fr/labs/` | Migré et testé |
+| Explorer le Garden, Projets, Feuille de route | Déjà couverts par l'accueil V2 et par `/fr/projects/`, `/fr/roadmap/` | Aucun contenu repris en double |
+| Lien vers le CV | `/fr/cv/` | Migré et testé |
+| Écran d'accueil animé (`welcome-smoke`) | Abandonné (décision) ; code archivé | — |
 
-- `labs/{bash,linux,network,python,security}/lab-2.html` (5 liens)
-- `labs/tfc/lab-01…05.html` (5 liens)
-- Stage : `cahier/`, `journal/`, `preparations/`, `rapport/` (4 liens)
-- Stage : image `assets/activites-taches-original.png` (fichier présent ailleurs)
+## 4. Pages et liens absents de la V1 (documentés, aucun contenu inventé)
 
-## 6. Matrice de contrôle des fonctionnalités
+Vérification dans l'historique Git de la V1 (82 commits) : ces éléments **n'ont jamais existé** dans le dépôt.
 
-| Fonctionnalité | Audit | Adaptation Astro | Test | Validation |
-|---|---|---|---|---|
-| PWA | Fait (service worker non enregistré en V1) | À réaliser | À réaliser | En attente |
-| G-RIEL Assistant | Fait côté client ; Worker non fourni | À réaliser | À réaliser | En attente |
-| Carte automatique | Fait (couverture V1 incomplète) | À réaliser | À réaliser | En attente |
-| Supabase (labs) | Fait côté client ; backend inconnu | À réaliser | À réaliser | En attente |
-| API externes / CDN | Fait | À réaliser | À réaliser | En attente |
-| Recherche et filtres des notes | Fait | À réaliser | À réaliser | En attente |
-| Écran d'accueil animé | Fait | Abandonné (code archivé) | — | Décidé |
+| Élément | Où il est référencé | Traitement V2 |
+|---|---|---|
+| `labs/tfc/lab-01.html` … `lab-05.html` | Page TFC | Liens affichés « Contenu non disponible » (désactivés) |
+| `cahier/`, `journal/`, `preparations/`, `rapport/` (dossiers vides) | Page Stage | Cartes affichées « Contenu non disponible » |
+| `labs/{bash,linux,network,python,security}/lab-2.html` | Anciennement en commentaire HTML dans les catalogues | Non repris |
+| `labs/IT-MasterLab/it-masterlab.html` | Supprimée de la V1 (18/09/2026, remplacée par la page TFC) | Archivée dans `migration-archive/v1-sources/`, non publiée |
 
-## 7. Journal des lots
+## 5. Inventaire des ressources
 
-### Lot 0 — Fondations (préparé, en attente de validation et de commit par le propriétaire)
+| Ressource | V1 | V2 | État |
+|---|---|---|---|
+| Images `assets/images/` | 76 | 76 (`public/assets/images/`, identiques octet pour octet) | Migré et testé (aucune image cassée sur 130 chargements) |
+| Images du Stage | 7 + 1 PNG | `public/assets/stage/` | Migré et testé |
+| PDF | 50 (118 Mo) | 49 en `public/assets/PDF/` + 1 en R2 | Voir ci-dessous |
+| `griel-memory.json` | 1 | `public/griel-memory.json` | Migré et testé |
+| `site-map.json` | 1 (statique, incomplet) | généré au build dans `dist/site-map.json` | Migré et testé |
+| Manifest + icônes PWA | 1 + 2 | `public/manifest.webmanifest`, mêmes icônes | Migré, test partiel |
+| CSS (9 feuilles) | 9 | Remplacées par `src/styles/doc.css` et `map.css` (tokens V2) ; `griel-assistant.css` repris tel quel dans `public/assistant/` | Migré (adaptation visuelle) |
+| JS (5 + 1) | `navigation.js`, `welcome-smoke.js`, `labs.js`, `griel-assistant.js`, `stage.js`, `pwa-register.js` | `labs.js`, `griel-assistant.js`, `stage.js` portés ; `pwa-register.js` réécrit ; `navigation.js` remplacé par le Header V2 ; `welcome-smoke.js` archivé | — |
 
-Modifié : `astro.config.mjs` (ajout de `site`), `src/layouts/Layout.astro` (lang, canonical, hreflang, Open Graph, theme-color), `src/components/Header.astro` (liens du sélecteur de langue).
-Créé : `src/i18n/utils.ts`, `src/pages/404.astro`, `.node-version`, `public/_headers`, `.env.example`, `docs/deployment-cloudflare.md`, `MIGRATION.md`, `migration-archive/v1-sources/` (2 fichiers).
-Non touchés : accueils FR/EN, composants d'accueil, styles, images, fichiers inutilisés, Supabase, branche `main`.
+**PDF :** registre d'intégrité dans `src/data/pdf-registry.json` (chemin, taille, SHA-256, stockage). Les 50 fichiers ont été copiés et vérifiés **50/50 identiques** dans l'environnement de travail ; `node scripts/sync-v1-assets.mjs "<dossier V1>"` refait cette copie et cette vérification dans votre projet (les PDF ne sont pas inclus dans le patch à cause de leur poids). `angla-1.pdf` : `28053355` octets, SHA-256 `074f1c0bfd4b77b1aa692c68f434ae4f2c2f10ef5c42c3730d20b9b506503b5c`.
 
-Fichiers V2 candidats à suppression (**aucune suppression effectuée**) : `src/layouts/MainLayout.astro`, `src/components/homepage/HomeContent.astro` (vide), `src/components/TechnologyCarousel.astro`, `public/assets/images/hero/` (doublon de `public/images/hero/`).
+## 6. Matrice des fonctionnalités
 
-## 8. Points ouverts
+| Fonctionnalité | État | Preuve / limite |
+|---|---|---|
+| Navigation, header/footer V2 | Migré et testé | Les 12 routes liées existent désormais ; 0 lien interne cassé sur 2 148 références ; menu mobile non testé au clic |
+| Sélecteur de langue | Migré et testé | FR↔EN vers la page équivalente, accueil sinon |
+| Digital Garden : Notes (semestres, recherche, 43 PDF) | Migré et testé | Navigateur réel |
+| Carte automatique | Migré et testé | 82 nœuds / 109 liens affichés = `site-map.json` ; recherche et sélection ; glisser/zoom non testés |
+| G-RIEL Assistant (widget) | Migré, test partiel | Testé avec un **Worker simulé** : requête `POST {message, context}` émise (≈ 34 Ko de contexte), réponse affichée. Le **vrai Worker n'a pas été testé** |
+| Worker Cloudflare (code, CORS) | Bloqué par dépendance externe | Code non fourni ; liste CORS inconnue (voir `docs/deployment-cloudflare.md`) |
+| Laboratoires : interface | Migré et testé | Sommaire, progression, copie, fenêtre d'avis |
+| Laboratoires : Supabase | Migré, test partiel | Bibliothèque chargée (v2.118.0 épinglée) ; sans variables d'environnement l'envoi d'avis est désactivé avec message clair. **Aucun appel réel testé** ; RLS/schéma non vérifiables |
+| Documents PDF statiques (49) | Migré et testé | SHA-256 50/50 ; liens du site vers leurs chemins vérifiés |
+| `angla-1.pdf` via R2 | Migré, test partiel | Fonction `functions/assets/PDF/isp/s1/angla-1.pdf.js` testée dans l'**émulation locale** (200, 206/Range, 416, HEAD, ETag/304, MIME, téléchargement, SHA-256 identique) ; **R2 réel et liaison non configurés** |
+| PWA | Migré, test partiel | Service worker enregistré, manifest, cache versionné, lecture hors ligne et page `/offline/` testés ; installation sur mobile et audit Lighthouse non réalisés ; pas d'icône « maskable » |
+| SEO | Migré et testé (structure) | canonical, hreflang (accueil seulement), Open Graph, `sitemap.xml` (33 URL), `robots.txt` générés au build |
+| Stage : carrousel, filtre, document original | Migré et testé | Navigateur réel |
+| Documentation : diagramme Mermaid | Migré, test partiel | Rendu SVG vérifié avec la version épinglée servie localement ; chargement réel depuis le CDN non testé |
+| Pages EN | Non migré | 31 pages en attente de traductions validées |
+| Accessibilité | Migré, test partiel | axe-core : 0 violation dans le contenu migré après corrections ; violations du Header V2 existant signalées, non modifiées |
 
-- Page 404 : vérifiée en émulation locale de Pages ; à revalider au premier déploiement d'aperçu.
-- Confirmer la disponibilité de `griel-it-garden.pages.dev` à la création du projet Pages.
-- Fournir le code du Worker et le schéma/RLS Supabase (sans secrets) pour auditer l'Assistant et les labs.
-- Écart « 40+ pages » : 32 pages existantes + 14 pages référencées mais absentes ; hypothèse à confirmer.
-- Image Open Graph : à choisir ultérieurement.
-- Consentement des membres de Shadow Ops avant toute republication de leurs données.
+## 7. Journal
+
+- **Lot 0** : fondations (i18n, SEO, `404`, configuration Cloudflare, archives V1).
+- **Migration** (ce lot) : conversion de 29 pages, carte, notes, labs, Stage, assistant, PWA, SEO, PDF, tests navigateur, documentation.

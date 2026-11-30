@@ -1,0 +1,9 @@
+---
+// Page migrée depuis la V1 : labs/TFC/presetation.html
+import DocLayout from "../../../layouts/DocLayout.astro";
+import content from "../../../data/pages/fr/publications/projet-tfc.html?raw";
+---
+
+<DocLayout title={"TFC — G-RIEL IT Garden"} description={"Laboratoires issus de la construction du TFC : analyse, modélisation, conception, développement, tests et expérimentation."} lang="fr">
+  <Fragment set:html={content} />
+</DocLayout>

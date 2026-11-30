@@ -1,0 +1,9 @@
+---
+// Page migrée depuis la V1 : genese.html
+import DocLayout from "../../layouts/DocLayout.astro";
+import content from "../../data/pages/fr/genesis.html?raw";
+---
+
+<DocLayout title={"Genèse — G-RIEL IT Garden"} description={"Découvrez la genèse de G-RIEL IT Garden : un jardin numérique personnel né de l'expérimentation, de la documentation et d'une volonté de construire, maîtriser, protéger et transmettre."} lang="fr">
+  <Fragment set:html={content} />
+</DocLayout>

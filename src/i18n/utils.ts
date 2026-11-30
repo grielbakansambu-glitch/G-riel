@@ -3,6 +3,8 @@
  * Les routes sont découvertes automatiquement à partir de src/pages :
  * une page ajoutée (ou retirée) est prise en compte sans liste manuelle.
  */
+import { EN_PENDING } from "./pages";
+
 export const LOCALES = ["fr", "en"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "fr";
@@ -45,8 +47,18 @@ export function isPublished(pathname: string): boolean {
   return PUBLISHED.has(withTrailingSlash(pathname));
 }
 
-/** Alternatives linguistiques : uniquement les routes publiées. */
+const EN_PENDING_ROUTES = new Set(EN_PENDING.map((slug) => `/${slug}/`));
+
+/** Vrai si la page (quelle que soit la langue) n'a pas de traduction anglaise validée. */
+export function isEnglishPending(pathname: string): boolean {
+  const current = localeFromPath(pathname);
+  if (!current) return false;
+  return EN_PENDING_ROUTES.has(withTrailingSlash(pathname).slice(current.length + 1));
+}
+
+/** Alternatives linguistiques : uniquement les routes publiées ET traduites (validées). */
 export function getAlternates(pathname: string): { hreflang: string; path: string }[] {
+  if (isEnglishPending(pathname)) return [];
   const published = LOCALES.map((l) => ({ hreflang: l as string, path: swapLocale(pathname, l) })).filter(
     (a): a is { hreflang: string; path: string } => !!a.path && isPublished(a.path),
   );

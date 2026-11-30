@@ -1,0 +1,9 @@
+---
+// Page migrée depuis la V1 : manifeste.html
+import DocLayout from "../../layouts/DocLayout.astro";
+import content from "../../data/pages/fr/manifesto.html?raw";
+---
+
+<DocLayout title={"Manifeste & Discipline — G-RIEL IT Garden"} description={"Manifeste & Parcours — G-RIEL IT Garden, Gabriel Bakansambu."} lang="fr">
+  <Fragment set:html={content} />
+</DocLayout>

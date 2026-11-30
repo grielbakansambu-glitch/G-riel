@@ -1,0 +1,24 @@
+---
+/*
+ * Page anglaise dont la traduction n'a pas encore été validée.
+ * Aucun contenu n'est traduit automatiquement : la version française fait foi.
+ */
+interface Props {
+  frHref: string;
+  frTitle: string;
+}
+const { frHref, frTitle } = Astro.props;
+---
+
+<section class="translation-pending" lang="en">
+  <p class="translation-pending__kicker">English version pending</p>
+  <h1>This page is currently available in French only</h1>
+  <p>
+    The English translation of <strong lang="fr">{frTitle}</strong> has not been validated yet.
+    The French version is the reference version of the G-RIEL IT Garden.
+  </p>
+  <p>
+    <a class="btn" href={frHref} hreflang="fr">Read the French version</a>
+    <a class="btn btn-secondary" href="/en/">Back to the home page</a>
+  </p>
+</section>

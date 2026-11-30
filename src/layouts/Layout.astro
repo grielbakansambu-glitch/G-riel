@@ -9,12 +9,14 @@ interface Props {
   title?: string;
   description?: string;
   lang?: "fr" | "en";
+  noindex?: boolean;
 }
 
 const {
   title = "G-RIEL IT Garden",
   description = "G-RIEL IT Garden — Un jardin numérique consacré à l'apprentissage, à la pratique et à la documentation.",
   lang: langProp,
+  noindex = false,
 } = Astro.props;
 
 const lang = langProp ?? Astro.currentLocale ?? "fr";
@@ -48,6 +50,8 @@ const ogAlternate = alternates.filter((a) => a.hreflang !== "x-default" && a.hre
     />
 
     <meta name="theme-color" content="#012448" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    {noindex && <meta name="robots" content="noindex, follow" />}
 
     {canonical && <link rel="canonical" href={canonical} />}
     {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
@@ -60,6 +64,13 @@ const ogAlternate = alternates.filter((a) => a.hreflang !== "x-default" && a.hre
     <meta property="og:locale" content={ogLocale} />
     {ogAlternate.map((a) => <meta property="og:locale:alternate" content={a.hreflang === "en" ? "en_US" : "fr_FR"} />)}
 
+    <slot name="head" />
+
+    <script>
+      import "../scripts/pwa-register.js";
+      import "../scripts/griel-assistant.js";
+    </script>
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
 
@@ -69,7 +80,10 @@ const ogAlternate = alternates.filter((a) => a.hreflang !== "x-default" && a.hre
   <body>
     <Header />
 
-    <main>
+    <main
+      data-pagefind-body={!noindex ? "" : undefined}
+      data-pagefind-ignore={noindex ? "all" : undefined}
+    >
       <slot />
     </main>
 
