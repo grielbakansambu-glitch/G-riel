@@ -11,14 +11,31 @@ interface Props {
 }
 
 const { title, description, lang, noindex } = Astro.props;
+
+// Identifiant de page (about, projects, labs, roadmap…) : permet des compositions propres à chaque page
+// sans toucher aux contenus. /fr/labs/web/lab-1/ → « lab » ; /fr/labs/web/ → « labs ».
+const segments = Astro.url.pathname.split("/").filter(Boolean).slice(1);
+let docKind = segments[0] ?? "page";
+if (docKind === "labs" && segments.length >= 3) docKind = "lab";
+if (docKind === "publications") docKind = "publication";
 ---
 
 <Layout title={title} description={description} lang={lang} noindex={noindex}>
   <link slot="head" rel="stylesheet" href={docCssUrl} />
+  <!-- Les états « avant révélation » ne s'appliquent que si ce script s'exécute puis si doc-enhance.js démarre. -->
+  <script slot="head" is:inline>
+    document.documentElement.classList.add("doc-js");
+    setTimeout(function () {
+      if (!document.documentElement.dataset.docReady) document.documentElement.classList.remove("doc-js");
+    }, 3000);
+  </script>
   <Fragment slot="head"><slot name="head" /></Fragment>
-  <div class="doc-page">
+  <div class="doc-page" data-doc={docKind}>
     <div class="doc-container">
       <slot />
     </div>
   </div>
+  <script>
+    import "../scripts/doc-enhance.js";
+  </script>
 </Layout>

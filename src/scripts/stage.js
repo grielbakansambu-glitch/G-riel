@@ -1,4 +1,4 @@
-/* G-RIEL IT Garden — Stage pédagogique : carrousel, filtre du planning, fenêtre du document original.
+/* G-RIEL IT Garden — Stage pédagogique : carrousel (navigation manuelle uniquement), filtre du planning, fenêtre du document original.
    Chaque fonctionnalité est conditionnée à la présence de ses éléments dans la page. */
 document.addEventListener("DOMContentLoaded", () => {
   const carousels = document.querySelectorAll("[data-carousel]");
@@ -22,8 +22,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (currentIndex < 0) currentIndex = 0;
 
-    const intervalDuration = 5000;
-    let autoplay;
     let touchStartX = 0;
 
     function showSlide(index) {
@@ -53,33 +51,8 @@ document.addEventListener("DOMContentLoaded", () => {
       showSlide(currentIndex - 1);
     }
 
-    function stopAutoplay() {
-      clearInterval(autoplay);
-    }
-
-    function startAutoplay() {
-      stopAutoplay();
-
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        return;
-      }
-
-      autoplay = setInterval(nextSlide, intervalDuration);
-    }
-
-    function restartAutoplay() {
-      startAutoplay();
-    }
-
-    nextButton?.addEventListener("click", () => {
-      nextSlide();
-      restartAutoplay();
-    });
-
-    previousButton?.addEventListener("click", () => {
-      previousSlide();
-      restartAutoplay();
-    });
+    nextButton?.addEventListener("click", nextSlide);
+    previousButton?.addEventListener("click", previousSlide);
 
     indicators.forEach((indicator) => {
       indicator.addEventListener("click", () => {
@@ -87,26 +60,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (index >= 0 && index < slides.length) {
           showSlide(index);
-          restartAutoplay();
         }
       });
     });
 
-    hero.addEventListener("mouseenter", stopAutoplay);
-    hero.addEventListener("mouseleave", startAutoplay);
-
-    hero.addEventListener("focusin", stopAutoplay);
-    hero.addEventListener("focusout", (event) => {
-      if (!hero.contains(event.relatedTarget)) {
-        startAutoplay();
-      }
+    /* Flèches du clavier lorsque le carrousel a le focus. */
+    hero.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight") nextSlide();
+      if (event.key === "ArrowLeft") previousSlide();
     });
 
     carousel.addEventListener(
       "touchstart",
       (event) => {
         touchStartX = event.changedTouches[0].screenX;
-        stopAutoplay();
       },
       { passive: true },
     );
@@ -120,14 +87,11 @@ document.addEventListener("DOMContentLoaded", () => {
         if (Math.abs(distance) > 50) {
           distance > 0 ? nextSlide() : previousSlide();
         }
-
-        startAutoplay();
       },
       { passive: true },
     );
 
     showSlide(currentIndex);
-    startAutoplay();
   });
 });
 

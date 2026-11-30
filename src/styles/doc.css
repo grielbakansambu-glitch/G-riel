@@ -5,22 +5,42 @@
    stylé ici de façon générique (motifs d'attributs) plutôt que classe par classe.
    ========================================================================== */
 
+/* ==========================================================================
+   LANGAGE VISUEL DES PAGES INTERNES
+   - Un bandeau d'ouverture marine par page (une seule zone « forte »).
+   - Les sections de texte sont ouvertes (titre en marge, texte en colonne) ;
+     seules les vraies cartes (valeurs, projets, laboratoires…) sont encadrées.
+   - Une seule couleur d'accent chaude (or) ; vert réservé aux états « validé ».
+   - Mouvement : une séquence d'entrée, une révélation douce au défilement,
+     des retours d'état au survol/focus. Tout est neutralisé avec prefers-reduced-motion.
+   ========================================================================== */
+
 .doc-page {
+  --doc-radius: 14px;
+  --doc-shadow: 0 1px 2px rgba(1, 36, 72, 0.05), 0 10px 28px -16px rgba(1, 36, 72, 0.25);
+  --doc-shadow-hover: 0 2px 4px rgba(1, 36, 72, 0.06), 0 24px 44px -20px rgba(1, 36, 72, 0.38);
+  --doc-ease: cubic-bezier(0.22, 0.8, 0.3, 1);
+  --doc-rail: 15rem;
   background: var(--color-surface-subtle);
-  padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 2rem)
-    clamp(3rem, 6vw, 5rem);
+  padding: 0 clamp(1rem, 4vw, 2rem) clamp(3rem, 6vw, 5rem);
+  overflow-x: clip;
 }
 
 .doc-container {
-  max-width: 68rem;
+  max-width: 72rem;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: clamp(1.5rem, 3vw, 2.5rem);
+  gap: 0;
 }
 
 .doc-container > * {
   min-width: 0;
+}
+
+/* Pages sans bandeau d'ouverture (CV, traduction en attente…) : on garde de l'air sous l'en-tête. */
+.doc-container > :first-child:not(.hero-split, .notes-hero, .documentation-hero, .shadowops-intro) {
+  margin-top: clamp(1.5rem, 4vw, 3rem);
 }
 
 /* ---- Typographie de contenu ---- */
@@ -94,30 +114,35 @@
   color: var(--color-text-secondary);
 }
 
-/* ---- Sections et en-têtes ---- */
-.doc-container section,
-.doc-container [class$="-section"],
-.doc-container .content-section {
-  background: var(--color-surface-base);
-  border: 1px solid var(--color-border-default);
-  border-radius: 12px;
-  padding: clamp(1.25rem, 3vw, 2rem);
+/* ---- Sections : ouvertes, séparées par un filet ---- */
+/* :where() ramène la spécificité à zéro : les bandeaux (hero), le hero Stage et les surcharges de page l'emportent. */
+.doc-container
+  > :where(
+    section:not(.translation-pending, .hero-split, .notes-hero, .documentation-hero, .shadowops-intro, .stage-hero),
+    [class$="-section"]:not(.hero-split, .notes-hero, .documentation-hero, .shadowops-intro),
+    .content-section
+  ) {
+  padding-block: clamp(2.25rem, 5vw, 4rem);
+  border-top: 1px solid var(--color-border-default);
 }
-.doc-container section section,
-.doc-container section [class$="-section"] {
-  border: 0;
-  padding: 0;
-  background: transparent;
+.doc-container > :is(.hero-split, .notes-hero, .documentation-hero, .shadowops-intro, .stage-hero) + :is(section, div) {
+  border-top: 0;
 }
 .doc-container .section-header,
 .doc-container .lab-header,
-.doc-container .genese-hero,
-.doc-container [class$="-hero"] {
-  margin-bottom: 0.5rem;
+.doc-container .genese-hero {
+  margin-bottom: 1.5rem;
+}
+.doc-container .section-header.text-center {
+  text-align: left;
+}
+.doc-container .section-subtitle {
+  max-width: 44rem;
+  margin-bottom: 1.5rem;
 }
 .doc-container .container {
   max-width: 100%;
-  padding: 0;
+  padding-inline: 0;
 }
 .doc-container .text-center {
   text-align: center;
@@ -138,28 +163,128 @@
   margin-bottom: 2rem;
 }
 
-/* ---- Bandeaux d'introduction (hero) ---- */
+/* Sections dont le premier enfant est un titre : titre en marge, contenu en colonne (≥ 62rem). */
+@media (min-width: 62rem) {
+  .doc-container > section:has(> h2:first-child):not(.translation-pending),
+  .doc-container > .content-section:has(> h2:first-child) {
+    display: grid;
+    grid-template-columns: minmax(11rem, var(--doc-rail)) minmax(0, 1fr);
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+    row-gap: 0;
+    align-items: start;
+  }
+  .doc-container > section:has(> h2:first-child) > h2:first-child,
+  .doc-container > .content-section:has(> h2:first-child) > h2:first-child {
+    grid-column: 1;
+    grid-row: 1 / span 60;
+    position: sticky;
+    top: 6.5rem;
+    margin: 0;
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    letter-spacing: -0.02em;
+  }
+  .doc-container > section:has(> h2:first-child) > :not(h2:first-child),
+  .doc-container > .content-section:has(> h2:first-child) > :not(h2:first-child) {
+    grid-column: 2;
+  }
+}
+
+/* ---- Bandeau d'ouverture : marine pleine largeur, une entrée orchestrée ---- */
+.doc-container > :is(.hero-split, .notes-hero, .documentation-hero, .shadowops-intro) {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(2.75rem, 7vw, 5.5rem);
+  margin-bottom: 0;
+  color: var(--color-text-on-brand);
+  border: 0;
+}
+/* Fond pleine largeur : pseudo-élément (bords nets au pixel), le débordement horizontal est rogné par .doc-page. */
+.doc-container > :is(.hero-split, .notes-hero, .documentation-hero, .shadowops-intro)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  right: calc(50% - 50vw);
+  z-index: -1;
+  background: var(--color-brand-navy);
+}
+.doc-container > :is(.hero-split, .notes-hero, .documentation-hero, .shadowops-intro) h1,
+.doc-container > :is(.hero-split, .notes-hero, .documentation-hero, .shadowops-intro) .hero-title {
+  color: var(--color-text-on-brand);
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  margin-bottom: 1.25rem;
+  text-wrap: balance;
+}
+.doc-container > :is(.hero-split, .notes-hero, .documentation-hero, .shadowops-intro) p,
+.doc-container > :is(.hero-split, .notes-hero, .documentation-hero, .shadowops-intro) .hero-desc {
+  color: rgba(255, 255, 255, 0.84);
+  font-size: clamp(1.02rem, 1.5vw, 1.15rem);
+  line-height: 1.7;
+  max-width: 40rem;
+}
+.doc-container > :is(.hero-split, .notes-hero, .documentation-hero, .shadowops-intro) strong {
+  color: var(--color-text-on-brand);
+}
+.doc-container > :is(.hero-split, .notes-hero, .documentation-hero, .shadowops-intro) a:not(.btn) {
+  color: #ffd166;
+}
 .doc-container [class*="hero-split"],
 .doc-container .about-hero,
-.doc-container .profile-hero,
-.doc-container .documentation-hero {
+.doc-container .profile-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: clamp(1.25rem, 4vw, 2.5rem);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
   align-items: center;
+}
+/* Sans image : le texte garde une mesure de lecture confortable. */
+.doc-container .hero-split:not(:has(.hero-image)),
+.doc-container .notes-hero {
+  display: block;
 }
 .doc-container .hero-title {
   color: var(--color-brand-navy);
+}
+.doc-container .hero-tag,
+.doc-container .badge-tech {
+  display: inline-block;
+  margin: 0 0 1.1rem;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid rgba(219, 161, 15, 0.7);
+  border-radius: 999px;
+  background: rgba(219, 161, 15, 0.1);
+  color: #f4c64d;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 .doc-container .hero-desc,
 .doc-container .genese-lead,
 .doc-container .documentation-lead {
   font-size: 1.1rem;
 }
+.doc-container .hero-image {
+  position: relative;
+  isolation: isolate;
+}
+.doc-container .hero-image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 2px solid var(--color-brand-gold);
+  border-radius: calc(var(--doc-radius) + 4px);
+  transform: translate(clamp(0.6rem, 1.6vw, 1.1rem), clamp(0.6rem, 1.6vw, 1.1rem));
+}
 .doc-container .hero-image img,
 .doc-container .rounded-img {
-  border-radius: 12px;
-  border: 1px solid var(--color-border-default);
+  width: 100%;
+  border-radius: calc(var(--doc-radius) + 2px);
+  border: 0;
+  box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.65);
 }
 .doc-container .hero-buttons {
   display: flex;
@@ -182,6 +307,10 @@
 .doc-container .lab-list {
   grid-template-columns: 1fr;
   gap: 0.75rem;
+}
+/* Quatre éléments : 2 × 2 ou 4 × 1, jamais 3 + 1. */
+.doc-container [class$="-grid"]:has(> :nth-child(4):last-child) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
 }
 
 /* ---- Cartes et encadrés ---- */
@@ -688,4 +817,1095 @@
 .doc-container .philosophy-dark-massive * {
   color: inherit;
   margin: 0;
+}
+
+/* ==========================================================================
+   COUCHE ÉDITORIALE V2 (appliquée après les règles de base ci-dessus)
+   ========================================================================== */
+
+.doc-container > :first-child {
+  border-top: 0;
+}
+
+/* L'ancienne règle [class$="-image"] rogne tout débordement : le cadre or du hero doit rester visible. */
+.doc-container .hero-image {
+  overflow: visible;
+  border-radius: 0;
+}
+
+/* ---- Cartes : à plat sur le canevas, relief uniquement quand elles sont interactives ---- */
+.doc-container [class$="-card"],
+.doc-container [class*="-card "],
+.doc-container .glass-panel,
+.doc-container .panel,
+.doc-container [class$="-box"],
+.doc-container [class*="-box "],
+.doc-container .lab-list-item,
+.doc-container .documentation-fact,
+.doc-container section [class$="-card"],
+.doc-container section [class*="-card "],
+.doc-container section .glass-panel {
+  background: var(--color-surface-base);
+  border-radius: var(--doc-radius);
+  transition:
+    transform 0.35s var(--doc-ease),
+    box-shadow 0.35s var(--doc-ease),
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+.doc-container .doc-card h3,
+.doc-container [class$="-card"] h3 {
+  margin-top: 0;
+}
+@media (hover: hover) {
+  .doc-container a[class$="-card"]:hover,
+  .doc-container a.lab-card:hover,
+  .doc-container a.lab-list-item:hover,
+  .doc-container .project-card:hover,
+  .doc-container .semester-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-border-brand);
+    background: var(--color-surface-base);
+    box-shadow: var(--doc-shadow-hover);
+  }
+}
+.doc-container a[class$="-card"]:focus-visible,
+.doc-container a.lab-list-item:focus-visible {
+  outline: 3px solid var(--color-border-focus);
+  outline-offset: 3px;
+}
+.doc-container .lab-card img,
+.doc-container .doc-card img,
+.doc-container .semester-card img {
+  width: 100%;
+  border-radius: calc(var(--doc-radius) - 4px);
+  margin-bottom: 1rem;
+}
+.doc-container .lab-card h2,
+.doc-container .lab-card h3 {
+  font-size: 1.2rem;
+  margin: 0 0 0.4rem;
+}
+.doc-container .lab-card p {
+  margin: 0;
+}
+.doc-container .lab-card {
+  display: block;
+  text-decoration: none;
+}
+.doc-container .lab-card h2,
+.doc-container a.lab-card:hover h2 {
+  color: var(--color-brand-navy);
+}
+
+/* Valeurs, principes, outils : texte dense dans des cartes sobres, accent or en tête */
+.doc-container .value-card,
+.doc-container .principle-card,
+.doc-container .tool-card,
+.doc-container .stat-card {
+  border-top: 3px solid var(--color-brand-gold);
+}
+.doc-container .tool-card ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+.doc-container .stat-card {
+  display: block;
+}
+.doc-container .stat-number {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Projets : galerie de cartes alignées ---- */
+.doc-container .project-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+.doc-container .project-image {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  padding: 1.25rem;
+  border-radius: 0;
+  background: var(--color-surface-muted);
+}
+.doc-container .project-image img {
+  width: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform 0.6s var(--doc-ease);
+}
+.doc-container .project-card:hover .project-image img {
+  transform: scale(1.04);
+}
+.doc-container .project-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.35rem;
+}
+.doc-container .project-content > p,
+.doc-container .project-header p {
+  margin: 0;
+}
+.doc-container .project-header {
+  margin: 0;
+}
+.doc-container .project-header .tag {
+  margin-bottom: 0.7rem;
+}
+.doc-container .project-header h2 {
+  font-size: 1.5rem;
+  margin: 0 0 0.25rem;
+}
+.doc-container .project-subtitle {
+  color: var(--color-brand-blue);
+  font-weight: 600;
+}
+.doc-container .project-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.doc-container .project-stack span {
+  padding: 0.12rem 0.55rem;
+  border: 1px solid var(--color-border-default);
+  border-radius: 999px;
+  background: var(--color-surface-subtle);
+  color: var(--color-text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.doc-container .project-content > .btn,
+.doc-container .project-actions {
+  margin-top: auto;
+}
+
+/* ---- Frise (feuille de route, parcours, manifeste) : la ligne se remplit à la lecture ---- */
+.doc-container .timeline-vertical,
+.doc-container .timeline-container {
+  --tl-pad: clamp(1.75rem, 4vw, 2.5rem);
+  --doc-tl: 1;
+  position: relative;
+  padding-left: var(--tl-pad);
+}
+.doc-container .timeline-vertical::before,
+.doc-container .timeline-container::before,
+.doc-container .timeline-vertical::after,
+.doc-container .timeline-container::after {
+  content: "";
+  position: absolute;
+  left: 0.55rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 2px;
+  border-radius: 2px;
+}
+.doc-container .timeline-vertical::before,
+.doc-container .timeline-container::before {
+  background: var(--color-border-default);
+}
+.doc-container .timeline-vertical::after,
+.doc-container .timeline-container::after {
+  background: var(--color-brand-gold);
+  transform-origin: top;
+  transform: scaleY(var(--doc-tl));
+}
+.doc-container .timeline-entry,
+.doc-container .timeline-item {
+  position: relative;
+  padding: 0 0 clamp(1.5rem, 3vw, 2.25rem);
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+.doc-container .timeline-entry:last-child,
+.doc-container .timeline-item:last-child {
+  padding-bottom: 0;
+}
+.doc-container .timeline-entry::before,
+.doc-container .timeline-item::before {
+  content: "";
+  position: absolute;
+  top: 0.3rem;
+  left: calc(0.55rem + 1px - 8px - var(--tl-pad));
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-surface-base);
+  border: 3px solid var(--color-border-strong);
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+.doc-container .timeline-entry:has(.tag-green)::before {
+  border-color: var(--color-brand-green);
+  background: var(--color-brand-green);
+}
+.doc-container .timeline-entry:has(.tag-orange)::before {
+  border-color: var(--color-brand-gold);
+  background: var(--color-brand-gold);
+}
+.doc-container .timeline-entry h2 {
+  font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+  margin: 0.35rem 0 0.4rem;
+}
+.doc-container .timeline-entry .year,
+.doc-container .timeline-year {
+  margin-bottom: 0.2rem;
+  font-size: 1.05rem;
+}
+
+/* ---- Boutons : retour d'état net ---- */
+.doc-container .btn,
+.doc-container [class^="btn-"],
+.doc-container .action-btn,
+.doc-container .action-link {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s var(--doc-ease);
+}
+.doc-container .btn:active,
+.doc-container .action-btn:active {
+  transform: translateY(1px);
+}
+
+/* ---- Progression de lecture (créée par doc-enhance.js) ---- */
+.doc-progress,
+#reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 1100;
+  background: var(--color-brand-gold);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+.doc-progress {
+  transform: scaleX(0);
+}
+
+/* ---- Carrousel natif : défilement tactile, jamais automatique ---- */
+.doc-carousel {
+  position: relative;
+}
+.doc-container .is-carousel {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 0.25rem;
+  margin: -0.25rem;
+  scroll-padding-inline: 0.25rem;
+}
+.doc-container .is-carousel::-webkit-scrollbar {
+  display: none;
+}
+.doc-container .is-carousel > * {
+  flex: 0 0 min(86%, 23rem);
+  scroll-snap-align: start;
+}
+.doc-container .is-carousel:focus-visible {
+  outline: 3px solid var(--color-border-focus);
+  outline-offset: 4px;
+  border-radius: var(--doc-radius);
+}
+.doc-carousel__controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+.doc-container .doc-carousel__btn {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 50%;
+  background: var(--color-surface-base);
+  color: var(--color-brand-navy);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+.doc-container .doc-carousel__btn:hover:not(:disabled) {
+  background: var(--color-brand-navy);
+  border-color: var(--color-brand-navy);
+  color: var(--color-text-on-brand);
+}
+.doc-container .doc-carousel__btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.doc-carousel__dots {
+  display: flex;
+  align-items: center;
+  margin-inline: auto;
+  gap: 0;
+}
+.doc-container .doc-carousel__dot {
+  position: relative;
+  width: 1.75rem;
+  height: 1.75rem;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.doc-container .doc-carousel__dot::before {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--color-border-strong);
+  transform: translate(-50%, -50%);
+  transition: width 0.3s var(--doc-ease), background-color 0.2s ease;
+}
+.doc-container .doc-carousel__dot:hover {
+  background: transparent;
+}
+.doc-container .doc-carousel__dot.is-active::before {
+  width: 1.4rem;
+  background: var(--color-brand-gold);
+}
+
+/* ---- Documentation : logo, texte et illustration ---- */
+.doc-container .documentation-hero {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-areas:
+    "logo image"
+    "content image";
+  gap: 1.25rem clamp(1.5rem, 5vw, 4rem);
+  align-items: center;
+}
+.doc-container .documentation-hero-logo {
+  grid-area: logo;
+  align-self: end;
+}
+.doc-container .documentation-hero-content {
+  grid-area: content;
+  align-self: start;
+}
+.doc-container .documentation-hero-image {
+  grid-area: image;
+  margin: 0;
+}
+.doc-container .documentation-hero-image img {
+  width: 100%;
+  border-radius: calc(var(--doc-radius) + 2px);
+  box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.65);
+}
+.doc-container .documentation-logo {
+  width: 3.5rem;
+  height: auto;
+}
+.doc-container .documentation-hero .documentation-kicker {
+  border-color: rgba(219, 161, 15, 0.7);
+  background: rgba(219, 161, 15, 0.1);
+  color: #f4c64d;
+}
+.doc-container .documentation-hero h1 {
+  margin-top: 0.5rem;
+}
+
+/* ---- Genèse : colonne de lecture ---- */
+.doc-container .genese-banner-wrapper {
+  margin: 0;
+}
+.doc-container .genese-banner {
+  width: 100%;
+  border-radius: calc(var(--doc-radius) + 4px);
+}
+.doc-container .genese-content {
+  max-width: 46rem;
+  margin-inline: auto;
+}
+.doc-container .genese-intro h1 {
+  font-size: clamp(2.25rem, 5.5vw, 3.5rem);
+  letter-spacing: -0.03em;
+}
+
+/* ---- Stage pédagogique : hero image avec carrousel manuel ---- */
+.doc-container .stage-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(30rem, 78vh, 42rem);
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: calc(var(--doc-radius) + 6px);
+  background: var(--color-brand-navy);
+  color: var(--color-text-on-brand);
+}
+.doc-container .stage-carousel {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.doc-container .stage-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.doc-container .stage-slide.is-active {
+  opacity: 1;
+}
+.doc-container .stage-slide-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.doc-container .stage-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(1, 36, 72, 0.15) 0%, rgba(1, 36, 72, 0.55) 45%, rgba(1, 36, 72, 0.92) 100%);
+}
+.doc-container .stage-hero-content {
+  position: relative;
+  max-width: 44rem;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  padding-bottom: clamp(5.5rem, 10vw, 6.5rem);
+}
+.doc-container .stage-hero h1,
+.doc-container .stage-hero p {
+  color: var(--color-text-on-brand);
+}
+.doc-container .stage-hero h1 {
+  font-size: clamp(2.1rem, 5.5vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.doc-container .stage-hero .stage-eyebrow {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--color-text-on-brand);
+}
+.doc-container .stage-hero-number {
+  margin: 0.5rem 0 0.9rem;
+  font-weight: 600;
+  color: #f4c64d;
+}
+.doc-container .stage-hero-description {
+  max-width: 36rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+.doc-container .stage-hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  padding: 0.65rem 1.2rem;
+  border-radius: 999px;
+  background: var(--color-brand-gold);
+  color: var(--color-brand-navy);
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.25s var(--doc-ease), background-color 0.2s ease;
+}
+.doc-container .stage-hero-link:hover {
+  background: #f1b92c;
+  color: var(--color-brand-navy);
+  transform: translateY(-2px);
+}
+.doc-container .stage-carousel-controls {
+  position: absolute;
+  right: clamp(1rem, 3vw, 2rem);
+  bottom: clamp(1rem, 3vw, 2rem);
+  display: none;
+  align-items: center;
+  gap: 0.6rem;
+}
+.doc-js .doc-container .stage-carousel-controls {
+  display: flex;
+}
+.doc-container .stage-carousel-indicators {
+  display: flex;
+  align-items: center;
+}
+.doc-container .stage-carousel-btn {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  background: rgba(1, 36, 72, 0.45);
+  color: var(--color-text-on-brand);
+  backdrop-filter: blur(6px);
+}
+.doc-container .stage-carousel-btn:hover {
+  background: var(--color-text-on-brand);
+  color: var(--color-brand-navy);
+}
+.doc-container .stage-indicator {
+  position: relative;
+  width: 1.5rem;
+  height: 2rem;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.doc-container .stage-indicator::before {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  transform: translate(-50%, -50%);
+  transition: width 0.3s var(--doc-ease), background-color 0.2s ease;
+}
+.doc-container .stage-indicator:hover {
+  background: transparent;
+}
+.doc-container .stage-indicator.is-active::before {
+  width: 1.2rem;
+  background: var(--color-brand-gold);
+}
+
+/* ==========================================================================
+   MOUVEMENT (désactivé avec prefers-reduced-motion ; sans JS tout reste visible)
+   ========================================================================== */
+@keyframes doc-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes doc-settle {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Une seule séquence d'entrée : le bandeau d'ouverture. */
+  .doc-container > :is(.hero-split, .notes-hero, .documentation-hero, .shadowops-intro) :is(.hero-content, .documentation-hero-content, .container) > *,
+  .doc-container .documentation-hero-logo {
+    animation: doc-rise 0.75s var(--doc-ease) both;
+  }
+  .doc-container > :is(.hero-split, .notes-hero, .documentation-hero, .shadowops-intro) :is(.hero-content, .documentation-hero-content, .container) > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .doc-container > :is(.hero-split, .notes-hero, .documentation-hero, .shadowops-intro) :is(.hero-content, .documentation-hero-content, .container) > :nth-child(3) {
+    animation-delay: 0.16s;
+  }
+  .doc-container > :is(.hero-split, .notes-hero, .documentation-hero, .shadowops-intro) :is(.hero-content, .documentation-hero-content, .container) > :nth-child(n + 4) {
+    animation-delay: 0.24s;
+  }
+  .doc-container .hero-image,
+  .doc-container .documentation-hero-image {
+    animation: doc-settle 0.95s 0.12s var(--doc-ease) both;
+  }
+  .doc-container .stage-hero-content > * {
+    animation: doc-rise 0.8s var(--doc-ease) both;
+  }
+  .doc-container .stage-hero-content > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .doc-container .stage-hero-content > :nth-child(3) {
+    animation-delay: 0.16s;
+  }
+  .doc-container .stage-hero-content > :nth-child(n + 4) {
+    animation-delay: 0.24s;
+  }
+
+  /* Révélation douce au défilement (classes posées par doc-enhance.js). */
+  .doc-js .doc-reveal,
+  .doc-js .doc-reveal-item {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.6s var(--doc-ease),
+      transform 0.6s var(--doc-ease);
+  }
+  .doc-js .doc-reveal-item {
+    transition-delay: calc(var(--doc-i, 0) * 70ms);
+  }
+  .doc-js .doc-reveal.is-in,
+  .doc-js .doc-reveal-item.is-in {
+    opacity: 1;
+    transform: none;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .doc-container *,
+  .doc-container *::before,
+  .doc-container *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .doc-container .stage-slide {
+    transition: none;
+  }
+}
+@media print {
+  .doc-reveal,
+  .doc-reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .doc-progress {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .doc-container .documentation-hero {
+    grid-template-columns: 1fr;
+    grid-template-areas: "logo" "content" "image";
+  }
+  .doc-container .stage-hero {
+    min-height: 34rem;
+  }
+  .doc-container .stage-carousel-controls {
+    left: 1rem;
+    right: 1rem;
+    justify-content: space-between;
+  }
+}
+
+/* Pastille du bandeau : plus forte que la règle générique des pastilles. */
+.doc-container > :is(.hero-split, .notes-hero, .documentation-hero, .shadowops-intro) :is(.hero-tag, .badge-tech, .documentation-kicker, .section-tag) {
+  border: 1px solid rgba(219, 161, 15, 0.7);
+  background: rgba(219, 161, 15, 0.12);
+  color: #f4c64d;
+}
+.doc-container .project-content > .btn {
+  align-self: flex-start;
+}
+
+/* ==========================================================================
+   CORRECTIFS LABS / HOME LAB
+   ========================================================================== */
+/* Grilles dont le nom se termine par un suffixe (notes-cards-grid-3…) */
+.doc-container [class*="-grid-"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.25rem;
+}
+/* Six éléments : 3 × 2 puis 2 × 3 puis 1 colonne, jamais 4 + 2 */
+.doc-container [class$="-grid"]:has(> :nth-child(6):last-child) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+}
+/* Cartes de laboratoire : vignettes de même proportion, titres alignés */
+.doc-container .lab-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.doc-container .lab-card img {
+  aspect-ratio: 16 / 9;
+  height: auto;
+  object-fit: cover;
+  background: var(--color-surface-muted);
+}
+/* Lien « tout voir » : sur sa propre ligne, hors de la grille de cartes */
+.doc-container .view-all-labs {
+  grid-column: 1 / -1;
+  justify-self: start;
+  align-self: center;
+  font-weight: 600;
+}
+/* Évolution prévue : liste verticale lisible */
+.doc-container .lab-roadmap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1rem;
+}
+.doc-container .roadmap-item {
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--color-border-default);
+  border-left: 3px solid var(--color-border-strong);
+  border-radius: var(--doc-radius);
+  background: var(--color-surface-base);
+}
+.doc-container .roadmap-item:has(.tag-orange) {
+  border-left-color: var(--color-brand-gold);
+}
+.doc-container .roadmap-item .tag {
+  margin-bottom: 0.6rem;
+}
+.doc-container .roadmap-item h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1.1rem;
+}
+.doc-container .roadmap-item p {
+  margin: 0;
+}
+/* Cartes de notes de laboratoire */
+.doc-container .note-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.35rem;
+  border: 1px solid var(--color-border-default);
+}
+.doc-container .note-card > * {
+  margin: 0;
+}
+.doc-container .note-card .note-link {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  font-weight: 600;
+}
+/* Infrastructure (cartes non cliquables : logos et photos) : image entière, sans rognage */
+.doc-container div.lab-card img {
+  object-fit: contain;
+}
+/* Raccourcis vers les laboratoires : 6 liens + lien « tout voir » */
+.doc-container .lab-grid:has(> .view-all-labs) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+@media (min-width: 48rem) {
+  .doc-container .lab-grid:has(> .view-all-labs) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   STAGE PÉDAGOGIQUE : classes héritées de la V1, auparavant sans style
+   ========================================================================== */
+.doc-container .stage-section-heading {
+  max-width: 44rem;
+  margin-bottom: 1.75rem;
+}
+.doc-container .stage-eyebrow {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+}
+.doc-container .stage-axes-grid,
+.doc-container .stage-workspaces-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+.doc-container .stage-axes-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+}
+.doc-container .stage-workspaces-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+}
+.doc-container .stage-axis-card,
+.doc-container .stage-workspace-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.4rem;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--doc-radius);
+  background: var(--color-surface-base);
+  color: inherit;
+  text-decoration: none;
+}
+.doc-container .stage-axis-card h3,
+.doc-container .stage-workspace-card h3 {
+  margin: 0.5rem 0 0.2rem;
+  font-size: 1.15rem;
+}
+.doc-container .stage-axis-card p,
+.doc-container .stage-workspace-card p {
+  margin: 0;
+}
+.doc-container .stage-axis-number,
+.doc-container .stage-workspace-number {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.25rem;
+  color: var(--color-border-strong);
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.doc-container .stage-axis-icon,
+.doc-container .stage-workspace-icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 12px;
+  background: var(--color-surface-muted);
+  color: var(--color-brand-navy);
+}
+.doc-container .stage-axis-icon svg,
+.doc-container .stage-workspace-icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.doc-container .stage-workspace-link {
+  margin-top: auto;
+  padding-top: 0.9rem;
+  color: var(--color-brand-blue);
+  font-weight: 600;
+}
+.doc-container .stage-workspace-card.link-unavailable .stage-workspace-link {
+  color: inherit;
+}
+.doc-container .stage-presentation-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+.doc-container .stage-presentation-note {
+  padding: 1.4rem;
+  border-left: 3px solid var(--color-brand-gold);
+  border-radius: 0 var(--doc-radius) var(--doc-radius) 0;
+  background: var(--color-surface-base);
+}
+.doc-container .stage-presentation-note > :last-child {
+  margin-bottom: 0;
+}
+.doc-container .stage-note-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--color-brand-blue);
+  font-weight: 700;
+}
+.doc-container .stage-reflection-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: center;
+}
+.doc-container .stage-reflection-quote {
+  position: relative;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: calc(var(--doc-radius) + 4px);
+  background: var(--color-brand-navy);
+  color: var(--color-text-on-brand);
+}
+.doc-container .stage-quote-mark {
+  display: block;
+  height: 2.5rem;
+  color: var(--color-brand-gold);
+  font-size: 4.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.doc-container .stage-reflection-quote blockquote {
+  margin: 0.5rem 0 1rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-on-brand);
+  font-size: 1.2rem;
+  line-height: 1.55;
+}
+.doc-container .stage-quote-caption {
+  color: #f4c64d;
+  font-weight: 600;
+}
+.doc-container .stage-conclusion-inner {
+  max-width: 44rem;
+}
+.doc-container .stage-conclusion-link {
+  display: inline-flex;
+  margin-top: 0.5rem;
+  font-weight: 700;
+}
+@media (max-width: 760px) {
+  .doc-container .stage-presentation-grid,
+  .doc-container .stage-reflection-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   NOTES : recherche, statistiques, filtres
+   ========================================================================== */
+.doc-container > .notes-control-center,
+.doc-container > .notes-categories-section {
+  border-top: 0;
+  padding-block: 0;
+}
+.doc-container > .notes-control-center {
+  padding-top: clamp(1.75rem, 4vw, 2.75rem);
+}
+.doc-container > .notes-categories-section {
+  padding-block: 1.5rem 0.5rem;
+}
+.doc-container .notes-search {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 1.1rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  background: var(--color-surface-base);
+  color: var(--color-text-secondary);
+}
+.doc-container .notes-search:focus-within {
+  border-color: var(--color-brand-blue);
+  outline: 3px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+.doc-container .notes-search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 3.25rem;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  font: inherit;
+  outline: none;
+}
+.doc-container .notes-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+@media (min-width: 48rem) {
+  .doc-container .notes-stats-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.doc-container .stat-card {
+  padding: 1.1rem 1.25rem;
+}
+.doc-container .stat-card .stat-number,
+.doc-container .stat-card .stat-suffix {
+  display: inline;
+  color: var(--color-brand-navy);
+  font-weight: 800;
+}
+.doc-container .stat-card .stat-suffix {
+  font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+}
+.doc-container .stat-card .stat-label {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: 0.92rem;
+}
+.doc-container .categories-filter-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Documentation : le bandeau retrouve sa grille ; l'illustration (schéma portrait) est bornée sans rognage */
+.doc-container .documentation-hero {
+  display: grid;
+}
+.doc-container .documentation-hero-image {
+  display: flex;
+  justify-content: flex-end;
+}
+.doc-container .documentation-hero-image img {
+  width: auto;
+  max-width: 100%;
+  max-height: clamp(20rem, 55vh, 30rem);
+  object-fit: contain;
+}
+.doc-container .documentation-hero-logo {
+  width: fit-content;
+  padding: 0.45rem;
+  border-radius: 12px;
+  background: #fff;
+}
+.doc-container .documentation-logo {
+  display: block;
+}
+@media (max-width: 760px) {
+  .doc-container .documentation-hero-image {
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   DOCUMENT NUMÉRISÉ (Activités et tâches) : barre d'outils héritée de la V1
+   ========================================================================== */
+.doc-container .toolbar-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+}
+.doc-container .toolbar-top .search-container {
+  flex: 1 1 18rem;
+}
+.doc-container .search-input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  background: var(--color-surface-base);
+  color: var(--color-text-primary);
+  font: inherit;
+}
+.doc-container .search-input:focus-visible {
+  border-color: var(--color-brand-blue);
+  outline: 3px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+.doc-container .action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+/* « btn-icon » commence par « btn- » : la règle générique [class^="btn-"] le stylait comme un bouton
+   (fond marine, padding, hauteur mini) et vidait la zone de dessin du SVG. On la neutralise, états inclus. */
+.doc-container svg.btn-icon,
+.doc-container svg.btn-icon:hover,
+.doc-container svg.btn-icon:focus,
+.doc-container svg.btn-icon:active {
+  display: inline-block;
+  flex: none;
+  box-sizing: content-box;
+  width: 1.15rem;
+  height: 1.15rem;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  cursor: inherit;
+  transform: none;
 }
