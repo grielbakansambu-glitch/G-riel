@@ -3,6 +3,10 @@
    labs.js - v2.0
    ========================================================================== */
 
+/* Langue de la page (<html lang>) : libellés visibles localisés (FR/EN). */
+const GI_EN = (document.documentElement.lang || "fr").startsWith("en");
+
+
 
 /* ==========================================================================
    SUPABASE — CONFIGURATION (variables d'environnement publiques)
@@ -249,7 +253,7 @@ function initCopyButtons() {
                         button.innerText;
 
                     button.innerText =
-                        '✅ Copié !';
+                        (GI_EN ? '✅ Copied!' : '✅ Copié !');
 
                     button.style.backgroundColor =
                         '#10b981';
@@ -515,8 +519,9 @@ async function submitFeedback(event) {
     if (!currentLabId) {
 
         alert(
-            "Le laboratoire n'est pas encore initialisé. " +
-            "Veuillez patienter quelques secondes."
+            GI_EN
+                ? "The laboratory is not initialised yet. Please wait a few seconds."
+                : "Le laboratoire n'est pas encore initialisé. Veuillez patienter quelques secondes."
         );
 
         return;
@@ -608,7 +613,7 @@ async function submitFeedback(event) {
             );
 
             alert(
-                "Impossible de déterminer le type de remarque."
+                GI_EN ? "Unable to determine the feedback type." : "Impossible de déterminer le type de remarque."
             );
 
             return;
@@ -666,7 +671,7 @@ async function submitFeedback(event) {
         -------------------------------------------------------------- */
 
         alert(
-            "Merci ! Votre remarque a bien été envoyée."
+            GI_EN ? "Thank you! Your feedback has been sent." : "Merci ! Votre remarque a bien été envoyée."
         );
 
         form.reset();

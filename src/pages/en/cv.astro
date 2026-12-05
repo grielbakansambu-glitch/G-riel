@@ -1,9 +1,24 @@
 ---
-// Version anglaise en attente de traduction validée (aucune traduction improvisée).
 import DocLayout from "../../layouts/DocLayout.astro";
-import TranslationPending from "../../components/TranslationPending.astro";
+
+const pdf = "/assets/PDF/CV_de_Gabriel_BAKANSAMBU.pdf";
 ---
 
-<DocLayout title="Translation pending — G-RIEL IT Garden" description="This page is currently available in French only." lang="en" noindex>
-  <TranslationPending frHref="/fr/cv/" frTitle={"Curriculum vitae"} />
+<DocLayout title="Curriculum vitae — G-RIEL IT Garden" description="Curriculum vitae of Gabriel Bakansambu, in PDF format." lang="en">
+  <section>
+    <h1>Curriculum vitae</h1>
+    <p>Gabriel Bakansambu's curriculum vitae is available in PDF format. The document itself is in French.</p>
+    <p class="pdf-actions">
+      <a class="btn" href={pdf} target="_blank" rel="noopener noreferrer">View the PDF</a>
+      <a class="btn btn-secondary" href={pdf} download>Download</a>
+    </p>
+  </section>
+  <section>
+    <object data={pdf} type="application/pdf" width="100%" height="720" aria-label="Curriculum vitae (PDF)">
+      <p>
+        The PDF preview is not available in this browser.
+        <a href={pdf} target="_blank" rel="noopener noreferrer">Open the document</a>.
+      </p>
+    </object>
+  </section>
 </DocLayout>

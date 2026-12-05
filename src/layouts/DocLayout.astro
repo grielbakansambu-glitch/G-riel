@@ -1,7 +1,12 @@
 ---
 import Layout from "./Layout.astro";
-// Feuille chargée comme fichier séparé (?url) : elle ne doit pas être fusionnée au CSS partagé des accueils.
+// Feuilles chargées comme fichiers séparés (?url) : elles ne doivent pas être fusionnées au CSS partagé des accueils.
 import docCssUrl from "../styles/doc.css?url";
+import uiCssUrl from "../styles/ui.css?url";
+import pagesCssUrl from "../styles/pages.css?url";
+
+/* Une feuille de composition par espace (src/styles/spaces/<identifiant>.css), chargée uniquement sur cet espace. */
+const spaceSheets = import.meta.glob("../styles/spaces/*.css", { query: "?url", import: "default", eager: true }) as Record<string, string>;
 
 interface Props {
   title?: string;
@@ -12,30 +17,38 @@ interface Props {
 
 const { title, description, lang, noindex } = Astro.props;
 
-// Identifiant de page (about, projects, labs, roadmap…) : permet des compositions propres à chaque page
-// sans toucher aux contenus. /fr/labs/web/lab-1/ → « lab » ; /fr/labs/web/ → « labs ».
+// Identifiant de page (about, projects, labs, roadmap…) : compositions propres à chaque espace sans toucher aux contenus.
+// /fr/labs/web/lab-1/ → « lab » ; /fr/labs/web/ → « labs ».
 const segments = Astro.url.pathname.split("/").filter(Boolean).slice(1);
 let docKind = segments[0] ?? "page";
 if (docKind === "labs" && segments.length >= 3) docKind = "lab";
 if (docKind === "publications") docKind = "publication";
+const spaceCssUrl = spaceSheets[`../styles/spaces/${docKind}.css`];
 ---
 
 <Layout title={title} description={description} lang={lang} noindex={noindex}>
   <link slot="head" rel="stylesheet" href={docCssUrl} />
-  <!-- Les états « avant révélation » ne s'appliquent que si ce script s'exécute puis si doc-enhance.js démarre. -->
+  <link slot="head" rel="stylesheet" href={uiCssUrl} />
+  <link slot="head" rel="stylesheet" href={pagesCssUrl} />
+  {spaceCssUrl && <link slot="head" rel="stylesheet" href={spaceCssUrl} />}
+  <!-- Les états « avant révélation » ne s'appliquent que si ce script s'exécute puis si les scripts de page démarrent. -->
   <script slot="head" is:inline>
-    document.documentElement.classList.add("doc-js");
+    document.documentElement.classList.add("doc-js", "gi-js");
     setTimeout(function () {
-      if (!document.documentElement.dataset.docReady) document.documentElement.classList.remove("doc-js");
+      var d = document.documentElement.dataset;
+      if (!d.docReady) document.documentElement.classList.remove("doc-js");
+      if (!d.giReady) document.documentElement.classList.remove("gi-js");
     }, 3000);
   </script>
   <Fragment slot="head"><slot name="head" /></Fragment>
-  <div class="doc-page" data-doc={docKind}>
+  <div class="doc-page gi-page" data-doc={docKind}>
     <div class="doc-container">
       <slot />
     </div>
   </div>
   <script>
     import "../scripts/doc-enhance.js";
+    import "../scripts/ui-enhance.js";
+    import "../scripts/reading-tools.js";
   </script>
 </Layout>

@@ -122,11 +122,7 @@ function initTimelines() {
    4. Carrousels natifs (scroll-snap) — jamais de défilement automatique
    ------------------------------------------------------------------ */
 function initCarousels() {
-  /* Opt-in par page : la galerie de projets (cartes hautes, 5 éléments) gagne à être explorée horizontalement. */
-  document
-    .querySelectorAll('.doc-page[data-doc="projects"] .projects-grid')
-    .forEach((grid) => grid.setAttribute("data-doc-carousel", ""));
-
+  /* Carrousel : opt-in explicite par l'attribut data-doc-carousel (la galerie Projets est désormais une composition éditoriale). */
   document.querySelectorAll("[data-doc-carousel]").forEach((track, index) => {
     const items = Array.from(track.children);
     if (items.length < 2) return;

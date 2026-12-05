@@ -1,0 +1,6 @@
+/* Page Recherche — accroche au contraste ≥ 4,5:1 (le vert Garden #1c8d06 plafonne à 4,3:1 sur fond clair).
+   Feuille séparée, chargée uniquement par la page Recherche : le <style> de SearchPage.astro est inliné dans le CSS
+   de l'accueil par le bundler, il ne doit donc pas être modifié. */
+.search-page .search-eyebrow.search-eyebrow {
+  color: #17700a;
+}

@@ -1,9 +1,13 @@
 ---
-// Version anglaise en attente de traduction validée (aucune traduction improvisée).
+// Version anglaise de la page V1 : labs/network/lab-1.html (contenu : src/data/pages/en, généré par scripts/i18n-extract.py)
 import DocLayout from "../../../../layouts/DocLayout.astro";
-import TranslationPending from "../../../../components/TranslationPending.astro";
+import content from "../../../../data/pages/en/labs/network/lab-1.html?raw";
 ---
 
-<DocLayout title="Translation pending — G-RIEL IT Garden" description="This page is currently available in French only." lang="en" noindex>
-  <TranslationPending frHref="/fr/labs/network/lab-1/" frTitle={"Laboratoire : Routage Statique et Topologie Réseau - G-RIEL IT Garden"} />
+<DocLayout title={"Laboratory: Static Routing and Network Topology - G-RIEL IT Garden"} description={"Laboratory: Static Routing and Network Topology - G-RIEL IT Garden"} lang="en">
+  <div data-lab-slug="lab-network-basics" data-lab-category="Réseaux et Infrastructure">
+  <Fragment set:html={content} />
+  </div>
+  <script is:inline src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+  <script>import "../../../../scripts/labs.js";</script>
 </DocLayout>

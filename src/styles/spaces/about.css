@@ -1,0 +1,112 @@
+/* À propos — présentation sobre : portrait cadré, récit en colonne de lecture, valeurs numérotées, parcours, boîte à outils. */
+.gi-page[data-doc="about"] .hero-image img {
+  width: 100%;
+  max-width: 21rem;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+.gi-page[data-doc="about"] .content-section {
+  padding-block: clamp(2rem, 4.5vw, 3.25rem);
+}
+.gi-page[data-doc="about"] .content-section > p {
+  max-width: 42rem;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+.gi-page[data-doc="about"] .doc-container .values-grid.values-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+  counter-reset: val;
+}
+.gi-page[data-doc="about"] .value-card {
+  position: relative;
+  padding: 2.4rem 1.1rem 1.1rem;
+  counter-increment: val;
+  background: #fff;
+  border: 1px solid var(--gi-line);
+  border-radius: var(--gi-radius);
+  box-shadow: var(--gi-shadow);
+}
+.gi-page[data-doc="about"] .value-card::before {
+  content: "0" counter(val);
+  position: absolute;
+  top: 0.8rem;
+  left: 1.1rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--gi-blue);
+}
+.gi-page[data-doc="about"] .value-card :is(h3, p) {
+  margin: 0 0 0.35rem;
+}
+.gi-page[data-doc="about"] .timeline-vertical {
+  position: relative;
+  display: grid;
+  gap: 0;
+  max-width: 44rem;
+  padding-left: 1.6rem;
+  border-left: 2px solid var(--gi-line);
+}
+.gi-page[data-doc="about"] .timeline-entry {
+  position: relative;
+  padding: 0 0 1.4rem 0.4rem;
+}
+.gi-page[data-doc="about"] .timeline-entry::before {
+  content: "";
+  position: absolute;
+  top: 0.4rem;
+  left: -2.05rem;
+  width: 0.85rem;
+  height: 0.85rem;
+  background: #fff;
+  border: 3px solid var(--gi-blue);
+  border-radius: 50%;
+}
+.gi-page[data-doc="about"] .timeline-entry .year {
+  margin: 0 0 0.2rem;
+  font-weight: 700;
+  color: var(--gi-navy);
+}
+.gi-page[data-doc="about"] .timeline-entry .desc {
+  margin: 0;
+  font-size: 0.95rem;
+}
+.gi-page[data-doc="about"] .doc-container .tool-grid.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+.gi-page[data-doc="about"] .tool-card {
+  padding: 1.1rem;
+  background: #fff;
+  border: 1px solid var(--gi-line);
+  border-radius: var(--gi-radius);
+}
+.gi-page[data-doc="about"] .tool-card h3 {
+  margin: 0 0 0.6rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gi-ink-soft);
+}
+.gi-page[data-doc="about"] .tool-card ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gi-page[data-doc="about"] .tool-card li {
+  margin: 0;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--gi-navy);
+  background: var(--gi-blue-soft);
+  border-radius: 999px;
+}

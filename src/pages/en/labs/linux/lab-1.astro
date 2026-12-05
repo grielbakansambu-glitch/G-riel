@@ -1,9 +1,13 @@
 ---
-// Version anglaise en attente de traduction validée (aucune traduction improvisée).
+// Version anglaise de la page V1 : labs/linux/lab-1.html (contenu : src/data/pages/en, généré par scripts/i18n-extract.py)
 import DocLayout from "../../../../layouts/DocLayout.astro";
-import TranslationPending from "../../../../components/TranslationPending.astro";
+import content from "../../../../data/pages/en/labs/linux/lab-1.html?raw";
 ---
 
-<DocLayout title="Translation pending — G-RIEL IT Garden" description="This page is currently available in French only." lang="en" noindex>
-  <TranslationPending frHref="/fr/labs/linux/lab-1/" frTitle={"Laboratoire : Gestion des Utilisateurs et Permissions - G-RIEL IT Garden"} />
+<DocLayout title={"Laboratory: User and Permission Management - G-RIEL IT Garden"} description={"Laboratory: User and Permission Management - G-RIEL IT Garden"} lang="en">
+  <div data-lab-slug="lab-linux-commandline" data-lab-category="Systèmes d'exploitation / Linux">
+  <Fragment set:html={content} />
+  </div>
+  <script is:inline src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+  <script>import "../../../../scripts/labs.js";</script>
 </DocLayout>

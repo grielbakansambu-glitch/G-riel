@@ -1,0 +1,60 @@
+{
+  "title": {
+    "Licence 1 • Semestre 1": "Bachelor 1 • Semester 1", "Licence 1 • Semestre 2": "Bachelor 1 • Semester 2",
+    "Licence 2 • Semestre 3": "Bachelor 2 • Semester 3", "Licence 2 • Semestre 4": "Bachelor 2 • Semester 4",
+    "Licence 3 • Semestre 5": "Bachelor 3 • Semester 5", "Licence 3 • Semestre 6": "Bachelor 3 • Semester 6"
+  },
+  "names": {
+    "Expression orale et écrite en français": "Oral and written expression in French",
+    "Théorie des systèmes d'exploitation": "Operating systems theory",
+    "Introduction à la recherche et méthodologie du travail": "Introduction to research and work methodology",
+    "Histoire et épistémologie de l'informatique/bureautique": "History and epistemology of computing and office automation",
+    "Anglais I": "English I",
+    "Informatique et société": "Computing and society",
+    "Mathématiques pour informaticiens": "Mathematics for computer scientists",
+    "Didactique de l'informatique": "Computer science didactics",
+    "Valeurs, principes et symboles de la RDC": "Values, principles and symbols of the DRC",
+    "Algorithmique": "Algorithmics",
+    "Statistique descriptive": "Descriptive statistics",
+    "Comptabilité générale": "General accounting",
+    "Technologie mécanique": "Mechanical technology",
+    "Technologie construction": "Construction technology",
+    "Conception et développement des matériels didactiques": "Design and development of teaching materials",
+    "Programmation impérative": "Imperative programming",
+    "Anglais II": "English II",
+    "Enjeux environnementaux et sanitaires": "Environmental and health issues",
+    "Modélisation et bases de données": "Modelling and databases",
+    "Enseignement et diversité culturelle": "Teaching and cultural diversity",
+    "Techniques de commerce": "Commerce techniques",
+    "Marketing digital": "Digital marketing",
+    "Psychologie": "Psychology",
+    "AOLS": "AOLS",
+    "Architecture et maintenance des ordinateurs": "Computer architecture and maintenance",
+    "Programmation Web": "Web programming",
+    "Algorithmique et structures de données": "Algorithms and data structures",
+    "Stage I": "Internship I",
+    "Didactique de l'informatique et de la technologie": "Didactics of computing and technology",
+    "Mesure et évaluation des apprentissages": "Measurement and assessment of learning",
+    "Didactique de la physique et de la technologie": "Didactics of physics and technology",
+    "Gestion de classe": "Classroom management",
+    "Sécurité informatique": "Computer security",
+    "Logiciel tableur": "Spreadsheet software",
+    "Soutenance de rapport de stage II": "Internship II report defence",
+    "Technologie électronique": "Electronic technology",
+    "Programmation mobile": "Mobile programming",
+    "Réseaux informatiques": "Computer networks",
+    "Commerce électronique": "E-commerce",
+    "Recherche opérationnelle": "Operations research",
+    "Anglais III": "English III",
+    "Génie logiciel": "Software engineering"
+  },
+  "sources": {
+    "PDF transmis par l'enseignant — origine externe": "PDF provided by the lecturer — external origin",
+    "Ressource complémentaire personnelle": "Personal complementary resource",
+    "Support fourni dans le cadre du cours": "Material provided as part of the course"
+  },
+  "teachers": {
+    "Enseignant titulaire": "Titular lecturer",
+    "Comité scientifique": "Scientific committee"
+  }
+}

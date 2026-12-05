@@ -1,0 +1,94 @@
+/* Roadmap — un parcours : rail vertical qui se remplit avec la lecture, nœuds colorés par état, synthèse en tête. */
+.gi-page[data-doc="roadmap"] {
+  --hero-art: radial-gradient(circle, rgba(91, 157, 229, 0.35) 1.5px, transparent 2px) 0 0 / 34px 34px;
+}
+.gi-page[data-doc="roadmap"] .roadmap-section {
+  padding-block: clamp(2rem, 5vw, 3.5rem);
+  border-top: 0;
+}
+.gi-page[data-doc="roadmap"] .timeline-vertical {
+  --rail-x: 1.1rem;
+  position: relative;
+  max-width: 50rem;
+  margin: 0 auto;
+  padding-left: 3.25rem;
+  display: grid;
+  gap: 1.25rem;
+  counter-reset: stp;
+}
+.gi-page[data-doc="roadmap"] .timeline-vertical::before,
+.gi-page[data-doc="roadmap"] .timeline-vertical::after {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: var(--rail-x);
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 2px;
+}
+.gi-page[data-doc="roadmap"] .timeline-vertical::before {
+  background: var(--gi-line);
+}
+.gi-page[data-doc="roadmap"] .timeline-vertical::after {
+  background: linear-gradient(var(--gi-blue), var(--gi-green));
+  transform-origin: top;
+  transform: scaleY(var(--doc-tl, 1));
+}
+.gi-page[data-doc="roadmap"] .timeline-entry {
+  position: relative;
+  display: grid;
+  gap: 0.4rem;
+  padding: 1.1rem 1.25rem 1.2rem;
+  counter-increment: stp;
+  background: #fff;
+  border: 1px solid var(--gi-line);
+  border-radius: var(--gi-radius);
+  box-shadow: var(--gi-shadow);
+}
+.gi-page[data-doc="roadmap"] .timeline-entry::before {
+  content: counter(stp);
+  position: absolute;
+  top: 1rem;
+  left: calc(-3.25rem + var(--rail-x));
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin-left: -1rem;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  color: var(--gi-navy);
+  background: #fff;
+  border: 2px solid var(--gi-line);
+  border-radius: 50%;
+}
+.gi-page[data-doc="roadmap"] .timeline-entry:has(.tag-green)::before {
+  color: #fff;
+  background: var(--gi-green);
+  border-color: var(--gi-green);
+}
+.gi-page[data-doc="roadmap"] .timeline-entry:has(.tag-orange)::before {
+  color: #3d2b00;
+  background: var(--gi-gold);
+  border-color: var(--gi-gold);
+}
+.gi-page[data-doc="roadmap"] .timeline-entry:not(:has(.tag-green, .tag-orange)) {
+  border-style: dashed;
+  background: #fbfcfe;
+}
+.gi-page[data-doc="roadmap"] .timeline-entry :is(h2, p) {
+  margin: 0;
+}
+.gi-page[data-doc="roadmap"] .timeline-entry h2 {
+  font-size: 1.25rem;
+}
+@media (max-width: 40rem) {
+  .gi-page[data-doc="roadmap"] .timeline-vertical {
+    --rail-x: 0.9rem;
+    padding-left: 2.6rem;
+  }
+  .gi-page[data-doc="roadmap"] .timeline-entry::before {
+    left: calc(-2.6rem + var(--rail-x));
+  }
+}

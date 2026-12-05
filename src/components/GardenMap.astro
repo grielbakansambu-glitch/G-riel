@@ -1,0 +1,115 @@
+---
+/* Carte du jardin : balisage bilingue. Données et interactions : src/scripts/garden-map-v3.js. */
+interface Props { lang: "fr" | "en" }
+const { lang } = Astro.props;
+const T = lang === "en"
+  ? {
+      kicker: "Digital Garden · Map", h1: "Garden map",
+      lead: "An interactive way to explore G-RIEL IT Garden: pick a domain, open a branch, and follow the links that really exist between pages, labs and documents.",
+      verbs: ["Explore", "Understand", "Learn", "Find the evidence"],
+      how: "How to read it",
+      how1: "Grey lines show the structure: URL hierarchy and the editorial grouping into five domains.",
+      how2: "Coloured curves appear when you select a node: they are the links actually present in the page content.",
+      how3: "Nothing here is inferred: the data is regenerated at every build from the published pages.",
+      region: "Interactive map of the Garden", search: "Search", filters: "Filter", all: "All", pages: "Pages", labs: "Labs", docs: "Documents",
+      mapView: "Map", listView: "List", views: "Display mode", expand: "Expand all", collapse: "Collapse all", fit: "Fit view", zin: "Zoom in", zout: "Zoom out",
+      loading: "Loading the map…", details: "Details", list: "Garden outline", noscript: "The interactive map needs JavaScript. You can still browse every page from the main menu or the Documentation page.",
+      legend: "Legend", lRoot: "Garden", lDomain: "Domain (number = items)", lPage: "Page", lLab: "Lab", lDoc: "Document", lOut: "Outgoing link", lIn: "Incoming link", lStruct: "Structure",
+      title: "Garden map — G-RIEL IT Garden", desc: "Interactive map of G-RIEL IT Garden: domains, pages, labs and PDF documents, with the real links between them.",
+      tip: "Drag to pan · pinch or Ctrl + wheel to zoom · Esc to clear",
+    }
+  : {
+      kicker: "Digital Garden · Carte", h1: "Carte du Garden",
+      lead: "Une façon interactive d'explorer G-RIEL IT Garden : choisissez un domaine, ouvrez une branche et suivez les liens qui existent réellement entre les pages, les labs et les documents.",
+      verbs: ["Explorer", "Comprendre", "Apprendre", "Retrouver la preuve"],
+      how: "Comment lire la carte",
+      how1: "Les traits gris montrent la structure : hiérarchie des URL et regroupement éditorial en cinq domaines.",
+      how2: "Les courbes colorées apparaissent à la sélection d'un nœud : ce sont les liens réellement présents dans le contenu de la page.",
+      how3: "Rien n'est déduit : les données sont régénérées à chaque build à partir des pages publiées.",
+      region: "Carte interactive du Garden", search: "Recherche", filters: "Filtrer", all: "Tout", pages: "Pages", labs: "Labs", docs: "Documents",
+      mapView: "Carte", listView: "Liste", views: "Mode d'affichage", expand: "Tout déplier", collapse: "Tout replier", fit: "Recentrer", zin: "Zoom avant", zout: "Zoom arrière",
+      loading: "Chargement de la carte…", details: "Détails", list: "Plan du Garden", noscript: "La carte interactive nécessite JavaScript. Vous pouvez parcourir toutes les pages depuis le menu principal ou la page Documentation.",
+      legend: "Légende", lRoot: "Garden", lDomain: "Domaine (nombre = éléments)", lPage: "Page", lLab: "Lab", lDoc: "Document", lOut: "Lien sortant", lIn: "Lien entrant", lStruct: "Structure",
+      title: "Carte du Garden — G-RIEL IT Garden", desc: "Carte interactive de G-RIEL IT Garden : domaines, pages, laboratoires et documents PDF, avec les liens réellement présents entre eux.",
+      tip: "Glisser pour déplacer · pincer ou Ctrl + molette pour zoomer · Échap pour effacer",
+    };
+import DocLayout from "../layouts/DocLayout.astro";
+---
+
+<DocLayout title={T.title} description={T.desc} lang={lang}>
+  <header class="gm-hero">
+    <p class="gm-kicker">{T.kicker}</p>
+    <h1>{T.h1}</h1>
+    <p class="gm-lead">{T.lead}</p>
+    <ul class="gm-verbs" aria-label={T.how}>
+      {T.verbs.map((v) => <li>{v}</li>)}
+    </ul>
+  </header>
+
+  <section class="gm" id="gm" data-mode="map" aria-label={T.region}>
+    <p id="gm-status" class="gm-status" role="status">{T.loading}</p>
+    <noscript><p class="gm-status">{T.noscript}</p></noscript>
+
+    <div class="gm-bar">
+      <div class="gm-search">
+        <label class="gi-sr" for="gm-q">{T.search}</label>
+        <input id="gm-q" type="search" autocomplete="off" enterkeyhint="search" />
+        <span id="gm-count" class="gm-count" role="status" aria-live="polite"></span>
+      </div>
+      <div class="gm-chips" id="gm-filters" role="group" aria-label={T.filters}>
+        <button type="button" class="gi-chip" data-filter="all" aria-pressed="true">{T.all}</button>
+        <button type="button" class="gi-chip" data-filter="pages" aria-pressed="false">{T.pages}</button>
+        <button type="button" class="gi-chip" data-filter="labs" aria-pressed="false">{T.labs}</button>
+        <button type="button" class="gi-chip" data-filter="docs" aria-pressed="false">{T.docs}</button>
+      </div>
+      <div class="gm-views" role="group" aria-label={T.views}>
+        <button type="button" class="gi-chip" data-view="map" aria-pressed="true">{T.mapView}</button>
+        <button type="button" class="gi-chip" data-view="list" aria-pressed="false">{T.listView}</button>
+      </div>
+    </div>
+    <ul id="gm-results" class="gm-results" aria-label={T.search}></ul>
+
+    <div class="gm-body">
+      <div class="gm-stage">
+        <svg id="gm-svg" viewBox="0 0 1000 1000" role="group" aria-label={T.region} preserveAspectRatio="xMidYMid meet"></svg>
+        <div class="gm-tools" role="toolbar" aria-label={T.region}>
+          <button type="button" class="gi-iconbtn" id="gm-zin" aria-label={T.zin} title={T.zin}>＋</button>
+          <button type="button" class="gi-iconbtn" id="gm-zout" aria-label={T.zout} title={T.zout}>－</button>
+          <button type="button" class="gi-iconbtn" id="gm-fit" aria-label={T.fit} title={T.fit}>⊙</button>
+          <button type="button" class="gi-btn gi-btn--secondary gi-btn--sm" id="gm-expand">{T.expand}</button>
+          <button type="button" class="gi-btn gi-btn--secondary gi-btn--sm" id="gm-collapse">{T.collapse}</button>
+          <button type="button" id="gm-clear" class="gi-sr">Esc</button>
+        </div>
+        <p class="gm-tip">{T.tip}</p>
+      </div>
+
+      <aside class="gm-side" aria-label={T.details}>
+        <div id="gm-details" class="gm-details" aria-live="polite"></div>
+        <div class="gm-legend">
+          <h2>{T.legend}</h2>
+          <ul>
+            <li><i style="background:#012448"></i>{T.lRoot}</li>
+            <li><i style="background:#0368cd"></i>{T.lDomain}</li>
+            <li><i style="background:#1c8d06"></i>{T.lLab}</li>
+            <li><i style="background:#dba10f"></i>{T.lDoc}</li>
+            <li><b class="gm-lg gm-lg--out"></b>{T.lOut}</li>
+            <li><b class="gm-lg gm-lg--in"></b>{T.lIn}</li>
+          </ul>
+          <p id="gm-stats" class="gm-statline"></p>
+        </div>
+      </aside>
+
+      <div class="gm-listwrap">
+        <h2 class="gi-sr">{T.list}</h2>
+        <div id="gm-list"></div>
+      </div>
+    </div>
+
+    <details class="gm-how">
+      <summary>{T.how}</summary>
+      <ul><li>{T.how1}</li><li>{T.how2}</li><li>{T.how3}</li></ul>
+    </details>
+  </section>
+
+  <script>import "../scripts/garden-map-v3.js";</script>
+</DocLayout>

@@ -1,0 +1,81 @@
+flowchart TD
+
+subgraph group_presentation["Site presentation"]
+  node_landing["Garden entrance<br/>index.html"]
+  node_site_pages["Garden pages<br/>pages HTML"]
+  node_navigation["Navigation and search<br/>navigation.js"]
+  node_welcome["Welcome screen<br/>welcome-smoke.js"]
+end
+
+subgraph group_knowledge["Knowledge garden"]
+  node_notes["Notes collection<br/>notes.html"]
+  node_projects["Projects collection<br/>projects.html"]
+  node_resource_library["PDF resources<br/>assets/PDF/"]
+end
+
+subgraph group_map["Mapping"]
+  node_map["Garden map<br/>map.html"]
+  node_site_map[("Structural index<br/>site-map.json")]
+end
+
+subgraph group_labs["Technical laboratories"]
+  node_lab_catalog["Laboratory catalogue<br/>labs.html"]
+  node_lab_guides["Laboratory guides<br/>labs/*"]
+  node_lab_runtime["Laboratory interactions<br/>labs.js"]
+  node_supabase_db[("Supabase<br/>laboratories / feedback_types / lab_feedbacks")]
+end
+
+subgraph group_runtime["Runtime services"]
+  node_assistant["G-RIEL Assistant<br/>griel-assistant.js"]
+  node_garden_memory["Garden context<br/>griel-memory.json"]
+  node_assistant_backend["Assistant backend<br/>Cloudflare Worker"]
+  node_pwa_registration["PWA registration<br/>pwa-register.js"]
+  node_service_worker["Service Worker<br/>sw.js"]
+  node_browser_cache[("Browser cache")]
+end
+
+node_visitor(("Visitor"))
+
+node_visitor -->|"opens"| node_landing
+node_landing -->|"displays"| node_welcome
+
+node_visitor -->|"browses"| node_site_pages
+node_visitor -->|"searches / opens the menu"| node_navigation
+node_navigation -->|"filters the existing items"| node_site_pages
+
+node_visitor -->|"reads"| node_notes
+node_visitor -->|"explores"| node_projects
+node_visitor -->|"downloads"| node_resource_library
+
+node_visitor -->|"explores"| node_map
+node_map -->|"reads"| node_site_map
+
+node_visitor -->|"opens"| node_lab_catalog
+node_lab_catalog -->|"leads to"| node_lab_guides
+node_lab_guides -->|"initialises"| node_lab_runtime
+node_lab_runtime -->|"creates / retrieves the laboratory"| node_supabase_db
+node_lab_runtime -->|"saves the feedback"| node_supabase_db
+
+node_visitor -->|"queries"| node_assistant
+node_assistant -->|"loads"| node_garden_memory
+node_assistant -->|"loads"| node_site_map
+node_assistant -.->|"sends message + context"| node_assistant_backend
+node_assistant_backend -.->|"returns the AI response"| node_assistant
+
+node_pwa_registration -.->|"registers"| node_service_worker
+node_service_worker -->|"caches"| node_browser_cache
+node_service_worker -->|"reads the cache"| node_browser_cache
+
+classDef toneBlue fill:#dbeafe,stroke:#2563eb,stroke-width:1.5px,color:#172554
+classDef toneAmber fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f
+classDef toneMint fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d
+classDef toneRose fill:#ffe4e6,stroke:#e11d48,stroke-width:1.5px,color:#881337
+classDef toneIndigo fill:#e0e7ff,stroke:#4f46e5,stroke-width:1.5px,color:#312e81
+classDef toneTeal fill:#ccfbf1,stroke:#0f766e,stroke-width:1.5px,color:#134e4a
+
+class node_landing,node_site_pages,node_navigation,node_welcome toneBlue
+class node_notes,node_projects,node_resource_library toneAmber
+class node_map,node_site_map toneTeal
+class node_lab_catalog,node_lab_guides,node_lab_runtime,node_supabase_db toneMint
+class node_assistant,node_garden_memory,node_assistant_backend,node_pwa_registration,node_service_worker,node_browser_cache toneRose
+class node_visitor toneIndigo

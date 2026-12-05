@@ -1,9 +1,9 @@
 ---
-// Version anglaise en attente de traduction validée (aucune traduction improvisée).
+// Version anglaise de la page V1 : homelab.html (contenu : src/data/pages/en, généré par scripts/i18n-extract.py)
 import DocLayout from "../../layouts/DocLayout.astro";
-import TranslationPending from "../../components/TranslationPending.astro";
+import content from "../../data/pages/en/homelab.html?raw";
 ---
 
-<DocLayout title="Translation pending — G-RIEL IT Garden" description="This page is currently available in French only." lang="en" noindex>
-  <TranslationPending frHref="/fr/homelab/" frTitle={"Homelab"} />
+<DocLayout title={"Homelab — G-RIEL IT Garden"} description={"Homelab — G-RIEL IT Garden, the Digital Garden of Gabriel Bakansambu."} lang="en">
+  <Fragment set:html={content} />
 </DocLayout>

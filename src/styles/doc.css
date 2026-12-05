@@ -1909,3 +1909,16 @@
   cursor: inherit;
   transform: none;
 }
+
+/* Diagramme d'architecture pré-rendu en SVG (plus de chargement Mermaid depuis un CDN) :
+   zone défilante sur petit écran, dimensions réservées (width/height) pour éviter tout décalage de mise en page. */
+.doc-container .documentation-diagram {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.doc-container .documentation-diagram-img {
+  display: block;
+  width: 100%;
+  min-width: 56rem;
+  height: auto;
+}

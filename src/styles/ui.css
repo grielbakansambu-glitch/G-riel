@@ -1,0 +1,447 @@
+/* ==========================================================================
+   G-RIEL IT GARDEN V2 — SYSTÈME D'INTERFACE DES PAGES INTERNES (V3)
+   Chargé uniquement par ReadingLayout. Tout est limité à .gi-page : aucun effet sur l'accueil.
+   Contenu : jetons locaux · typographie · boutons · puces · badges · média · mouvement.
+   ========================================================================== */
+
+.gi-page {
+  /* Jetons locaux (dérivés des jetons globaux et de la palette de référence) */
+  --gi-navy: var(--color-brand-navy, #012448);
+  --gi-blue: var(--color-brand-blue-light, #0368cd);
+  --gi-blue-deep: var(--color-brand-blue, #032a7b);
+  --gi-blue-soft: #eaf3fc;
+  --gi-green: var(--color-brand-green, #1c8d06);
+  --gi-gold: var(--color-brand-gold, #dba10f);
+  --gi-ink: #26384a;
+  --gi-ink-soft: #526173; /* ≥ 4,5:1 sur blanc et sur #f5f7fa */
+  --gi-line: #dce4ec;
+  --gi-bg: #f5f7fa;
+  --gi-surface: #ffffff;
+
+  --gi-radius: 12px;
+  --gi-radius-sm: 8px;
+  --gi-shadow: 0 1px 2px rgba(1, 36, 72, 0.05), 0 8px 24px -16px rgba(1, 36, 72, 0.22);
+  --gi-shadow-hover: 0 2px 4px rgba(1, 36, 72, 0.06), 0 18px 36px -20px rgba(1, 36, 72, 0.35);
+  --gi-ease: cubic-bezier(0.22, 0.8, 0.3, 1);
+  --gi-header-h: 77px; /* ajusté par ui-enhance.js à la hauteur réelle de l'en-tête */
+
+  background: var(--gi-bg);
+  color: var(--gi-ink);
+  overflow-x: clip;
+}
+.gi-page.doc-page {
+  color: inherit;
+  background: var(--color-surface-subtle);
+}
+.gi-page *,
+.gi-page *::before,
+.gi-page *::after {
+  box-sizing: border-box;
+}
+
+.gi-wrap {
+  width: min(100% - 2rem, 72rem);
+  margin-inline: auto;
+}
+@media (min-width: 40rem) {
+  .gi-wrap {
+    width: min(100% - 3rem, 72rem);
+  }
+}
+
+/* L'attribut hidden doit toujours l'emporter sur les display: flex/grid des composants */
+.gi-page [hidden] {
+  display: none !important;
+}
+
+/* ---- Typographie ---- */
+:where(.gi-page:not(.doc-page)) :is(h1, h2, h3, h4) {
+  margin: 0;
+  text-wrap: balance;
+}
+:where(.gi-page:not(.doc-page)) h2 {
+  color: var(--gi-navy);
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+:where(.gi-page:not(.doc-page)) h3 {
+  color: var(--gi-navy);
+  font-size: 1.0625rem;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+:where(.gi-page:not(.doc-page)) p {
+  margin: 0;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+:where(.gi-page) a {
+  color: var(--color-text-link, #0b5cad);
+  text-underline-offset: 3px;
+}
+.gi-mono {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
+}
+.gi-sr {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- Focus visible commun ---- */
+.gi-page :is(a, button, input, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--gi-blue);
+  outline-offset: 2px;
+  border-radius: var(--gi-radius-sm);
+}
+.gi-on-dark :is(a, button, input):focus-visible {
+  outline-color: #ffffff;
+}
+
+/* ==========================================================================
+   BOUTONS — 4 niveaux
+   .gi-btn--primary    action principale de la zone (une par carte)
+   .gi-btn--secondary  action alternative
+   .gi-btn--ghost      action tertiaire : lien d'action discret avec flèche
+   .gi-iconbtn         action isolée à icône (libellé obligatoire : aria-label)
+   Tailles : 36 px par défaut, 32 px (--sm) pour les listes denses ; 40 px / 36 px sur écran tactile.
+   ========================================================================== */
+.gi-btn {
+  --btn-h: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: var(--btn-h);
+  padding: 0 0.85rem;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--gi-navy);
+  background: var(--gi-surface);
+  border: 1px solid var(--gi-line);
+  border-radius: var(--gi-radius-sm);
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s var(--gi-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.gi-btn .gi-icon {
+  flex: none;
+}
+.gi-btn--sm {
+  --btn-h: 2rem;
+  padding: 0 0.7rem;
+  font-size: 0.8125rem;
+}
+.gi-btn--primary {
+  color: #ffffff;
+  background: var(--gi-navy);
+  border-color: var(--gi-navy);
+}
+.gi-btn--primary:hover {
+  background: var(--gi-blue);
+  border-color: var(--gi-blue);
+  color: #ffffff;
+}
+.gi-btn--secondary:hover {
+  border-color: var(--gi-blue);
+  color: var(--gi-blue-deep);
+  background: var(--gi-blue-soft);
+}
+.gi-btn--ghost {
+  --btn-h: 2rem;
+  padding: 0 0.35rem;
+  color: var(--color-text-link, #0b5cad);
+  background: transparent;
+  border-color: transparent;
+}
+.gi-btn--ghost .gi-icon {
+  transition: transform 0.2s var(--gi-ease);
+}
+.gi-btn--ghost:hover {
+  color: var(--gi-blue-deep);
+  background: var(--gi-blue-soft);
+}
+.gi-btn--ghost:hover .gi-icon {
+  transform: translateX(2px);
+}
+.gi-btn:active {
+  transform: translateY(1px);
+}
+.gi-btn:is([disabled], [aria-disabled="true"]) {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.gi-iconbtn {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  color: var(--gi-navy);
+  background: var(--gi-surface);
+  border: 1px solid var(--gi-line);
+  border-radius: var(--gi-radius-sm);
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s var(--gi-ease);
+}
+.gi-iconbtn--sm {
+  width: 2rem;
+  height: 2rem;
+}
+.gi-iconbtn:hover {
+  border-color: var(--gi-blue);
+  background: var(--gi-blue-soft);
+  color: var(--gi-blue-deep);
+}
+.gi-iconbtn:active {
+  transform: translateY(1px);
+}
+.gi-iconbtn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+/* Écrans tactiles : zones de 40 px (WCAG 2.5.8 exige 24 px minimum) */
+@media (pointer: coarse) {
+  .gi-btn {
+    --btn-h: 2.5rem;
+  }
+  .gi-btn--sm,
+  .gi-btn--ghost {
+    --btn-h: 2.5rem;
+  }
+  .gi-iconbtn,
+  .gi-iconbtn--sm {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+
+/* ---- Puces de filtre (boutons à bascule : aria-pressed) ---- */
+.gi-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0 0.8rem;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--gi-ink);
+  background: var(--gi-surface);
+  border: 1px solid var(--gi-line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+.gi-chip:hover {
+  border-color: var(--gi-blue);
+  color: var(--gi-blue-deep);
+}
+.gi-chip[aria-pressed="true"] {
+  color: #ffffff;
+  background: var(--gi-navy);
+  border-color: var(--gi-navy);
+}
+@media (pointer: coarse) {
+  .gi-chip {
+    min-height: 2.5rem;
+  }
+}
+
+/* ---- Badges et étiquettes ---- */
+.gi-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: var(--gi-navy);
+  background: var(--gi-blue-soft);
+  border-radius: 6px;
+}
+.gi-badge--gold {
+  color: #6b4b00;
+  background: #fbf0d2;
+}
+.gi-badge--muted {
+  color: var(--gi-ink-soft);
+  background: #eef1f5;
+}
+.gi-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--gi-blue);
+}
+
+/* ==========================================================================
+   MÉDIA — zone image à proportions déclarées (aucune déformation, pas de CLS)
+   --ratio : proportion de la zone ; --fit : cover (photo, capture) ou contain (schéma, document) ;
+   --pos   : point d'ancrage du recadrage.
+   ========================================================================== */
+.gi-media {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: var(--ratio, 16 / 9);
+  background: #e9eff6;
+}
+.gi-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: var(--fit, cover);
+  object-position: var(--pos, 50% 50%);
+  transition: transform 0.7s var(--gi-ease);
+}
+.gi-media[style*="contain"] {
+  background: #ffffff;
+}
+.gi-media[style*="contain"] img {
+  padding: 0.5rem;
+}
+@media (hover: hover) {
+  .gi-card:hover .gi-media img[data-zoom] {
+    transform: scale(1.035);
+  }
+}
+
+/* ---- Carte générique ---- */
+.gi-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--gi-surface);
+  border: 1px solid var(--gi-line);
+  border-radius: var(--gi-radius);
+  box-shadow: var(--gi-shadow);
+  transition:
+    box-shadow 0.3s var(--gi-ease),
+    transform 0.3s var(--gi-ease),
+    border-color 0.3s ease;
+}
+@media (hover: hover) {
+  .gi-card:hover {
+    box-shadow: var(--gi-shadow-hover);
+    border-color: #c5d3e2;
+    transform: translateY(-2px);
+  }
+}
+
+/* ==========================================================================
+   MOUVEMENT — uniquement si le script a démarré (html.gi-js) et sans prefers-reduced-motion
+   ========================================================================== */
+.gi-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 1100;
+  background: var(--gi-blue);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+.gi-totop {
+  position: fixed;
+  right: 22px;
+  bottom: 82px; /* au-dessus du bouton de l'assistant (bas 22 px, 48 px) */
+  z-index: 900;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  box-shadow: var(--gi-shadow);
+  transition:
+    opacity 0.2s ease,
+    transform 0.25s var(--gi-ease),
+    visibility 0s linear 0.25s;
+}
+.gi-totop.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gi-js .gi-reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.55s ease,
+      transform 0.65s var(--gi-ease);
+    transition-delay: calc(var(--gi-i, 0) * 70ms);
+  }
+  .gi-js .gi-reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gi-page *,
+  .gi-page *::before,
+  .gi-page *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .gi-progress {
+    display: none;
+  }
+}
+
+/* Défilement doux vers les ancres : uniquement sur les pages qui utilisent ce gabarit, et sans prefers-reduced-motion */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.gi-page) {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ==========================================================================
+   CONTRASTES DE L'EN-TÊTE ET DU PIED SUR LES PAGES INTERNES UNIQUEMENT
+   (vert Garden #1c8d06 = 4,3:1 sur blanc ; texte du pied #475569 = 2,4:1 sur #0b132b).
+   Sélecteurs conditionnés par body:has(.gi-page) : cette feuille n'est jamais chargée par l'accueil, qui reste inchangé.
+   ========================================================================== */
+body:has(.gi-page) .site-header .brand-name > span {
+  color: #17700a;
+}
+body:has(.gi-page) .language-switcher a.active,
+body:has(.gi-page) .site-header .language-switcher a.active {
+  color: #17700a;
+}
+body:has(.gi-page) .footer-bottom > p {
+  color: #9aa8bc;
+}

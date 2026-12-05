@@ -1,0 +1,276 @@
+<div id="reading-progress"></div>
+
+    <div class="lab-layout">
+      <div class="lab-container">
+        <header class="lab-header">
+          <div class="lab-meta-badges">
+            <span class="badge badge-blue">
+              <svg class="icon-svg" viewBox="0 0 24 24">
+                <path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z" />
+              </svg>
+              Web Development / Frontend
+            </span>
+            <span class="badge badge-difficulty">
+              <svg class="icon-svg" viewBox="0 0 24 24">
+                <path
+                  d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"
+                />
+              </svg>
+              Foundational
+            </span>
+            <span class="badge badge-blue">
+              <svg class="icon-svg" viewBox="0 0 24 24">
+                <path
+                  d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"
+                />
+              </svg>
+              30 minutes
+            </span>
+          </div>
+          <h1>Building an Interactive Component in Modern JavaScript</h1>
+          <p>
+            Learn to bring your web pages to life by manipulating the DOM, handling user events and applying modern, modular CSS styling.
+          </p>
+
+          <div class="lab-action-bar">
+            <button class="action-btn" onclick="openModal()">
+              <svg class="icon-svg" viewBox="0 0 24 24">
+                <path
+                  d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"
+                />
+              </svg>
+              Leave a comment
+            </button>
+          </div>
+        </header>
+
+        <div class="prereq-box">
+          <h2>
+            <svg
+              class="icon-svg"
+              style="color: var(--color-brand-blue)"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"
+              />
+            </svg>
+            Before you start (Prerequisites)
+          </h2>
+          <ul>
+            <li>Basics of HTML5 structure and CSS3 selectors</li>
+            <li>
+              Fundamentals of JavaScript programming (functions, event listeners)
+            </li>
+            <li>
+              A modern code editor (VS Code recommended) and a web browser
+            </li>
+          </ul>
+        </div>
+
+        <div class="result-box">
+          <h3>
+            <svg
+              class="icon-svg"
+              style="color: var(--color-brand-blue)"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 3L1 9l11 6 9-4.91V17h2V9M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"
+              />
+            </svg>
+            What you will learn
+          </h3>
+          <ul>
+            <li>Cleanly structure a reusable web component</li>
+            <li>
+              Dynamically manipulate the DOM with JavaScript (<code>document.createElement</code>,
+              <code>classList.toggle</code>)
+            </li>
+            <li>
+              Handle user interactions through event listeners (<code>addEventListener</code>)
+            </li>
+            <li>Apply smooth CSS transitions</li>
+          </ul>
+        </div>
+
+        <section id="introduction">
+          <h2>1. Introduction to Modern Web Development</h2>
+          <p>
+            The HTML, CSS and JavaScript trio forms the basis of every interactive web application. HTML structures the content, CSS styles the interface according to the visual identity, and JavaScript adds logic and real-time interactivity without reloading the page.
+          </p>
+        </section>
+
+        <section id="script">
+          <h2>2. Source Code Implementation</h2>
+          <p>
+            Below is the combined implementation of an interactive "Toggle Box" style component.
+          </p>
+
+          <div class="code-wrapper">
+            <div class="code-header">
+              <span>html / component.html & js</span>
+              <button class="copy-btn">
+                <svg class="icon-svg" viewBox="0 0 24 24">
+                  <path
+                    d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"
+                  />
+                </svg>
+                Copy
+              </button>
+            </div>
+            <pre><code>&lt;!-- Structure HTML du composant --&gt;
+&lt;div class="interactive-card"&gt;
+    &lt;button id="toggleBtn" class="action-btn"&gt;Afficher les détails techniques&lt;/button&gt;
+    &lt;div id="infoPanel" class="panel hidden"&gt;
+        &lt;p&gt;Statut du système : &lt;span class="status-ok"&gt;Opérationnel&lt;/span&gt;&lt;/p&gt;
+        &lt;p&gt;Protocole de communication sécurisé actif.&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Script JavaScript associé --&gt;
+&lt;script&gt;
+    document.addEventListener('DOMContentLoaded', () => {
+        const toggleBtn = document.getElementById('toggleBtn');
+        const infoPanel = document.getElementById('infoPanel');
+
+        toggleBtn.addEventListener('click', () => {
+            // Bascule de la classe 'hidden' pour afficher ou masquer le panneau
+            infoPanel.classList.toggle('hidden');
+
+            if (infoPanel.classList.contains('hidden')) {
+                toggleBtn.textContent = 'Afficher les détails techniques';
+            } else {
+                toggleBtn.textContent = 'Masquer les détails techniques';
+            }
+        });
+    });
+&lt;/script&gt;</code></pre>
+          </div>
+        </section>
+
+        <div class="takeaway-box">
+          <h3>
+            <svg class="icon-svg" style="color: #10b981" viewBox="0 0 24 24">
+              <path
+                d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7zm2.85 11.1l-.85.6V16h-4v-2.3l-.85-.6A4.997 4.997 0 017 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.63-.8 3.16-2.15 4.1z"
+              />
+            </svg>
+            Key takeaways
+          </h3>
+          <ul>
+            <li>
+              The <code>DOMContentLoaded</code> listener ensures the script runs only once the DOM is fully loaded.
+            </li>
+            <li>
+              The <code>classList.toggle()</code> method is the cleanest way to dynamically add or remove a CSS class.
+            </li>
+            <li>
+              It is recommended to separate visual styles (in CSS) from logical behaviour (in JavaScript).
+            </li>
+          </ul>
+        </div>
+
+        <section id="defi">
+          <h2>3. Take action</h2>
+          <div class="challenge-box">
+            <h3>
+              <svg class="icon-svg" style="color: #f59e0b" viewBox="0 0 24 24">
+                <path
+                  d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                />
+              </svg>
+              Frontend Practical Challenge
+            </h3>
+            <p>
+              Improve this component directly in your development environment:
+            </p>
+            <ul>
+              <li>
+                Add a smooth CSS transition (
+                <code>transition</code> or <code>opacity</code>property) to avoid the panel appearing abruptly.
+              </li>
+              <li>
+                Modify the JavaScript code to include a dynamic counter of the number of clicks on the button.
+              </li>
+              <li>
+                Integrate this component directly into your personal digital garden to document a specific section.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <div class="lab-history">
+          <h3>Version history</h3>
+          <ul>
+            <li>
+              <strong>v1.0 (29 July 2026):</strong> Initial publication of the interactive web development laboratory.
+            </li>
+          </ul>
+        </div>
+
+        <nav class="lab-footer-nav">
+          <a href="/en/labs/web/lab-1" class="action-btn"
+            >Previous lab</a>
+          <a href="/en/labs" class="action-btn">All laboratories</a>
+          <a href="/en/labs/web/lab-2" class="action-btn">Next lab</a>
+        </nav>
+
+        <div
+          style="
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--color-border-default);
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--color-text-secondary);
+          "
+        >
+          <p>This laboratory is part of the <strong>G-RIEL IT Garden</strong></p>
+          <p>
+            Educational document designed by <strong>Gabriel Bakansambu</strong>
+          </p>
+          <p style="margin-top: 0.5rem; font-style: italic">
+            Last updated: 29 July 2026
+          </p>
+        </div>
+      </div>
+
+      <aside class="lab-sidebar">
+        <h3>Contents</h3>
+        <ul>
+          <li><a href="#introduction" class="active">1. Introduction</a></li>
+          <li><a href="#script">2. Source Code</a></li>
+          <li><a href="#defi">3. Challenge</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <div id="feedbackModal" class="modal">
+      <div class="modal-content">
+        <h3>Give feedback on this laboratory</h3>
+        <form onsubmit="submitFeedback(event)">
+          <input type="text" placeholder="Your name (optional)" />
+          <input type="email" placeholder="Your email (optional)" />
+          <select>
+            <option value="erreur">Report an error</option>
+            <option value="suggestion">Make a suggestion</option>
+            <option value="question">Ask a question</option>
+            <option value="compliment">Compliment / Congratulations</option>
+          </select>
+          <textarea rows="4" placeholder="Your message..." required></textarea>
+          <div class="modal-actions">
+            <button type="button" class="action-btn" onclick="closeModal()">
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="action-btn"
+              style="background-color: var(--color-brand-blue); color: #fff"
+            >
+              Send
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>

@@ -1,0 +1,436 @@
+---
+/*
+ * Notes techniques (V3) — composant partagé FR/EN.
+ * Les textes sont écrits en français dans le gabarit ; L() les traduit pour la version anglaise (dictionnaire EN ci-dessous).
+ * Les semestres sont rendus au build depuis src/data/isp-courses.json (43 cours) ; leurs libellés anglais : src/data/isp-i18n.en.json.
+ * Les compteurs sont calculés au build à partir des données réelles du projet, puis animés côté client (reduced-motion respecté).
+ */
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
+import ReadingLayout from "../layouts/ReadingLayout.astro";
+import Icon from "./ui/Icon.astro";
+import Img from "./ui/Img.astro";
+import notesCssUrl from "../styles/notes.css?url";
+import courses from "../data/isp-courses.json";
+import i18n from "../data/isp-i18n.en.json";
+
+interface Props { lang: "fr" | "en" }
+const { lang } = Astro.props;
+const EN: Record<string, string> = {
+ "Digital Garden · Notes": "Digital Garden · Notes",
+ "Parcours académique": "Academic journey",
+ "— Informatique et Technologie": "— Computer Science and Technology",
+ "Cet espace rassemble une synthèse personnelle des enseignements suivis dans mon parcours en Informatique et Technologie, ainsi que les ressources associées à chaque matière. Les supports présentés peuvent avoir été transmis dans le cadre des enseignements ou recherchés personnellement comme ressources complémentaires.": "This space gathers a personal summary of the courses I have taken in Computer Science and Technology, together with the resources linked to each subject. The materials shown may have been provided as part of the courses or found by myself as complementary resources.",
+ "Sur cette page": "On this page",
+ "% lu": "% read",
+ "Rechercher une note, un cours, un enseignant ou un module": "Search a note, a course, a lecturer or a module",
+ "Tous": "All",
+ "Ressources techniques & laboratoires": "Technical resources & laboratories",
+ "Ressources techniques, supports d'apprentissage et laboratoires associés à mon parcours en informatique et technologie.": "Technical resources, learning materials and laboratories linked to my journey in computer science and technology.",
+ "Source": "Source",
+ "Niveau estimé": "Estimated level",
+ "Consulter": "View",
+ "Laboratoire": "Laboratory",
+ "Parcours académique — ISP Mbanza-Ngungu": "Academic journey — ISP Mbanza-Ngungu",
+ "Synthèse personnelle des enseignements suivis en Informatique et Technologie, organisée par semestre, avec les ressources associées lorsqu'elles sont disponibles.": "A personal summary of the courses taken in Computer Science and Technology, organised by semester, with the related resources where available.",
+ "PDF": "PDF",
+ "Voir": "View",
+ "Rapports & archives pédagogiques": "Reports & teaching archives",
+ "Archives des travaux pédagogiques réalisés dans le cadre de la formation en Informatique et Technologie à l'Institut Supérieur Pédagogique de Mbanza-Ngungu.": "Archive of the teaching work carried out during the Computer Science and Technology programme at the Higher Pedagogical Institute of Mbanza-Ngungu.",
+ "Stage I": "Internship I",
+ "Rapport de stage — ITC Badika": "Internship report — ITC Badika",
+ "Rapport de stage réalisé dans le cadre de la formation en Informatique et Technologie à l'ISP de Mbanza-Ngungu. Il retrace une première expérience pratique en milieu professionnel et éducatif.": "Internship report written as part of the Computer Science and Technology programme at ISP Mbanza-Ngungu. It describes a first practical experience in a professional and educational setting.",
+ "Parcours": "Programme",
+ "Licence 2": "Bachelor 2",
+ "Type": "Type",
+ "Rapport de stage": "Internship report",
+ "le rapport de stage ITC Badika (nouvel onglet)": "the ITC Badika internship report (new tab)",
+ "Stage II": "Internship II",
+ "En préparation": "In preparation",
+ "Stage pédagogique — Lycée Kivuvu": "Teaching internship — Lycée Kivuvu",
+ "Archives du deuxième stage pédagogique : observations, activités, préparations, productions didactiques et réflexions issues de la pratique sur le terrain.": "Archive of the second teaching internship: observations, activities, lesson preparations, teaching materials and reflections drawn from fieldwork.",
+ "Licence 3": "Bachelor 3",
+ "Stage pédagogique": "Teaching internship",
+ "Archives du stage · 2026–2027": "Internship archive · 2026–2027",
+ "Accéder aux archives": "Open the archive",
+ "La bibliothèque en chiffres": "The library in numbers",
+ "Profil académique": "Academic profile",
+ "Manifeste": "Manifesto",
+ "Aucun résultat ne correspond à cette recherche.": "No result matches this search.",
+ "Réinitialiser": "Reset",
+ "« La connaissance s'acquiert par l'expérience, tout le reste n'est que de l'information. »": "“Knowledge is acquired through experience; everything else is just information.”",
+ "— G-RIEL IT Garden / Jardin Numérique": "— G-RIEL IT Garden / Digital Garden",
+ "Notes — G-RIEL IT Garden": "Notes — G-RIEL IT Garden",
+ "Notes — G-RIEL IT Garden, Digital Garden de Gabriel Bakansambu.": "Notes — G-RIEL IT Garden, the Digital Garden of Gabriel Bakansambu.",
+ "Rechercher dans les notes": "Search the notes",
+ "Rechercher un cours, une note…": "Search a course, a note…",
+ "Effacer la recherche": "Clear search",
+ "Filtrer par thème": "Filter by topic",
+ "Télécharger": "Download",
+ "Semestres": "Semesters",
+ "Citation": "Quote",
+ "Institut Technique Commercial Badika": "Badika Technical and Commercial Institute",
+ "Télécharger le rapport de stage ITC Badika": "Download the ITC Badika internship report",
+ "Façade du Lycée Kivuvu": "Front of Lycée Kivuvu",
+ "unités d'enseignement": "teaching units",
+ "supports PDF": "PDF documents",
+ "Enseignant": "Lecturer",
+ "Support": "Material",
+ "nouvel onglet": "new tab",
+ "Semestres ISP": "ISP semesters",
+ "Cours officiels": "Official courses",
+ "Notes PDF": "PDF notes",
+ "Heures de labo": "Lab hours",
+ "Ressources techniques": "Technical resources",
+ "Parcours ISP": "ISP journey",
+ "Rapports & archives": "Reports & archives",
+ "En chiffres": "In numbers",
+ "Semestres référencés": "Semesters listed",
+ "Enseignements référencés": "Courses listed",
+ "Rapports de stage": "Internship reports",
+ "Dépôts de projets": "Project repositories",
+ "5 au total": "5 in total",
+ "Dépôts publics": "Public repositories",
+ "Dépôt privé": "Private repository",
+ "1 — TFC": "1 — TFC (final-year project)",
+ "Ubuntu / Linux": "Ubuntu / Linux",
+ "Cisco / Réseau": "Cisco / Networking",
+ "Kali Linux": "Kali Linux",
+ "ISP Mbanza-Ngungu": "ISP Mbanza-Ngungu",
+ "Linux": "Linux",
+ "Ubuntu": "Ubuntu",
+ "Linux Administration": "Linux Administration",
+ "Introduction au CCNA": "Introduction to CCNA",
+ "Kali Linux & Cybersécurité": "Kali Linux & Cybersecurity",
+ "Favori": "Favourite",
+ "Ressource consacrée à l'administration de Linux, utilisée comme support complémentaire dans mon parcours d'apprentissage.": "Resource on Linux administration, used as a complementary reference in my learning path.",
+ "Support d'introduction aux notions essentielles des réseaux dans le cadre de mon apprentissage du programme CCNA.": "Introductory material on core networking concepts, used while learning the CCNA programme.",
+ "Ressource d'introduction à Kali Linux et à son environnement, consultée pour approfondir mes apprentissages en cybersécurité.": "Introduction to Kali Linux and its environment, consulted to deepen my cybersecurity learning.",
+ "Ressource externe": "External resource",
+ "Intermédiaire": "Intermediate",
+ "Fondamental": "Foundational",
+ "Administration de Linux et Ubuntu": "Linux and Ubuntu administration",
+ "Réseaux et environnement Cisco": "Networking and the Cisco environment",
+ "Salle informatique": "Computer room",
+ "Programmation": "Programming",
+ "Base de données": "Database",
+ "Programmation Web": "Web programming",
+ "Cybersécurité": "Cybersecurity",
+ "Réseaux informatiques": "Computer networks",
+ "Base de données (schéma entité-association)": "Database (entity-relationship diagram)",
+ "Fondements, systèmes & mathématiques": "Foundations, systems & mathematics",
+ "Algorithmique & didactique": "Algorithmics & didactics",
+ "Programmation impérative & bases de données": "Imperative programming & databases",
+ "Programmation Web, AOLS & Stage I": "Web programming, AOLS & Internship I",
+ "Sécurité informatique & Stage II": "Computer security & Internship II",
+ "Réseaux, mobile & génie logiciel": "Networks, mobile & software engineering",
+ "6": "6",
+ "43": "43",
+ "1": "1",
+ "4": "4",
+ "Rapports": "Reports"
+};
+const L = (fr: string): string => (lang === "en" ? (EN[fr.replace(/&amp;/g, "&")] ?? fr) : fr);
+const tt = (fr: string) => (lang === "en" ? ((i18n.title as any)[fr] ?? fr) : fr);
+const nm = (fr: string) => (lang === "en" ? ((i18n.names as any)[fr] ?? fr) : fr);
+const sr = (fr: string) => (lang === "en" ? ((i18n.sources as any)[fr] ?? fr) : fr);
+const tc = (fr: string) => (lang === "en" ? ((i18n.teachers as any)[fr] ?? fr) : fr);
+
+/* Données des compteurs : tout vient des fichiers du projet. */
+const totalCourses = Object.values(courses as any).reduce((n: number, s: any) => n + s.courses.length, 0) as number;
+const pdfCount = new Set<string>([
+  ...Object.values(courses as any).flatMap((s: any) => s.courses.map((c: any) => c.pdf)),
+  "/assets/PDF/linux-admin.pdf", "/assets/PDF/ccna-introduction.pdf", "/assets/PDF/kali-linux.pdf", "/assets/PDF/rapport-stage-badika.pdf",
+]).size;
+/* Heures de labo : somme des durées annoncées (« N minutes ») dans les labs publiés, arrondie à l'heure inférieure. */
+function labMinutes(dir: string): number {
+  let total = 0;
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) total += labMinutes(p);
+    else if (name.endsWith(".html")) {
+      const html = readFileSync(p, "utf8");
+      if (/En préparation/.test(html)) continue;
+      const m = /(\d+)\s*minutes/.exec(html);
+      if (m) total += Number(m[1]);
+    }
+  }
+  return total;
+}
+const labHours = Math.max(1, Math.floor(labMinutes("src/data/pages/fr/labs") / 60));
+
+const resources = [
+  { cat: "linux ubuntu", img: "/assets/images/linux_web.jpg", w: 736, h: 414, alt: "Administration de Linux et Ubuntu", tag: "Ubuntu / Linux", title: "Linux Administration", badges: ["PDF"],
+    desc: "Ressource consacrée à l'administration de Linux, utilisée comme support complémentaire dans mon parcours d'apprentissage.",
+    file: "linux-admin.pdf", pdf: "/assets/PDF/linux-admin.pdf", source: "Ressource externe", level: "Intermédiaire", lab: "" },
+  { cat: "cisco", img: "/assets/images/cisco_web.jpg", w: 736, h: 414, alt: "Réseaux et environnement Cisco", tag: "Cisco / Réseau", title: "Introduction au CCNA", badges: ["PDF"],
+    desc: "Support d'introduction aux notions essentielles des réseaux dans le cadre de mon apprentissage du programme CCNA.",
+    file: "ccna-introduction.pdf", pdf: "/assets/PDF/ccna-introduction.pdf", source: "Ressource externe", level: "Fondamental", lab: "" },
+  { cat: "kali", img: "/assets/images/kalilinux.png", w: 1920, h: 1080, alt: "Kali Linux", tag: "Kali Linux", title: "Kali Linux & Cybersécurité", badges: ["PDF", "Favori"],
+    desc: "Ressource d'introduction à Kali Linux et à son environnement, consultée pour approfondir mes apprentissages en cybersécurité.",
+    file: "kali-linux.pdf", pdf: "/assets/PDF/kali-linux.pdf", source: "Ressource externe", level: "Intermédiaire", lab: "" },
+];
+
+/* Semestres : image, point de recadrage et thème repris de la page d'origine. « contain » pour le schéma entité-association. */
+const semesters = [
+  { key: "s1", img: "/assets/images/s1-lab.png", w: 1915, h: 821, alt: "Salle informatique", theme: "Fondements, systèmes & mathématiques", cap: "Salle informatique", fit: "cover", pos: "50% 50%" },
+  { key: "s2", img: "/assets/images/s2-prog.png", w: 1919, h: 1078, alt: "Programmation", theme: "Algorithmique & didactique", cap: "Programmation", fit: "cover", pos: "0% 0%" },
+  { key: "s3", img: "/assets/images/s3-db.jpg", w: 668, h: 598, alt: "Base de données", theme: "Programmation impérative & bases de données", cap: "Base de données (schéma entité-association)", fit: "contain", pos: "50% 50%" },
+  { key: "s4", img: "/assets/images/s4-web.png", w: 1919, h: 1079, alt: "Programmation Web", theme: "Programmation Web, AOLS & Stage I", cap: "Programmation Web", fit: "cover", pos: "0% 0%" },
+  { key: "s5", img: "/assets/images/s5-cyber.jpg", w: 735, h: 412, alt: "Cybersécurité", theme: "Sécurité informatique & Stage II", cap: "Cybersécurité", fit: "cover", pos: "50% 50%" },
+  { key: "s6", img: "/assets/images/s6-network.jpg", w: 734, h: 426, alt: "Réseaux informatiques", theme: "Réseaux, mobile & génie logiciel", cap: "Réseaux informatiques", fit: "cover", pos: "50% 50%" },
+] as const;
+
+const filters = [
+  { id: "linux", label: "Linux" }, { id: "ubuntu", label: "Ubuntu" }, { id: "kali", label: "Kali Linux" },
+  { id: "cisco", label: "Cisco / Réseau" }, { id: "isp", label: "ISP Mbanza-Ngungu" },
+];
+
+const stats = [
+  { n: Object.keys(courses).length, suffix: "", label: "Semestres ISP" },
+  { n: totalCourses, suffix: "", label: "Cours officiels" },
+  { n: pdfCount, suffix: "", label: "Notes PDF" },
+  { n: labHours, suffix: "h+", label: "Heures de labo" },
+];
+const toc = [
+  { id: "ressources", label: "Ressources techniques" }, { id: "parcours", label: "Parcours ISP" },
+  { id: "rapports", label: "Rapports & archives" }, { id: "chiffres", label: "En chiffres" },
+];
+const summary: [string, string][] = [
+  ["Semestres référencés", "6"], ["Enseignements référencés", "43"], ["Rapports de stage", "1"],
+  ["Dépôts de projets", "5 au total"], ["Dépôts publics", "4"], ["Dépôt privé", "1 — TFC"],
+];
+---
+
+<ReadingLayout
+  page="notes"
+  lang={lang}
+  title={L("Notes — G-RIEL IT Garden")}
+  description={L("Notes — G-RIEL IT Garden, Digital Garden de Gabriel Bakansambu.")}
+  pageCssUrl={notesCssUrl}
+>
+  <!-- 1. Ouverture ------------------------------------------------------>
+  <header class="nt-intro gi-on-dark">
+    <div class="nt-intro__art" data-parallax aria-hidden="true"></div>
+    <div class="gi-wrap nt-intro__grid">
+      <div class="nt-intro__text">
+        <p class="nt-kicker">{L("Digital Garden · Notes")}</p>
+        <h1>{L("Parcours académique")} <span>{L("— Informatique et Technologie")}</span></h1>
+        <p class="nt-lead">
+          {L("Cet espace rassemble une synthèse personnelle des enseignements suivis dans mon parcours en Informatique et Technologie, ainsi que les ressources associées à chaque matière. Les supports présentés peuvent avoir été transmis dans le cadre des enseignements ou recherchés personnellement comme ressources complémentaires.")}
+        </p>
+      </div>
+      <dl class="nt-stats" id="nt-stats">
+        {stats.map((s) => (
+          <div class="nt-stat">
+            <dd><span class="nt-stat__n" data-target={s.n}>{s.n}</span>{s.suffix && <span class="nt-stat__s">{s.suffix}</span>}</dd>
+            <dt>{L(s.label)}</dt>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </header>
+
+  <!-- 2. Corps : sommaire + contenu ------------------------------------->
+  <div class="gi-wrap nt-layout">
+    <nav class="gi-toc" id="nt-toc" aria-label={L("Sur cette page")}>
+      <p class="gi-toc__title" aria-hidden="true">{L("Sur cette page")}</p>
+      <ol>
+        {toc.map((t, i) => (
+          <li><a href={`#${t.id}`}><span class="gi-toc__n">0{i + 1}</span>{L(t.label)}</a></li>
+        ))}
+      </ol>
+      <p class="gi-toc__read" aria-hidden="true"><span id="nt-read">0</span>&nbsp;{L("% lu")}</p>
+    </nav>
+
+    <div class="nt-main">
+      <!-- Recherche et filtres -->
+      <form class="nt-tools" role="search" id="nt-tools" aria-label={L("Rechercher dans les notes")}>
+        <div class="nt-search">
+          <Icon name="search" size={18} />
+          <label class="gi-sr" for="nt-q">{L("Rechercher une note, un cours, un enseignant ou un module")}</label>
+          <input id="nt-q" type="search" name="q" placeholder={L("Rechercher un cours, une note…")} autocomplete="off" enterkeyhint="search" />
+          <button type="button" class="gi-iconbtn gi-iconbtn--sm nt-search__clear" id="nt-clear" aria-label={L("Effacer la recherche")} hidden><Icon name="x" /></button>
+        </div>
+        <div class="nt-chips" role="group" aria-label={L("Filtrer par thème")}>
+          <button type="button" class="gi-chip" data-filter="all" aria-pressed="true">{L("Tous")}</button>
+          {filters.map((f) => <button type="button" class="gi-chip" data-filter={f.id} aria-pressed="false">{L(f.label)}</button>)}
+        </div>
+        <p class="nt-status" id="nt-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- 01 Ressources techniques -->
+      <section id="ressources" class="nt-section gi-reveal" aria-labelledby="h-res" data-section>
+        <header class="nt-section__head">
+          <span class="nt-num" aria-hidden="true">01</span>
+          <div>
+            <h2 id="h-res">{L("Ressources techniques & laboratoires")}</h2>
+            <p>{L("Ressources techniques, supports d'apprentissage et laboratoires associés à mon parcours en informatique et technologie.")}</p>
+          </div>
+        </header>
+        <div class="nt-grid">
+          {resources.map((r, i) => (
+            <article class="gi-card nt-res gi-reveal" style={`--gi-i:${i}`} data-item data-cat={r.cat}>
+              <div class="gi-media" style={`--ratio:16/9;--fit:cover;--pos:${r.img.includes("kali") ? "0% 0%" : "50% 50%"}`}>
+                <Img src={r.img} alt={L(r.alt)} width={r.w} height={r.h} sizes="(min-width: 64rem) 17rem, (min-width: 40rem) 45vw, 92vw" />
+              </div>
+              <div class="nt-res__body">
+                <div class="nt-res__top">
+                  <span class="gi-eyebrow">{L(r.tag)}</span>
+                  <span class="nt-badges">{r.badges.map((b) => <span class={`gi-badge ${b === "Favori" ? "gi-badge--gold" : ""}`}>{L(b)}</span>)}</span>
+                </div>
+                <h3>{L(r.title)}</h3>
+                <p class="nt-res__desc">{L(r.desc)}</p>
+                <dl class="nt-facts">
+                  <div><dt>{L("Source")}</dt><dd>{L(r.source)}</dd></div>
+                  <div><dt>{L("Niveau estimé")}</dt><dd>{L(r.level)}</dd></div>
+                </dl>
+                <p class="nt-file gi-mono">{r.file}</p>
+                <div class="nt-actions">
+                  <a class="gi-btn gi-btn--primary gi-btn--sm" href={r.pdf} target="_blank" rel="noopener"><Icon name="eye" />{L("Consulter")}<span class="gi-sr"> {L(r.title)} ({L("nouvel onglet")})</span></a>
+                  <a class="gi-iconbtn gi-iconbtn--sm" href={r.pdf} download aria-label={`${L("Télécharger")} ${L(r.title)}`} title={L("Télécharger")}><Icon name="download" /></a>
+                  <a class="gi-btn gi-btn--ghost gi-btn--sm nt-actions__lab" href={`/${lang}/labs/`}>{L("Laboratoire")}<Icon name="arrow-right" /></a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- 02 Parcours ISP -->
+      <section id="parcours" class="nt-section gi-reveal" aria-labelledby="h-isp" data-section>
+        <header class="nt-section__head">
+          <span class="nt-num" aria-hidden="true">02</span>
+          <div>
+            <h2 id="h-isp">{L("Parcours académique — ISP Mbanza-Ngungu")}</h2>
+            <p>{L("Synthèse personnelle des enseignements suivis en Informatique et Technologie, organisée par semestre, avec les ressources associées lorsqu'elles sont disponibles.")}</p>
+          </div>
+        </header>
+
+        <div class="nt-sem" id="nt-sem">
+          <div class="nt-tabs" role="tablist" aria-label={L("Semestres")} aria-orientation="horizontal">
+            {semesters.map((s, i) => {
+              const d: any = (courses as any)[s.key];
+              return (
+                <button type="button" role="tab" class="nt-tab" id={`tab-${s.key}`} aria-controls={`panel-${s.key}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>
+                  <span class="nt-tab__s">S{i + 1}</span>
+                  <span class="nt-tab__l">{tt(d.title).split(" • ")[0]}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {semesters.map((s, i) => {
+            const d: any = (courses as any)[s.key];
+            return (
+              <div class={`nt-panel ${i === 0 ? "is-active" : ""}`} role="tabpanel" id={`panel-${s.key}`} aria-labelledby={`tab-${s.key}`} data-sem={s.key}>
+                <div class="nt-panel__head">
+                  <figure class="gi-media nt-panel__media" style={`--ratio:3/2;--fit:${s.fit};--pos:${s.pos}`}>
+                    <Img src={s.img} alt={L(s.alt)} width={s.w} height={s.h} sizes="(min-width: 48rem) 20rem, 92vw" zoom={false} />
+                  </figure>
+                  <div class="nt-panel__intro">
+                    <p class="gi-eyebrow">{tt(d.title)}</p>
+                    <h3>{d.courses.length} {L("unités d'enseignement")}</h3>
+                    <p class="nt-panel__theme">{L(s.theme)}</p>
+                    <p class="nt-panel__count" data-count>{d.courses.length} {L("supports PDF")}</p>
+                  </div>
+                </div>
+                <ul class="nt-courses">
+                  {d.courses.map((c: any) => (
+                    <li class="nt-course" data-item data-cat="isp">
+                      <div class="nt-course__main">
+                        <h4>{nm(c.name)}</h4>
+                        <p>{L("Enseignant")} : {tc(c.teacher)} · {L("Support")} : {sr(c.source)}</p>
+                      </div>
+                      <div class="nt-course__actions">
+                        <span class="gi-badge gi-badge--muted">{L("PDF")}</span>
+                        <a class="gi-btn gi-btn--secondary gi-btn--sm" href={c.pdf} target="_blank" rel="noopener"><Icon name="eye" />{L("Voir")}<span class="gi-sr"> {nm(c.name)} ({L("nouvel onglet")})</span></a>
+                        <a class="gi-iconbtn gi-iconbtn--sm" href={c.pdf} download aria-label={`${L("Télécharger")} ${nm(c.name)}`} title={L("Télécharger")}><Icon name="download" /></a>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <!-- 03 Rapports & archives -->
+      <section id="rapports" class="nt-section gi-reveal" aria-labelledby="h-rep" data-section>
+        <header class="nt-section__head">
+          <span class="nt-num" aria-hidden="true">03</span>
+          <div>
+            <h2 id="h-rep">{L("Rapports & archives pédagogiques")}</h2>
+            <p>{L("Archives des travaux pédagogiques réalisés dans le cadre de la formation en Informatique et Technologie à l'Institut Supérieur Pédagogique de Mbanza-Ngungu.")}</p>
+          </div>
+        </header>
+        <div class="nt-grid nt-grid--wide">
+          <article class="gi-card nt-res gi-reveal" data-item data-cat="isp">
+            <div class="gi-media" style="--ratio:16/9;--fit:cover;--pos:62% 50%">
+              <Img src="/assets/images/badika.png" alt={L("Institut Technique Commercial Badika")} width={2084} height={755} sizes="(min-width: 64rem) 27rem, (min-width: 40rem) 45vw, 92vw" />
+            </div>
+            <div class="nt-res__body">
+              <div class="nt-res__top"><span class="gi-eyebrow">{L("Stage I")}</span><span class="nt-badges"><span class="gi-badge">{L("PDF")}</span></span></div>
+              <h3>{L("Rapport de stage — ITC Badika")}</h3>
+              <p class="nt-res__desc">{L("Rapport de stage réalisé dans le cadre de la formation en Informatique et Technologie à l'ISP de Mbanza-Ngungu. Il retrace une première expérience pratique en milieu professionnel et éducatif.")}</p>
+              <dl class="nt-facts"><div><dt>{L("Parcours")}</dt><dd>{L("Licence 2")}</dd></div><div><dt>{L("Type")}</dt><dd>{L("Rapport de stage")}</dd></div></dl>
+              <p class="nt-file gi-mono">rapport-stage-badika.pdf</p>
+              <div class="nt-actions">
+                <a class="gi-btn gi-btn--primary gi-btn--sm" href="/assets/PDF/rapport-stage-badika.pdf" target="_blank" rel="noopener"><Icon name="eye" />{L("Consulter")}<span class="gi-sr"> {L("le rapport de stage ITC Badika (nouvel onglet)")}</span></a>
+                <a class="gi-iconbtn gi-iconbtn--sm" href="/assets/PDF/rapport-stage-badika.pdf" download aria-label={L("Télécharger le rapport de stage ITC Badika")} title={L("Télécharger")}><Icon name="download" /></a>
+              </div>
+            </div>
+          </article>
+          <article class="gi-card nt-res gi-reveal" style="--gi-i:1" data-item data-cat="isp">
+            <div class="gi-media" style="--ratio:16/9;--fit:cover;--pos:50% 14%">
+              <Img src="/assets/images/Kivuvu.png" alt={L("Façade du Lycée Kivuvu")} width={1479} height={1063} sizes="(min-width: 64rem) 27rem, (min-width: 40rem) 45vw, 92vw" />
+            </div>
+            <div class="nt-res__body">
+              <div class="nt-res__top"><span class="gi-eyebrow">{L("Stage II")}</span><span class="nt-badges"><span class="gi-badge gi-badge--gold">{L("En préparation")}</span></span></div>
+              <h3>{L("Stage pédagogique — Lycée Kivuvu")}</h3>
+              <p class="nt-res__desc">{L("Archives du deuxième stage pédagogique : observations, activités, préparations, productions didactiques et réflexions issues de la pratique sur le terrain.")}</p>
+              <dl class="nt-facts"><div><dt>{L("Parcours")}</dt><dd>{L("Licence 3")}</dd></div><div><dt>{L("Type")}</dt><dd>{L("Stage pédagogique")}</dd></div></dl>
+              <p class="nt-file gi-mono">{L("Archives du stage · 2026–2027")}</p>
+              <div class="nt-actions">
+                <a class="gi-btn gi-btn--primary gi-btn--sm" href={`/${lang}/publications/stage-pedagogique-ii/`}><Icon name="folder" />{L("Accéder aux archives")}</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 04 En chiffres -->
+      <section id="chiffres" class="nt-section gi-reveal" aria-labelledby="h-sum">
+        <header class="nt-section__head">
+          <span class="nt-num" aria-hidden="true">04</span>
+          <div><h2 id="h-sum">{L("La bibliothèque en chiffres")}</h2></div>
+        </header>
+        <dl class="nt-summary">
+          {summary.map(([k, v]) => <div><dt>{L(k)}</dt><dd>{L(v)}</dd></div>)}
+        </dl>
+        <p class="nt-more">
+          <a class="gi-btn gi-btn--ghost" href={`/${lang}/profile/`}>{L("Profil académique")}<Icon name="arrow-right" /></a>
+          <a class="gi-btn gi-btn--ghost" href={`/${lang}/manifesto/`}>{L("Manifeste")}<Icon name="arrow-right" /></a>
+        </p>
+      </section>
+
+      <p class="nt-empty" id="nt-empty" hidden>
+        {L("Aucun résultat ne correspond à cette recherche.")}
+        <button type="button" class="gi-btn gi-btn--secondary gi-btn--sm" id="nt-reset">{L("Réinitialiser")}</button>
+      </p>
+    </div>
+  </div>
+
+  <!-- 3. Citation de clôture ------------------------------------------>
+  <section class="nt-quote gi-on-dark" aria-label={L("Citation")}>
+    <figure class="gi-wrap">
+      <blockquote><p>{L("« La connaissance s'acquiert par l'expérience, tout le reste n'est que de l'information. »")}</p></blockquote>
+      <figcaption>{L("— G-RIEL IT Garden / Jardin Numérique")}</figcaption>
+    </figure>
+  </section>
+
+  <script>
+    import "../scripts/notes-v3.js";
+  </script>
+</ReadingLayout>

@@ -1,0 +1,38 @@
+---
+/*
+ * Gabarit des pages internes « V3 » (page pilote : Notes techniques).
+ * Isolation : il enveloppe Layout.astro sans le modifier ; ses feuilles de style (ui.css + feuille de page)
+ * sont chargées comme fichiers séparés (?url) et ne sont donc jamais fusionnées au CSS partagé avec l'accueil.
+ * Le CSS est entièrement préfixé .gi- / .nt- et limité à .gi-page : aucun sélecteur global.
+ */
+import Layout from "./Layout.astro";
+import uiCssUrl from "../styles/ui.css?url";
+
+interface Props {
+  title?: string;
+  description?: string;
+  lang?: "fr" | "en";
+  noindex?: boolean;
+  page: string; // identifiant de page : notes, homelab…
+  pageCssUrl?: string;
+}
+const { title, description, lang, noindex, page, pageCssUrl } = Astro.props;
+---
+
+<Layout title={title} description={description} lang={lang} noindex={noindex}>
+  <link slot="head" rel="stylesheet" href={uiCssUrl} />
+  {pageCssUrl && <link slot="head" rel="stylesheet" href={pageCssUrl} />}
+  <script slot="head" is:inline>
+    /* Les états « avant révélation » n'existent que si le script de la page démarre (repli à 3 s). */
+    document.documentElement.classList.add("gi-js");
+    setTimeout(function () {
+      if (!document.documentElement.dataset.giReady) document.documentElement.classList.remove("gi-js");
+    }, 3000);
+  </script>
+  <div class="gi-page" data-page={page}>
+    <slot />
+  </div>
+  <script>
+    import "../scripts/ui-enhance.js";
+  </script>
+</Layout>

@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import searchContrastUrl from "../styles/search-contrast.css?url";
 
 interface Props {
   lang?: "fr" | "en";
@@ -15,6 +16,7 @@ const isEnglish = lang === "en";
   lang={lang}
   noindex
 >
+  <link slot="head" rel="stylesheet" href={searchContrastUrl} />
   <section class="search-page">
     <header class="search-page-heading">
       <p class="search-eyebrow">G-RIEL IT GARDEN</p>

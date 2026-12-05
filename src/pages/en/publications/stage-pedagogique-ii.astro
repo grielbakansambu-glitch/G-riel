@@ -1,9 +1,10 @@
 ---
-// Version anglaise en attente de traduction validée (aucune traduction improvisée).
+// Version anglaise de la page V1 : STAGE PÉDAGOGIQUE/index.html (contenu : src/data/pages/en, généré par scripts/i18n-extract.py)
 import DocLayout from "../../../layouts/DocLayout.astro";
-import TranslationPending from "../../../components/TranslationPending.astro";
+import content from "../../../data/pages/en/publications/stage-pedagogique-ii.html?raw";
 ---
 
-<DocLayout title="Translation pending — G-RIEL IT Garden" description="This page is currently available in French only." lang="en" noindex>
-  <TranslationPending frHref="/fr/publications/stage-pedagogique-ii/" frTitle={"Stage pédagogique II — Lycée Kivuvu | G-RIEL IT Garden"} />
+<DocLayout title={"Teaching Internship II — Lycée Kivuvu | G-RIEL IT Garden"} description={"Documentation of my second teaching internship at Lycée Kivuvu, as part of my training in Computer Science and Technology."} lang="en">
+  <Fragment set:html={content} />
+  <script>import "../../../scripts/stage.js";</script>
 </DocLayout>

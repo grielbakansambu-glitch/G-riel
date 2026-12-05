@@ -1,0 +1,493 @@
+/* ==========================================================================
+   G-RIEL IT GARDEN V2 — COUCHE V3 DES PAGES INTERNES HÉRITÉES (DocLayout)
+   Chargée après doc.css et ui.css, uniquement sur les pages internes. Rien ici n'atteint l'accueil.
+   Contenu : boutons compacts · étiquettes · médias · bandeaux d'ouverture · tableaux · sommaire flottant ·
+   visionneuse d'images · progression. Les compositions propres à chaque espace sont dans styles/spaces/.
+   ========================================================================== */
+
+.gi-page.doc-page {
+  --gi-header-h: 77px;
+}
+
+/* ---- Ancres : tenir compte de l'en-tête collant ---- */
+.gi-page.doc-page :is(h2, h3, [id]) {
+  scroll-margin-top: calc(var(--gi-header-h) + 1rem);
+}
+
+/* ==========================================================================
+   BOUTONS — même système que la page Notes (compact, 36 px ; 40 px sur écran tactile)
+   ========================================================================== */
+.gi-page .doc-container :is(.btn, [class^="btn-"], .action-btn, .copy-btn, .stage-hero-link, .genese-next-button, .genese-back-button, .documentation-next-link, .stage-conclusion-link, .stage-workspace-link, .note-link, .secondary-link):not(svg),
+.gi-page .doc-container button:not([class*="carousel"], .stage-indicator, .gi-iconbtn, .gi-chip, [role="tab"]) {
+  min-height: 2.25rem;
+  padding: 0 0.85rem;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  border-radius: 8px;
+  width: auto;
+  max-width: 100%;
+}
+/* Niveaux : primaire (marine, par défaut) · secondaire (blanc, filet) · discret (lien d'action) */
+.gi-page .doc-container :is(.btn-secondary, .btn-download, .action-btn, .secondary-link, .btn-icon-only) {
+  color: var(--gi-navy);
+  background: #fff;
+  border: 1px solid var(--gi-line);
+}
+.gi-page .doc-container :is(.btn-secondary, .btn-download, .action-btn, .secondary-link):hover {
+  color: var(--gi-blue-deep);
+  background: var(--gi-blue-soft);
+  border-color: var(--gi-blue);
+}
+.gi-page .doc-container :is(.btn-lab, .note-link, .action-link) {
+  color: var(--color-text-link, #0b5cad);
+  background: transparent;
+  border-color: transparent;
+  padding-inline: 0.35rem;
+}
+.gi-page .doc-container :is(.btn-lab, .note-link, .action-link):hover {
+  color: var(--gi-blue-deep);
+  background: var(--gi-blue-soft);
+}
+.gi-page .doc-container :is(.btn-primary, .btn-consult, .btn-explore-all):hover {
+  background: var(--gi-blue);
+  border-color: var(--gi-blue);
+}
+/* Dans les bandeaux marine : bouton clair */
+.gi-page .doc-container :is(.hero-split, .documentation-hero, .shadowops-intro, .stage-hero) :is(.btn-primary-light, .btn-secondary, .btn) {
+  color: var(--gi-navy);
+  background: #fff;
+  border-color: #fff;
+}
+.gi-page .doc-container :is(.hero-split, .documentation-hero, .shadowops-intro) :is(.btn-primary-light, .btn-secondary, .btn):hover {
+  background: var(--gi-blue-soft);
+  border-color: var(--gi-blue-soft);
+}
+.gi-page .doc-container .hero-buttons {
+  gap: 0.5rem;
+}
+.gi-page .doc-container .btn:focus-visible,
+.gi-page .doc-container [class^="btn-"]:focus-visible,
+.gi-page .doc-container button:focus-visible {
+  outline: 2px solid var(--gi-blue);
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  .gi-page .doc-container :is(.btn, [class^="btn-"], .action-btn, .copy-btn, .secondary-link):not(svg),
+  .gi-page .doc-container button:not([class*="carousel"], .stage-indicator) {
+    min-height: 2.5rem;
+  }
+}
+
+/* ==========================================================================
+   ÉTIQUETTES — états et catégories (texte ≥ 4,5:1)
+   ========================================================================== */
+.gi-page .doc-container .tag,
+.gi-page .doc-container .badge,
+.gi-page .doc-container .tech-tag {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 0.18rem 0.55rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  color: var(--gi-navy);
+  background: var(--gi-blue-soft);
+  border: 0;
+  border-radius: 6px;
+}
+.gi-page .doc-container .tag-green {
+  color: #0d5a02;
+  background: #e4f3de;
+}
+.gi-page .doc-container .tag-orange {
+  color: #6b4b00;
+  background: #fbf0d2;
+}
+
+/* ==========================================================================
+   MÉDIAS — images dans les cartes : zone à proportions fixes, jamais déformées
+   Logos et documents : « contain » sur fond clair ; photographies et captures : « cover ».
+   ========================================================================== */
+.gi-page .doc-container :is(.project-image, .lab-card > img, .certification-logo, .homelab-feature-image, .card-image-wrapper, .sem-card-image) img,
+.gi-page .doc-container :is(.lab-card > img, .certification-logo) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gi-page .doc-container img[src*="project-glisolo"],
+.gi-page .doc-container img[src*="project-sigadp"],
+.gi-page .doc-container img[src*="project-campus"],
+.gi-page .doc-container img[src*="it-garden.png"],
+.gi-page .doc-container img[src*="virtualbox"],
+.gi-page .doc-container img[src*="ubuntu.jpg"],
+.gi-page .doc-container img[src*="cisco.jpg"],
+.gi-page .doc-container img[src*="diploma"],
+.gi-page .doc-container img[src*="lpi"],
+.gi-page .doc-container img[src*="ccna.jpg"],
+.gi-page .doc-container img[src*="securityplus"] {
+  object-fit: contain;
+  padding: 0.75rem;
+  background: #fff;
+}
+
+/* ==========================================================================
+   BANDEAUX D'OUVERTURE — le marine reste la couleur structurelle ; chaque espace ajoute son motif
+   (--hero-art, défini dans spaces/<espace>.css) sur le fond plein-largeur déjà posé par doc.css.
+   ========================================================================== */
+.gi-page .doc-container > :is(.hero-split, .notes-hero, .documentation-hero, .shadowops-intro)::before {
+  background:
+    var(--hero-art, none),
+    radial-gradient(60rem 28rem at 85% 10%, rgba(3, 104, 205, 0.4), transparent 62%),
+    var(--color-brand-navy);
+}
+.gi-page .doc-container :is(.hero-tag, .documentation-kicker, .genese-kicker) {
+  letter-spacing: 0.1em;
+}
+
+/* ==========================================================================
+   TABLEAUX — défilement horizontal contenu, en-têtes lisibles
+   ========================================================================== */
+.gi-page .doc-container :is(.table-responsive, .documentation-table-wrapper) {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--gi-line);
+  border-radius: var(--gi-radius);
+  background: #fff;
+}
+.gi-page .doc-container :is(.doc-table, .documentation-table) {
+  border-collapse: collapse;
+  min-width: 36rem;
+}
+.gi-page .doc-container :is(.doc-table, .documentation-table) thead th {
+  position: sticky;
+  top: 0;
+  background: #eef3f8;
+  color: var(--gi-navy);
+}
+
+/* ==========================================================================
+   PROGRESSION (doc-enhance.js / labs.js) — bleu interactif, comme la page Notes
+   ========================================================================== */
+.gi-page ~ .doc-progress,
+.doc-progress,
+#reading-progress {
+  background: var(--color-brand-blue-light, #0368cd);
+}
+
+/* ==========================================================================
+   SOMMAIRE FLOTTANT (reading-tools.js)
+   ========================================================================== */
+.gi-outline {
+  position: fixed;
+  left: 16px;
+  bottom: 22px;
+  z-index: 900;
+  font-family: inherit;
+}
+.gi-outline__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.25rem;
+  padding: 0 0.8rem;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--color-brand-navy, #012448);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  box-shadow: 0 8px 22px -10px rgba(1, 36, 72, 0.6);
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+.gi-outline__btn:hover {
+  background: var(--color-brand-blue-light, #0368cd);
+}
+.gi-outline__btn:focus-visible,
+.gi-outline__panel a:focus-visible {
+  outline: 2px solid #5b9de5;
+  outline-offset: 2px;
+}
+.gi-outline__pct {
+  padding-left: 0.45rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: #c9dcf2;
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
+}
+.gi-outline__panel {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 0.5rem);
+  width: min(21rem, calc(100vw - 32px));
+  max-height: min(60vh, 26rem);
+  overflow: auto;
+  padding: 0.75rem;
+  background: #fff;
+  border: 1px solid #dce4ec;
+  border-radius: 12px;
+  box-shadow: 0 24px 48px -20px rgba(1, 36, 72, 0.45);
+}
+.gi-outline__panel[hidden] {
+  display: none;
+}
+.gi-outline__meta {
+  margin: 0 0 0.4rem;
+  padding: 0 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #526173;
+}
+.gi-outline__panel ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: gi-o;
+}
+.gi-outline__panel li {
+  counter-increment: gi-o;
+}
+.gi-outline__panel a {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.55rem 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: #26384a;
+  text-decoration: none;
+  border-radius: 8px;
+}
+.gi-outline__panel a::before {
+  content: counter(gi-o, decimal-leading-zero);
+  flex: none;
+  width: 1.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #0368cd;
+  font-variant-numeric: tabular-nums;
+}
+.gi-outline__panel a:hover,
+.gi-outline__panel a[aria-current] {
+  background: #eaf3fc;
+  color: #012448;
+}
+.gi-outline__panel a[aria-current] {
+  font-weight: 700;
+}
+@media (max-width: 40rem) {
+  .gi-outline {
+    bottom: 16px;
+  }
+}
+
+/* ==========================================================================
+   VISIONNEUSE D'IMAGES (reading-tools.js)
+   ========================================================================== */
+.gi-page .doc-container img.gi-zoomable {
+  cursor: zoom-in;
+}
+.gi-lightbox {
+  width: min(96vw, 72rem);
+  max-width: none;
+  max-height: 94vh;
+  padding: 0.75rem;
+  color: #fff;
+  background: #00172f;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+}
+.gi-lightbox::backdrop {
+  background: rgba(0, 16, 36, 0.82);
+}
+.gi-lightbox__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 0.25rem 0.5rem;
+  font-size: 0.8125rem;
+  color: #c9dcf2;
+}
+.gi-lightbox__fig {
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.gi-lightbox__fig img {
+  width: 100%;
+  max-height: 72vh;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 8px;
+}
+.gi-lightbox figcaption {
+  font-size: 0.875rem;
+  color: #dbe7f5;
+}
+.gi-lightbox__nav {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  padding-top: 0.6rem;
+}
+.gi-lightbox__nav[hidden] {
+  display: none;
+}
+.gi-lightbox .gi-iconbtn {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+.gi-lightbox .gi-iconbtn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gi-lightbox[open] {
+    animation: gi-zoom-in 0.22s var(--gi-ease, ease-out);
+  }
+}
+@keyframes gi-zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+/* Synthèse (créée par reading-tools.js) */
+.gi-status {
+  max-width: 50rem;
+  margin: 0 auto 1.5rem;
+  display: grid;
+  gap: 0.6rem;
+}
+.gi-status__bar {
+  display: flex;
+  height: 0.55rem;
+  overflow: hidden;
+  background: var(--gi-line, #dce4ec);
+  border-radius: 999px;
+}
+.gi-status__bar span {
+  flex: var(--n) 1 0;
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gi-js .gi-status__bar span {
+    animation: gi-grow 0.9s var(--gi-ease, ease-out) both;
+  }
+}
+@keyframes gi-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+.gi-status__bar .is-done {
+  background: #1c8d06;
+}
+.gi-status__bar .is-doing {
+  background: #dba10f;
+}
+.gi-status__bar .is-next {
+  background: #b8c5d4;
+}
+.gi-status ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #26384a;
+}
+.gi-status li::before {
+  content: "";
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+/* ==========================================================================
+   COMPOSANTS V3 DANS LES PAGES HÉRITÉES — doc.css stylise tout <button> de .doc-container ;
+   on réaffirme ici les variantes du système (chips, boutons icône, secondaire, discret).
+   ========================================================================== */
+.gi-page .doc-container .gi-chip {
+  min-height: 2rem;
+  padding: 0 0.8rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--gi-ink);
+  background: #fff;
+  border: 1px solid var(--gi-line);
+  border-radius: 999px;
+}
+.gi-page .doc-container .gi-chip:hover {
+  color: var(--gi-blue-deep);
+  background: #fff;
+  border-color: var(--gi-blue);
+}
+.gi-page .doc-container .gi-chip[aria-pressed="true"] {
+  color: #fff;
+  background: var(--gi-navy);
+  border-color: var(--gi-navy);
+}
+.gi-page .doc-container .gi-iconbtn {
+  width: 2.25rem;
+  height: 2.25rem;
+  min-height: 0;
+  padding: 0;
+  color: var(--gi-navy);
+  background: #fff;
+  border: 1px solid var(--gi-line);
+  border-radius: 8px;
+}
+.gi-page .doc-container .gi-iconbtn:hover {
+  color: var(--gi-blue-deep);
+  background: var(--gi-blue-soft);
+  border-color: var(--gi-blue);
+}
+.gi-page .doc-container .gi-btn--secondary {
+  color: var(--gi-navy);
+  background: #fff;
+  border: 1px solid var(--gi-line);
+}
+.gi-page .doc-container .gi-btn--secondary:hover {
+  color: var(--gi-blue-deep);
+  background: var(--gi-blue-soft);
+  border-color: var(--gi-blue);
+}
+.gi-page .doc-container .gi-btn--ghost {
+  color: var(--color-text-link, #0b5cad);
+  background: transparent;
+  border-color: transparent;
+}
+.gi-page .doc-container .gi-btn--ghost:hover {
+  color: var(--gi-blue-deep);
+  background: var(--gi-blue-soft);
+}
+.gi-page .doc-container a.gi-btn--primary {
+  color: #fff;
+}
+@media (pointer: coarse) {
+  .gi-page .doc-container .gi-chip {
+    min-height: 2.5rem;
+  }
+  .gi-page .doc-container .gi-iconbtn {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}

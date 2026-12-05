@@ -1,0 +1,5 @@
+/* Publications — numéros d'axes lisibles (contraste) ; le reste de la composition vient de doc.css + pages.css. */
+.gi-page[data-doc="publication"] .stage-axis-number,
+.gi-page[data-doc="publication"] .stage-workspace-number {
+  color: #5f7083;
+}

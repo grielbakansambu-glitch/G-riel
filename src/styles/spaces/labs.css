@@ -1,0 +1,81 @@
+/* Labs (index et catégories) — tuiles de pratique : média cadré, difficulté lisible, liste numérotée des manipulations. */
+.gi-page[data-doc="labs"] .doc-container .lab-grid.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: 1.1rem;
+}
+.gi-page[data-doc="labs"] .lab-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid var(--gi-line);
+  border-radius: var(--gi-radius);
+  box-shadow: var(--gi-shadow);
+  transition: box-shadow 0.3s var(--gi-ease), transform 0.3s var(--gi-ease), border-color 0.3s ease;
+}
+.gi-page[data-doc="labs"] .lab-card > img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-bottom: 1px solid var(--gi-line);
+  transition: transform 0.7s var(--gi-ease);
+}
+.gi-page[data-doc="labs"] .lab-card > :not(img) {
+  margin: 0;
+  padding-inline: 1.1rem;
+}
+.gi-page[data-doc="labs"] .lab-card > :is(h2, h3) {
+  padding-top: 0.9rem;
+  font-size: 1.05rem;
+}
+.gi-page[data-doc="labs"] .lab-card > p {
+  padding-top: 0.25rem;
+  padding-bottom: 1.05rem;
+  font-size: 0.9rem;
+  color: var(--gi-ink-soft);
+}
+@media (hover: hover) {
+  .gi-page[data-doc="labs"] .lab-card:hover {
+    transform: translateY(-3px);
+    border-color: #c5d3e2;
+    box-shadow: var(--gi-shadow-hover);
+  }
+  .gi-page[data-doc="labs"] .lab-card:hover > img {
+    transform: scale(1.03);
+  }
+}
+.gi-page[data-doc="labs"] .lab-card:focus-visible {
+  outline: 2px solid var(--gi-blue);
+  outline-offset: 2px;
+}
+.gi-page[data-doc="labs"] .lab-list {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.gi-page[data-doc="labs"] .lab-list-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 3.25rem;
+  padding: 0.7rem 1rem;
+  background: #fff;
+  border: 1px solid var(--gi-line);
+  border-radius: var(--gi-radius-sm);
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s var(--gi-ease);
+}
+.gi-page[data-doc="labs"] .lab-list-item:hover {
+  border-color: var(--gi-blue);
+  background: #f8fbff;
+  transform: translateX(3px);
+}
+.gi-page[data-doc="labs"] .lab-number {
+  font-weight: 800;
+  color: var(--gi-blue);
+}

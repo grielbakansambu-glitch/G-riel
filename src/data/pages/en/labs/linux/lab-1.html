@@ -1,0 +1,174 @@
+<div id="reading-progress"></div>
+
+    <div class="lab-layout">
+        <div class="lab-container">
+
+            <header class="lab-header">
+                <div class="lab-meta-badges">
+                    <span class="badge badge-blue">
+                        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>
+                        System Administration / Linux
+                    </span>
+                    <span class="badge badge-difficulty">
+                        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                        Foundational
+                    </span>
+                    <span class="badge badge-blue">
+                        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                        30 minutes
+                    </span>
+                </div>
+                <h1>Managing Users, Groups and Access Rights</h1>
+                <p>Master the foundations of Linux security by carefully configuring user permissions and privileges.</p>
+
+                <div class="lab-action-bar">
+                    <button class="action-btn" onclick="openModal()">
+                        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                        Leave a comment
+                    </button>
+                </div>
+            </header>
+
+            <div class="prereq-box">
+                <h2>
+                    <svg class="icon-svg" style="color: var(--color-brand-blue);" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                    Before you start (Prerequisites)
+                </h2>
+                <ul>
+                    <li>Working Linux system (Debian / Ubuntu / Arch)</li>
+                    <li>Access to a terminal with administrator privileges (root or sudo)</li>
+                    <li>Understanding of the hierarchical structure of the Linux file system</li>
+                </ul>
+            </div>
+
+            <div class="result-box">
+                <h3>
+                    <svg class="icon-svg" style="color: var(--color-brand-blue);" viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>
+                    What you will learn
+                </h3>
+                <ul>
+                    <li>Create and manage user accounts and groups</li>
+                    <li>Manipulate read, write and execute permissions (chmod / chown)</li>
+                    <li>Understand Linux's multi-level security model</li>
+                    <li>Configure basic administrative privileges</li>
+                </ul>
+            </div>
+
+            <section id="introduction">
+                <h2>1. Introduction to the Linux Security Model</h2>
+                <p>On Linux, everything is a file and every process belongs to a user and a group. Rigorous system administration relies on the principle of least privilege: each user should have only the access strictly necessary to carry out their tasks.</p>
+            </section>
+
+            <section id="script">
+                <h2>2. System Administration Commands</h2>
+                <p>Run and analyse the script below to automate the creation of a secure user environment and the assignment of rights.</p>
+
+                <div class="code-wrapper">
+                    <div class="code-header">
+                        <span>bash / sysadmin-users.sh</span>
+                        <button class="copy-btn">
+                            <svg class="icon-svg" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                            Copy
+                        </button>
+                    </div>
+                    <pre><code>#!/bin/bash
+# Script d'administration : Création d'un groupe et d'un utilisateur sécurisé
+
+GROUP_NAME="equipe_infra"
+USER_NAME="sys_operator"
+TARGET_DIR="/var/shared_infra"
+
+echo "[*] Création du groupe technique..."
+groupadd "$GROUP_NAME"
+
+echo "[*] Création de l'utilisateur et assignation au groupe..."
+useradd -m -s /bin/bash -g "$GROUP_NAME" "$USER_NAME"
+
+echo "[*] Configuration du répertoire partagé..."
+mkdir -p "$TARGET_DIR"
+chown root:"$GROUP_NAME" "$TARGET_DIR"
+chmod 770 "$TARGET_DIR"
+
+echo "[+] Configuration terminée avec succès pour l'utilisateur $USER_NAME."</code></pre>
+                </div>
+            </section>
+
+            <div class="takeaway-box">
+                <h3>
+                    <svg class="icon-svg" style="color: #10b981;" viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7zm2.85 11.1l-.85.6V16h-4v-2.3l-.85-.6A4.997 4.997 0 017 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.63-.8 3.16-2.15 4.1z"/></svg>
+                    Key takeaways
+                </h3>
+                <ul>
+                    <li>The command <code>chown</code> changes the owner and group of a file or folder.</li>
+                    <li>An octal permission of <code>770</code> grants all rights to the owner and the group, and blocks all access for others.</li>
+                    <li>Using dedicated groups greatly simplifies the collaborative management of resources on a server.</li>
+                </ul>
+            </div>
+
+            <section id="defi">
+                <h2>3. Take action</h2>
+                <div class="challenge-box">
+                    <h3>
+                        <svg class="icon-svg" style="color: #f59e0b;" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                        Practical Challenge
+                    </h3>
+                    <p>As a system administrator, carry out the following operations on your machine:</p>
+                    <ul>
+                        <li>Create a second user named <code>auditeur</code> without giving them direct access to the infrastructure team's folder.</li>
+                        <li>Change the permissions in octal mode so that<code>auditeur</code> has read-only access to the shared folder.</li>
+                        <li>Check the tree of UIDs and GIDs in the appropriate system files (<code>/etc/passwd</code> and <code>/etc/group</code>).</li>
+                    </ul>
+                </div>
+            </section>
+
+            <div class="lab-history">
+                <h3>Version history</h3>
+                <ul>
+                    <li><strong>v1.0 (29 July 2026):</strong> Initial publication of the Linux system administration laboratory.</li>
+                </ul>
+            </div>
+
+            <nav class="lab-footer-nav">
+                <a href="#" class="action-btn">Previous lab</a>
+                <a href="/en/labs" class="action-btn">All laboratories</a>
+                <a href="#" class="action-btn">Next lab</a>
+            </nav>
+
+            <div style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border-default); text-align: center; font-size: 0.85rem; color: var(--color-text-secondary);">
+                <p>This laboratory is part of the <strong>G-RIEL IT Garden</strong></p>
+                <p>Educational document designed by <strong>Gabriel Bakansambu</strong></p>
+                <p style="margin-top: 0.5rem; font-style: italic;">Last updated: 29 July 2026</p>
+            </div>
+
+        </div>
+
+        <aside class="lab-sidebar">
+            <h3>Contents</h3>
+            <ul>
+                <li><a href="#introduction" class="active">1. Introduction</a></li>
+                <li><a href="#script">2. Commands</a></li>
+                <li><a href="#defi">3. Challenge</a></li>
+            </ul>
+        </aside>
+    </div>
+
+    <div id="feedbackModal" class="modal">
+        <div class="modal-content">
+            <h3>Give feedback on this laboratory</h3>
+            <form onsubmit="submitFeedback(event)">
+                <input type="text" placeholder="Your name (optional)">
+                <input type="email" placeholder="Your email (optional)">
+                <select>
+                    <option value="erreur">Report an error</option>
+                    <option value="suggestion">Make a suggestion</option>
+                    <option value="question">Ask a question</option>
+                    <option value="compliment">Compliment / Congratulations</option>
+                </select>
+                <textarea rows="4" placeholder="Your message..." required></textarea>
+                <div class="modal-actions">
+                    <button type="button" class="action-btn" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="action-btn" style="background-color: var(--color-brand-blue); color: #fff;">Send</button>
+                </div>
+            </form>
+        </div>
+    </div>

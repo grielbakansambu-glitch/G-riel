@@ -1,10 +1,4 @@
 ---
-// Page migrée depuis la V1 : notes.html
-import DocLayout from "../../layouts/DocLayout.astro";
-import content from "../../data/pages/fr/notes.html?raw";
+import NotesPage from "../../components/NotesPage.astro";
 ---
-
-<DocLayout title={"Notes — G-RIEL IT Garden"} description={"Notes — G-RIEL IT Garden, Digital Garden de Gabriel Bakansambu."} lang="fr">
-  <Fragment set:html={content} />
-  <script>import "../../scripts/notes.js";</script>
-</DocLayout>
+<NotesPage lang="fr" />

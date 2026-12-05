@@ -1,0 +1,33 @@
+---
+/*
+ * Image responsive : dérivés WebP (public/assets/images/opt/, générés par scripts/optimize-images.mjs) quand ils existent,
+ * original en repli. width/height = dimensions intrinsèques de l'original (réserve l'espace : pas de CLS).
+ * Le recadrage visuel est décidé par la zone .gi-media (--fit / --pos), pas par l'image.
+ */
+import { existsSync } from "node:fs";
+interface Props {
+  src: string; // ex. /assets/images/s1-lab.png
+  alt: string;
+  width: number;
+  height: number;
+  sizes: string;
+  eager?: boolean;
+  zoom?: boolean;
+}
+const { src, alt, width, height, sizes, eager = false, zoom = true } = Astro.props;
+const base = src.replace(/^\/assets\/images\//, "").replace(/\.[a-z]+$/i, "");
+const widths = [480, 960].filter((w) => existsSync(`public/assets/images/opt/${base}-${w}.webp`));
+const srcset = widths.map((w) => `/assets/images/opt/${base}-${w}.webp ${w}w`).join(", ");
+---
+<picture>
+  {srcset && <source type="image/webp" srcset={srcset} sizes={sizes} />}
+  <img
+    src={src}
+    alt={alt}
+    width={width}
+    height={height}
+    loading={eager ? "eager" : "lazy"}
+    decoding="async"
+    data-zoom={zoom ? "" : undefined}
+  />
+</picture>

@@ -3,7 +3,7 @@
     aria-labelledby="documentation-title"
   >
     <div class="documentation-hero-logo">
-      <img
+      <img loading="eager" fetchpriority="high" decoding="async" srcset="/assets/images/opt/logo-480.webp 480w, /assets/images/opt/logo-960.webp 960w" sizes="(min-width: 60rem) 45vw, 92vw" width="1254" height="1254"
         src="/assets/images/logo.png"
         alt="Logo G-RIEL"
         class="documentation-logo"
@@ -24,7 +24,7 @@
     </div>
 
     <figure class="documentation-hero-image">
-      <img
+      <img decoding="async" srcset="/assets/images/opt/banner-doc-480.webp 480w, /assets/images/opt/banner-doc-960.webp 960w" sizes="(min-width: 60rem) 45vw, 92vw" width="5265" height="6077"
         src="/assets/images/banner-doc.jpg"
         alt="Illustration de la documentation technique de G-RIEL IT Garden"
         loading="eager"
@@ -142,93 +142,18 @@
       role="img"
       aria-label="Diagramme de l’architecture technique de G-RIEL IT Garden"
     >
-      <pre class="mermaid">
-flowchart TD
-
-subgraph group_presentation["Présentation du site"]
-  node_landing["Entrée du jardin&lt;br/&gt;index.html"]
-  node_site_pages["Pages du jardin&lt;br/&gt;pages HTML"]
-  node_navigation["Navigation et recherche&lt;br/&gt;navigation.js"]
-  node_welcome["Écran d'accueil&lt;br/&gt;welcome-smoke.js"]
-end
-
-subgraph group_knowledge["Jardin de connaissances"]
-  node_notes["Collection de notes&lt;br/&gt;notes.html"]
-  node_projects["Collection de projets&lt;br/&gt;projects.html"]
-  node_resource_library["Ressources PDF&lt;br/&gt;assets/PDF/"]
-end
-
-subgraph group_map["Cartographie"]
-  node_map["Carte du Garden&lt;br/&gt;map.html"]
-  node_site_map[("Index structurel&lt;br/&gt;site-map.json")]
-end
-
-subgraph group_labs["Laboratoires techniques"]
-  node_lab_catalog["Catalogue des laboratoires&lt;br/&gt;labs.html"]
-  node_lab_guides["Guides des laboratoires&lt;br/&gt;labs/*"]
-  node_lab_runtime["Interactions des laboratoires&lt;br/&gt;labs.js"]
-  node_supabase_db[("Supabase&lt;br/&gt;laboratories / feedback_types / lab_feedbacks")]
-end
-
-subgraph group_runtime["Services d'exécution"]
-  node_assistant["Assistant G-RIEL&lt;br/&gt;griel-assistant.js"]
-  node_garden_memory["Contexte du Garden&lt;br/&gt;griel-memory.json"]
-  node_assistant_backend["Backend Assistant&lt;br/&gt;Cloudflare Worker"]
-  node_pwa_registration["Enregistrement PWA&lt;br/&gt;pwa-register.js"]
-  node_service_worker["Service Worker&lt;br/&gt;sw.js"]
-  node_browser_cache[("Cache du navigateur")]
-end
-
-node_visitor(("Visiteur"))
-
-node_visitor -->|"ouvre"| node_landing
-node_landing -->|"affiche"| node_welcome
-
-node_visitor -->|"consulte"| node_site_pages
-node_visitor -->|"recherche / ouvre le menu"| node_navigation
-node_navigation -->|"filtre les éléments présents"| node_site_pages
-
-node_visitor -->|"lit"| node_notes
-node_visitor -->|"explore"| node_projects
-node_visitor -->|"télécharge"| node_resource_library
-
-node_visitor -->|"explore"| node_map
-node_map -->|"lit"| node_site_map
-
-node_visitor -->|"ouvre"| node_lab_catalog
-node_lab_catalog -->|"oriente vers"| node_lab_guides
-node_lab_guides -->|"initialise"| node_lab_runtime
-node_lab_runtime -->|"crée / retrouve le laboratoire"| node_supabase_db
-node_lab_runtime -->|"enregistre le feedback"| node_supabase_db
-
-node_visitor -->|"interroge"| node_assistant
-node_assistant -->|"charge"| node_garden_memory
-node_assistant -->|"charge"| node_site_map
-node_assistant -.->|"envoie message + contexte"| node_assistant_backend
-node_assistant_backend -.->|"retourne la réponse IA"| node_assistant
-
-node_pwa_registration -.->|"enregistre"| node_service_worker
-node_service_worker -->|"met en cache"| node_browser_cache
-node_service_worker -->|"lit le cache"| node_browser_cache
-
-classDef toneBlue fill:#dbeafe,stroke:#2563eb,stroke-width:1.5px,color:#172554
-classDef toneAmber fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f
-classDef toneMint fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d
-classDef toneRose fill:#ffe4e6,stroke:#e11d48,stroke-width:1.5px,color:#881337
-classDef toneIndigo fill:#e0e7ff,stroke:#4f46e5,stroke-width:1.5px,color:#312e81
-classDef toneTeal fill:#ccfbf1,stroke:#0f766e,stroke-width:1.5px,color:#134e4a
-
-class node_landing,node_site_pages,node_navigation,node_welcome toneBlue
-class node_notes,node_projects,node_resource_library toneAmber
-class node_map,node_site_map toneTeal
-class node_lab_catalog,node_lab_guides,node_lab_runtime,node_supabase_db toneMint
-class node_assistant,node_garden_memory,node_assistant_backend,node_pwa_registration,node_service_worker,node_browser_cache toneRose
-class node_visitor toneIndigo
-      </pre>
+      <img
+        src="/assets/diagrams/architecture.fr.svg"
+        width="3103" height="961"
+        alt="Diagramme de l’architecture technique de G-RIEL IT Garden : le visiteur, les pages, les laboratoires, la carte, l’assistant et la PWA"
+        class="documentation-diagram-img"
+        data-lightbox
+        loading="lazy" decoding="async"
+      >
     </div>
 
     <figure class="documentation-figure">
-      <img
+      <img decoding="async" srcset="/assets/images/opt/documentation-architecture-480.webp 480w, /assets/images/opt/documentation-architecture-960.webp 960w" sizes="(min-width: 60rem) 45vw, 92vw" width="8843" height="3618"
         src="/assets/images/documentation-architecture.png"
         alt="Architecture générale de G-RIEL IT Garden"
         loading="lazy"
@@ -325,7 +250,7 @@ class node_visitor toneIndigo
     </p>
 
     <figure class="documentation-figure">
-      <img
+      <img decoding="async" srcset="/assets/images/opt/documentation-map-480.webp 480w, /assets/images/opt/documentation-map-960.webp 960w" sizes="(min-width: 60rem) 45vw, 92vw" width="1916" height="1079"
         src="/assets/images/documentation-map.png"
         alt="Cartographie interactive du Garden affichée dans map.html"
         loading="lazy"
@@ -517,7 +442,7 @@ class node_visitor toneIndigo
     </p>
 
     <figure class="documentation-figure">
-      <img
+      <img decoding="async" srcset="/assets/images/opt/documentation-supabase-480.webp 480w, /assets/images/opt/documentation-supabase-960.webp 960w" sizes="(min-width: 60rem) 45vw, 92vw" width="1416" height="751"
         src="/assets/images/documentation-supabase.png"
         alt="Table Supabase contenant les feedbacks des laboratoires"
         loading="lazy"
@@ -609,7 +534,7 @@ class node_visitor toneIndigo
     </div>
 
     <figure class="documentation-figure">
-      <img
+      <img decoding="async" srcset="/assets/images/opt/documentation-assistant-480.webp 480w, /assets/images/opt/documentation-assistant-960.webp 960w" sizes="(min-width: 60rem) 45vw, 92vw" width="1919" height="1035"
         src="/assets/images/documentation-assistant.png"
         alt="Interface de G-RIEL Assistant intégrée au Garden"
         loading="lazy"
@@ -716,7 +641,7 @@ class node_visitor toneIndigo
     </div>
 
     <figure class="documentation-figure">
-      <img
+      <img decoding="async" srcset="/assets/images/opt/documentation-pwa-480.webp 480w, /assets/images/opt/documentation-pwa-960.webp 960w" sizes="(min-width: 60rem) 45vw, 92vw" width="1915" height="1076"
         src="/assets/images/documentation-pwa.png"
         alt="Vérification du Service Worker et des ressources mises en cache"
         loading="lazy"

@@ -1,9 +1,9 @@
 ---
-// Version anglaise en attente de traduction validée (aucune traduction improvisée).
+// Version anglaise de la page V1 : labs/TFC/presetation.html (contenu : src/data/pages/en, généré par scripts/i18n-extract.py)
 import DocLayout from "../../../layouts/DocLayout.astro";
-import TranslationPending from "../../../components/TranslationPending.astro";
+import content from "../../../data/pages/en/publications/projet-tfc.html?raw";
 ---
 
-<DocLayout title="Translation pending — G-RIEL IT Garden" description="This page is currently available in French only." lang="en" noindex>
-  <TranslationPending frHref="/fr/publications/projet-tfc/" frTitle={"TFC"} />
+<DocLayout title={"TFC — G-RIEL IT Garden"} description={"Laboratories arising from the construction of the TFC: analysis, modelling, design, development, testing and experimentation."} lang="en">
+  <Fragment set:html={content} />
 </DocLayout>

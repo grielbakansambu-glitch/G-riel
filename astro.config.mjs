@@ -2,7 +2,7 @@
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  site: "https://griel-it-garden.pages.dev",
+  site: "https://g-riel.pages.dev",
   i18n: {
     locales: ["fr", "en"],
     defaultLocale: "fr",
