@@ -1,0 +1,628 @@
+
+
+---
+interface Props {
+  orcidId: string;
+  orcidUrl: string;
+  scholarSubtitle?: string;
+  scholarUrl: string;
+  footerUrl?: string;
+}
+
+const {
+  orcidId,
+  orcidUrl,
+  scholarSubtitle,
+  scholarUrl,
+  footerUrl,
+} = Astro.props;
+
+const locale = Astro.currentLocale ?? "fr";
+const isEnglish = locale === "en";
+
+const resolvedScholarSubtitle =
+  scholarSubtitle ??
+  (isEnglish ? "Academic profile" : "Profil académique");
+
+const resolvedFooterUrl = footerUrl ?? `/${locale}/about`;
+---
+
+<details class="academic-card">
+  <summary class="academic-trigger">
+    <header class="academic-header">
+      <div class="header-symbol" aria-hidden="true">
+        <svg viewBox="0 0 120 100" fill="none">
+          <path d="M8 34 60 10 112 34 60 58 8 34Z" fill="currentColor"/>
+          <path d="M25 44v22c18 18 52 18 70 0V44L60 60 25 44Z" fill="currentColor"/>
+          <path d="M110 35v29" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="110" cy="69" r="5" fill="currentColor"/>
+        </svg>
+      </div>
+
+      <div class="header-copy">
+        <span class="eyebrow">
+          {isEnglish ? "MY ACADEMIC SPACE" : "MON ESPACE ACADÉMIQUE"}
+        </span>
+        <h2>{isEnglish ? "Learn and share" : "Apprendre et partager"}</h2>
+        <p>
+          {
+            isEnglish
+              ? "Explore my academic journey and activities."
+              : "Retrouver mes traces et mes activités académiques."
+          }
+        </p>
+      </div>
+
+      <div class="header-decoration" aria-hidden="true">
+        <svg viewBox="0 0 120 140" fill="none">
+          <path d="M18 118C45 82 67 48 104 12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          <path d="M43 82C18 80 8 63 8 44c21 1 38 12 35 38Z" fill="currentColor" opacity=".55"/>
+          <path d="M58 62C56 35 72 17 96 8c3 24-10 45-38 54Z" fill="currentColor" opacity=".7"/>
+          <path d="M75 43c9 19 24 25 42 22-7-19-22-29-42-22Z" fill="currentColor" opacity=".45"/>
+          <path d="M28 105c-4-19-18-29-34-30 1 19 13 31 34 30Z" fill="currentColor" opacity=".4"/>
+        </svg>
+      </div>
+
+      <span class="toggle-indicator" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </header>
+  </summary>
+
+  <div class="academic-content">
+    <div class="academic-platforms">
+      <a
+        class="platform platform-orcid"
+        href={orcidUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={
+          isEnglish
+            ? `View ORCID profile ${orcidId}`
+            : `Consulter le profil ORCID ${orcidId}`
+        }
+      >
+        <div class="platform-logo orcid-logo" aria-hidden="true">
+          <span>iD</span>
+        </div>
+
+        <div class="platform-content">
+          <span class="platform-name">ORCID</span>
+          <span class="platform-detail">{orcidId}</span>
+          <span class="platform-status">
+            <span class="status-dot"></span>
+            {isEnglish ? "Profile available" : "Profil disponible"}
+          </span>
+        </div>
+
+        <span class="external-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M13 5h6v6M19 5 10 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </a>
+
+      <a
+        class="platform platform-scholar"
+        href={scholarUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={
+          isEnglish
+            ? "Access Google Scholar"
+            : "Accéder à Google Scholar"
+        }
+      >
+        <div class="platform-logo scholar-logo" aria-hidden="true">
+          <svg viewBox="0 0 100 90" fill="none">
+            <path d="M5 28 50 5 95 28 50 52 5 28Z" fill="currentColor"/>
+            <path d="M25 40v22c14 15 36 15 50 0V40L50 53 25 40Z" fill="currentColor" opacity=".82"/>
+            <path d="M82 35v27" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="82" cy="66" r="5" fill="currentColor"/>
+          </svg>
+        </div>
+
+        <div class="platform-content">
+          <span class="platform-name">Google Scholar</span>
+          <span class="platform-detail">{resolvedScholarSubtitle}</span>
+          <span class="scholar-status">
+            <span class="status-dot"></span>
+            {isEnglish ? "Academic space" : "Espace académique"}
+          </span>
+        </div>
+
+        <span class="external-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M13 5h6v6M19 5 10 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+
+    <a class="academic-footer" href={resolvedFooterUrl}>
+      <span class="footer-book" aria-hidden="true">
+        <svg viewBox="0 0 64 48" fill="none">
+          <path d="M32 12C24 2 12 3 3 5v32c12-3 22-2 29 7V12Z" fill="currentColor"/>
+          <path d="M32 12C40 2 52 3 61 5v32c-12-3-22-2-29 7V12Z" fill="currentColor" opacity=".8"/>
+          <path d="M32 12v32" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </span>
+
+      <span class="footer-motto">
+        {isEnglish
+          ? "Learn. Document. Share."
+          : "Apprendre. Documenter. Partager."}
+      </span>
+
+      <span class="footer-arrow" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M5 19 19 5M7 5h12v12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </a>
+  </div>
+</details>
+
+
+<style>
+  .academic-card {
+    --navy: #012448;
+    --blue: #0368cd;
+    --blue-soft: #eaf3fc;
+    --text: #26384a;
+    --muted: #64748b;
+    --line: #dce4ec;
+
+    width: 100%;
+    max-width: 1000px;
+    margin-inline: auto;
+    overflow: hidden;
+    color: var(--text);
+    background: #fff;
+    border: 1px solid #e5edf6;
+    border-radius: 24px;
+    box-shadow: 0 16px 42px rgb(1 36 72 / 10%);
+    font-family: inherit;
+  }
+
+  .academic-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    min-height: 190px;
+    padding: 38px 42px;
+    overflow: hidden;
+    background: linear-gradient(115deg, #f3f7fd 0%, #fff 65%, #eaf3fc 100%);
+  }
+
+  .header-symbol {
+    display: grid;
+    flex: 0 0 112px;
+    place-items: center;
+    width: 112px;
+    height: 112px;
+    color: var(--navy);
+    border-right: 2px solid #c8d8ed;
+    padding-right: 20px;
+  }
+
+  .header-symbol svg {
+    width: 100%;
+    max-width: 90px;
+  }
+
+  .header-copy {
+    position: relative;
+    z-index: 1;
+  }
+
+  .eyebrow {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--blue);
+    font-size: .7rem;
+    font-weight: 750;
+    letter-spacing: .16em;
+  }
+
+  .header-copy h2 {
+    margin: 0;
+    color: var(--navy);
+    font-size: clamp(1.65rem, 3.5vw, 2.5rem);
+    font-weight: 750;
+    letter-spacing: -.045em;
+    line-height: 1.15;
+  }
+
+  .header-copy p {
+    margin: 12px 0 0;
+    color: #52627b;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .header-decoration {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 120px;
+    color: #8eb5e4;
+    opacity: .45;
+    pointer-events: none;
+  }
+
+  .academic-platforms {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 34px 38px;
+  }
+
+  .platform {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    min-width: 0;
+    padding: 12px 28px 12px 12px;
+    color: inherit;
+    text-decoration: none;
+    border-radius: 16px;
+    transition: background .2s ease, transform .2s ease;
+  }
+
+  .platform + .platform {
+    padding-left: 34px;
+    border-left: 1px solid var(--line);
+    border-radius: 0 16px 16px 0;
+  }
+
+  .platform:hover {
+    background: #f7faff;
+    transform: translateY(-2px);
+  }
+
+  .platform:focus-visible,
+  .academic-footer:focus-visible {
+    outline: 3px solid #5b9de5;
+    outline-offset: 4px;
+  }
+
+  .platform-logo {
+    display: grid;
+    flex: 0 0 94px;
+    place-items: center;
+    width: 94px;
+    height: 94px;
+  }
+
+  .orcid-logo {
+    color: #fff;
+    background: #a6ce39;
+    border-radius: 50%;
+  }
+
+  .orcid-logo span {
+    font-family: Arial, sans-serif;
+    font-size: 3.5rem;
+    font-weight: 400;
+    letter-spacing: -.1em;
+    transform: translateX(-3px);
+  }
+
+  .scholar-logo {
+    color: #4285e8;
+  }
+
+  .scholar-logo svg {
+    width: 100%;
+  }
+
+  .platform-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    gap: 5px;
+  }
+
+  .platform-name {
+    color: var(--navy);
+    font-size: clamp(1.25rem, 2.5vw, 1.8rem);
+    font-weight: 750;
+    letter-spacing: -.035em;
+  }
+
+  .platform-detail {
+    color: #52627b;
+    font-size: .98rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .platform-status,
+  .scholar-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 5px;
+    padding: 7px 12px;
+    color: #168044;
+    background: #e4f7e9;
+    border-radius: 999px;
+    font-size: .82rem;
+    font-weight: 650;
+  }
+
+  .scholar-status {
+    color: #315f9b;
+    background: #eaf3fc;
+  }
+
+  .status-dot {
+    width: 9px;
+    height: 9px;
+    background: currentColor;
+    border-radius: 50%;
+  }
+
+  .external-icon {
+    display: grid;
+    flex: 0 0 30px;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    color: var(--navy);
+  }
+
+  .external-icon svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .academic-footer {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-height: 92px;
+    padding: 20px 38px;
+    overflow: hidden;
+    color: var(--navy);
+    text-decoration: none;
+    background:
+      radial-gradient(ellipse at 12% 120%, rgb(91 157 229 / 22%) 0 30%, transparent 31%),
+      linear-gradient(110deg, #eaf3fc, #f7faff 55%, #dcecff);
+    transition: filter .2s ease;
+  }
+
+  .academic-footer:hover {
+    filter: saturate(1.15);
+  }
+
+  .footer-book {
+    display: grid;
+    flex: 0 0 58px;
+    place-items: center;
+  }
+
+  .footer-book svg {
+    width: 58px;
+  }
+
+  .footer-motto {
+    color: #174c91;
+    font-size: clamp(1rem, 2.4vw, 1.35rem);
+    font-style: italic;
+    font-weight: 550;
+  }
+
+  .footer-arrow {
+    display: grid;
+    flex: 0 0 32px;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin-left: auto;
+  }
+
+  .footer-arrow svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  @media (max-width: 700px) {
+    .academic-card {
+      border-radius: 18px;
+    }
+
+    .academic-header {
+      gap: 18px;
+      min-height: 150px;
+      padding: 28px 22px;
+    }
+
+    .header-symbol {
+      flex-basis: 72px;
+      width: 72px;
+      height: 85px;
+      padding-right: 12px;
+    }
+
+    .header-symbol svg {
+      width: 66px;
+    }
+
+    .header-copy p {
+      font-size: .9rem;
+    }
+
+    .header-decoration {
+      width: 85px;
+      opacity: .25;
+    }
+
+    .academic-platforms {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding: 22px 18px;
+    }
+
+    .platform,
+    .platform + .platform {
+      gap: 16px;
+      padding: 16px 10px;
+      border: 0;
+      border-radius: 14px;
+    }
+
+    .platform + .platform {
+      border-top: 1px solid var(--line);
+    }
+
+    .platform-logo {
+      flex-basis: 68px;
+      width: 68px;
+      height: 68px;
+    }
+
+    .orcid-logo span {
+      font-size: 2.7rem;
+    }
+
+    .platform-name {
+      font-size: 1.3rem;
+    }
+
+    .platform-detail {
+      font-size: .88rem;
+    }
+
+    .external-icon {
+      flex-basis: 24px;
+      width: 24px;
+    }
+
+    .external-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .academic-footer {
+      gap: 12px;
+      min-height: 76px;
+      padding: 16px 20px;
+    }
+
+    .footer-book,
+    .footer-book svg {
+      flex-basis: 44px;
+      width: 44px;
+    }
+
+    .footer-arrow {
+      flex-basis: 24px;
+      width: 24px;
+    }
+
+    .footer-arrow svg {
+      width: 24px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .platform,
+    .academic-footer {
+      transition: none;
+    }
+  }
+
+/* Accordéon : état replié et interaction */
+.academic-trigger {
+  display: block;
+  list-style: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.academic-trigger::-webkit-details-marker {
+  display: none;
+}
+
+.academic-trigger::marker {
+  content: "";
+}
+
+.academic-trigger:focus-visible {
+  outline: 3px solid #5b9de5;
+  outline-offset: -4px;
+  border-radius: 24px;
+}
+
+.toggle-indicator {
+  position: absolute;
+  right: 34px;
+  bottom: 25px;
+  z-index: 2;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  color: var(--navy);
+  background: rgb(255 255 255 / 75%);
+  border: 1px solid #dce4ec;
+  border-radius: 50%;
+  transition: transform .3s ease, background .3s ease;
+}
+
+.toggle-indicator svg {
+  width: 20px;
+  height: 20px;
+}
+
+.academic-card[open] .toggle-indicator {
+  transform: rotate(180deg);
+  background: #fff;
+}
+
+.academic-content {
+  animation: academic-reveal .3s ease both;
+}
+
+@keyframes academic-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 700px) {
+  .toggle-indicator {
+    right: 18px;
+    bottom: 15px;
+    width: 30px;
+    height: 30px;
+  }
+
+  .academic-trigger:focus-visible {
+    border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle-indicator,
+  .academic-content {
+    animation: none;
+    transition: none;
+  }
+}
+
+</style>
