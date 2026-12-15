@@ -1,9 +1,22 @@
 ---
-// Page migrée depuis la V1 : about.html
 import DocLayout from "../../layouts/DocLayout.astro";
 import content from "../../data/pages/fr/about.html?raw";
+import AcademicPresenceCard from "../../components/AcademicPresenceCard.astro";
+import "../../styles/spaces/about.css";
 ---
 
-<DocLayout title={"À propos — G-RIEL IT Garden"} description={"À propos — G-RIEL IT Garden, Digital Garden de Gabriel Bakansambu."} lang="fr">
+<DocLayout
+  title="À propos — G-RIEL IT Garden"
+  description="À propos de G-RIEL IT Garden, le jardin numérique de Gabriel Bakansambu."
+  lang="fr"
+>
   <Fragment set:html={content} />
+
+  <AcademicPresenceCard
+    orcidId="0009-0004-0259-1761"
+    orcidUrl="https://orcid.org/0009-0004-0259-1761"
+    scholarSubtitle="Profil académique"
+    scholarUrl="https://scholar.google.com/citations?user=-KXsxRwAAAAJ"
+    footerUrl="/fr/about"
+  />
 </DocLayout>

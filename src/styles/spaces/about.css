@@ -1,112 +1,997 @@
-/* À propos — présentation sobre : portrait cadré, récit en colonne de lecture, valeurs numérotées, parcours, boîte à outils. */
-.gi-page[data-doc="about"] .hero-image img {
+/* =========================================================
+   G-RIEL IT GARDEN — ABOUT
+   Direction : Organic Knowledge Network
+   Métaphore : nœuds = idées, lignes = relations, ramifications = progression
+   Portée : .about-page uniquement. Aucune police externe.
+   Animations : SVG + CSS. Zéro JavaScript.
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   FONDATIONS
+   --------------------------------------------------------- */
+
+.about-page {
+  --about-deep: #012448;
+  --about-blue: #032a7b;
+  --about-link: #0368cd;
+  --about-sky: #5b9de5;
+  --about-pale: #eaf3fc;
+  --about-green: #1c8d06;
+  --about-green-2: #58b80c;
+  --about-white: #ffffff;
+  --about-gray: #f5f7fa;
+  --about-ink: #26384a;
+  --about-muted: #64748b;
+  --about-line: #dce4ec;
+
+  --about-gutter: clamp(20px, 5vw, 72px);
+  --about-space: clamp(56px, 8vw, 112px);
+  --about-stroke: 1.8;
+  --about-branch-col: clamp(120px, 24%, 300px);
+
+  position: relative;
+  isolation: isolate;
   width: 100%;
-  max-width: 21rem;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: 50% 20%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding: 0 var(--about-gutter) 72px;
+
+  color: var(--about-ink);
+  font-family: inherit;
+  line-height: 1.7;
+  overflow-x: clip;
+  overflow-wrap: break-word;
 }
-.gi-page[data-doc="about"] .content-section {
-  padding-block: clamp(2rem, 4.5vw, 3.25rem);
+
+.about-page *,
+.about-page *::before,
+.about-page *::after {
+  box-sizing: border-box;
 }
-.gi-page[data-doc="about"] .content-section > p {
-  max-width: 42rem;
-  font-size: 1.0625rem;
+
+.about-page img,
+.about-page svg {
+  display: block;
+  max-width: 100%;
+}
+
+.about-page svg {
+  overflow: visible;
+}
+
+.about-page section {
+  position: relative;
+  min-width: 0;
+}
+
+.about-page h1,
+.about-page h2,
+.about-page h3,
+.about-page p,
+.about-page figure,
+.about-page ol {
+  margin-top: 0;
+}
+
+.about-page h1,
+.about-page h2,
+.about-page h3 {
+  color: var(--about-deep);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1.02;
+}
+
+.about-page p {
+  color: var(--about-ink);
+}
+
+.about-page a {
+  color: inherit;
+}
+
+.about-page a:focus-visible {
+  outline: 3px solid var(--about-link);
+  outline-offset: 5px;
+}
+
+/* Étiquette de section : un point vivant + un nom */
+.about-page .about-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+
+  color: var(--about-green);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.about-page .about-label::before {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+  border-radius: 50%;
+  background: var(--about-green-2);
+  box-shadow: 0 0 0 4px rgb(88 184 12 / 20%);
+  content: "";
+}
+
+/* Lien d'action */
+.about-page .about-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding-bottom: 4px;
+
+  border-bottom: 2px solid var(--about-green-2);
+  color: var(--about-deep);
+
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition:
+    color 200ms ease,
+    border-color 200ms ease;
+}
+
+.about-page .about-link::after {
+  content: "\2197";
+  color: var(--about-green);
+}
+
+.about-page .about-link--down::after {
+  content: "\2193";
+}
+
+.about-page .about-link:hover {
+  border-color: var(--about-link);
+  color: var(--about-link);
+}
+
+/* ---------------------------------------------------------
+   BRIQUES DU RÉSEAU
+   --------------------------------------------------------- */
+
+.about-page .about-line {
+  fill: none;
+  stroke: var(--about-sky);
+  stroke-linecap: round;
+  stroke-width: var(--about-stroke);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  opacity: 0.85;
+}
+
+.about-page .about-line--green {
+  stroke: var(--about-green-2);
+  opacity: 1;
+}
+
+.about-page .about-line--soft {
+  opacity: 0.45;
+}
+
+.about-page .about-line--flat {
+  stroke-dasharray: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.about-page .about-node {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  width: var(--s, 14px);
+  height: var(--s, 14px);
+  margin: calc(var(--s, 14px) / -2) 0 0 calc(var(--s, 14px) / -2);
+
+  border-radius: 50%;
+  background: var(--about-green);
+  box-shadow:
+    0 0 0 4px rgb(255 255 255 / 92%),
+    0 8px 16px -4px rgb(1 36 72 / 30%);
+}
+
+.about-page .about-node--blue {
+  background: var(--about-link);
+}
+
+.about-page .about-node--lime {
+  background: var(--about-green-2);
+}
+
+.about-page .about-node--ring {
+  border: 2px solid var(--about-sky);
+  background: var(--about-white);
+}
+
+/* ---------------------------------------------------------
+   HERO — présence immersive
+   --------------------------------------------------------- */
+
+.about-page .about-hero {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+
+  min-height: min(780px, calc(100svh - 90px));
+  padding-block: 56px 64px;
+}
+
+.about-page .about-hero__content {
+  position: relative;
+  z-index: 3;
+  grid-column: 1 / 8;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.about-page .about-hero__content h1 {
+  margin-bottom: 30px;
+
+  font-size: clamp(3.4rem, 7.8vw, 7.6rem);
+  font-weight: 850;
+  letter-spacing: -0.065em;
+  line-height: 0.9;
+}
+
+.about-page .about-hero__text {
+  max-width: 470px;
+}
+
+.about-page .about-hero__name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+
+  color: var(--about-deep);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.about-page .about-hero__name::before {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--about-green);
+  box-shadow: 0 0 0 4px rgb(28 141 6 / 18%);
+  content: "";
+}
+
+.about-page .about-hero__role {
+  margin-bottom: 20px;
+  color: var(--about-muted);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.about-page .about-hero__role span {
+  padding-inline: 4px;
+  color: var(--about-green);
+}
+
+.about-page .about-hero__text p:not([class]) {
+  margin-bottom: 14px;
+  font-size: 0.97rem;
   line-height: 1.8;
 }
-.gi-page[data-doc="about"] .doc-container .values-grid.values-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-  gap: 1rem;
-  counter-reset: val;
+
+.about-page .about-hero__text .about-hero__lead {
+  color: var(--about-deep);
+  font-size: 1.04rem;
+  font-weight: 550;
+  line-height: 1.75;
 }
-.gi-page[data-doc="about"] .value-card {
+
+/* Scène : portrait + réseau en couches */
+.about-page .about-hero__figure {
   position: relative;
-  padding: 2.4rem 1.1rem 1.1rem;
-  counter-increment: val;
-  background: #fff;
-  border: 1px solid var(--gi-line);
-  border-radius: var(--gi-radius);
-  box-shadow: var(--gi-shadow);
-}
-.gi-page[data-doc="about"] .value-card::before {
-  content: "0" counter(val);
-  position: absolute;
-  top: 0.8rem;
-  left: 1.1rem;
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: var(--gi-blue);
-}
-.gi-page[data-doc="about"] .value-card :is(h3, p) {
-  margin: 0 0 0.35rem;
-}
-.gi-page[data-doc="about"] .timeline-vertical {
-  position: relative;
-  display: grid;
-  gap: 0;
-  max-width: 44rem;
-  padding-left: 1.6rem;
-  border-left: 2px solid var(--gi-line);
-}
-.gi-page[data-doc="about"] .timeline-entry {
-  position: relative;
-  padding: 0 0 1.4rem 0.4rem;
-}
-.gi-page[data-doc="about"] .timeline-entry::before {
-  content: "";
-  position: absolute;
-  top: 0.4rem;
-  left: -2.05rem;
-  width: 0.85rem;
-  height: 0.85rem;
-  background: #fff;
-  border: 3px solid var(--gi-blue);
-  border-radius: 50%;
-}
-.gi-page[data-doc="about"] .timeline-entry .year {
-  margin: 0 0 0.2rem;
-  font-weight: 700;
-  color: var(--gi-navy);
-}
-.gi-page[data-doc="about"] .timeline-entry .desc {
+  isolation: isolate;
+  grid-column: 7 / 13;
+  grid-row: 1;
   margin: 0;
-  font-size: 0.95rem;
 }
-.gi-page[data-doc="about"] .doc-container .tool-grid.tool-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-  gap: 1rem;
+
+.about-page .about-hero__net {
+  position: absolute;
+  z-index: 0;
+  inset: -12% -6% -10% -90%;
+  pointer-events: none;
 }
-.gi-page[data-doc="about"] .tool-card {
-  padding: 1.1rem;
-  background: #fff;
-  border: 1px solid var(--gi-line);
-  border-radius: var(--gi-radius);
+
+.about-page .about-hero__net svg {
+  width: 100%;
+  height: 100%;
 }
-.gi-page[data-doc="about"] .tool-card h3 {
-  margin: 0 0 0.6rem;
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--gi-ink-soft);
+
+.about-page .about-hero__net--front {
+  z-index: 3;
 }
-.gi-page[data-doc="about"] .tool-card ul {
+
+.about-page .about-hero__blob {
+  position: absolute;
+  z-index: 0;
+  inset: 8% -7% -6% 26%;
+
+  border-radius: 56% 44% 40% 60% / 46% 58% 42% 54%;
+  background: var(--about-deep);
+  transform: rotate(-7deg);
+}
+
+.about-page .about-hero__ring {
+  position: absolute;
+  z-index: 2;
+  inset: 3% 2% -3% -3%;
+
+  border: 1.5px solid var(--about-green-2);
+  border-radius: 44% 56% 48% 52% / 40% 42% 58% 60%;
+  pointer-events: none;
+}
+
+.about-page .about-hero__portrait {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 470 / 557;
+}
+
+.about-page .about-hero__portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+
+  border-radius: 44% 56% 48% 52% / 40% 42% 58% 60%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 24%);
+}
+
+.about-page .about-hero__tag {
+  position: absolute;
+  z-index: 4;
+  bottom: 9%;
+  left: 3%;
+
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px 9px 12px;
+
+  border: 1px solid var(--about-line);
+  border-radius: 999px;
+  background: var(--about-white);
+  box-shadow: 0 16px 30px -14px rgb(1 36 72 / 35%);
+
+  color: var(--about-deep);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.about-page .about-hero__tag::before {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--about-green-2);
+  content: "";
+}
+
+/* ---------------------------------------------------------
+   PONTS : connexions entre les grandes parties
+   --------------------------------------------------------- */
+
+.about-page .about-bridge {
+  width: 100%;
+  aspect-ratio: 1000 / 150;
+  pointer-events: none;
+}
+
+.about-page .about-bridge svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------------------------------------------------------
+   PHILOSOPHIE — le cœur du Garden
+   --------------------------------------------------------- */
+
+.about-page .about-philosophy {
+  padding-top: clamp(8px, 2vw, 24px);
+  scroll-margin-top: 24px;
+}
+
+/* masse organique pâle derrière la devise : profondeur sans encadré */
+.about-page .about-philosophy::before {
+  position: absolute;
+  z-index: -1;
+  top: 12%;
+  right: -10%;
+
+  width: min(760px, 85%);
+  aspect-ratio: 1;
+  border-radius: 48% 52% 60% 40% / 52% 42% 58% 48%;
+  background: var(--about-pale);
+  content: "";
+}
+
+.about-page .about-philosophy__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(230px, 0.55fr);
+  align-items: end;
+  gap: clamp(30px, 5vw, 80px);
+}
+
+.about-page .about-philosophy__top h2 {
+  max-width: 900px;
+  margin: 0;
+
+  font-size: clamp(2.3rem, 4.9vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.06;
+}
+
+.about-page .about-philosophy__note {
+  padding-left: 20px;
+  border-left: 2px solid var(--about-green-2);
+}
+
+.about-page .about-philosophy__note strong {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--about-green);
+  font-size: 0.85rem;
+}
+
+.about-page .about-philosophy__note p {
+  margin: 0;
+  color: var(--about-ink);
+  font-size: 0.92rem;
+  line-height: 1.85;
+}
+
+/* La devise : quatre nœuds reliés */
+.about-page .about-chain {
+  position: relative;
+  aspect-ratio: 1000 / 300;
+  margin-top: clamp(24px, 5vw, 64px);
+}
+
+.about-page .about-chain__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.about-page .about-chain__svg--v {
+  display: none;
+}
+
+.about-page .about-chain__list {
+  position: absolute;
+  inset: 0;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.gi-page[data-doc="about"] .tool-card li {
+
+.about-page .about-chain__list li {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  padding-bottom: 24px;
+
+  color: var(--about-deep);
+  font-size: clamp(1.5rem, 3.7vw, 3.1rem);
+  font-weight: 850;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+
+  transform: translate(-50%, -100%);
+}
+
+.about-page .about-chain__list li::before {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: var(--about-green);
+  box-shadow:
+    0 0 0 5px rgb(255 255 255 / 95%),
+    0 10px 18px -6px rgb(1 36 72 / 35%);
+  content: "";
+}
+
+.about-page .about-chain__list li:nth-child(even)::before {
+  background: var(--about-link);
+}
+
+/* ---------------------------------------------------------
+   ÉCOSYSTÈME — ouverture du Garden
+   --------------------------------------------------------- */
+
+.about-page .about-ecosystem {
+  display: grid;
+  grid-template-columns: var(--about-branch-col) minmax(0, 1fr);
+  grid-template-rows: auto 1fr 1fr;
+}
+
+.about-page .about-ecosystem__stem,
+.about-page .about-ecosystem__link {
+  position: relative;
+  grid-column: 1;
+  pointer-events: none;
+}
+
+.about-page .about-ecosystem__stem {
+  grid-row: 1;
+}
+
+.about-page .about-ecosystem__stem svg,
+.about-page .about-ecosystem__link svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.about-page .about-ecosystem__intro {
+  grid-column: 2;
+  grid-row: 1;
+  padding: 0 0 clamp(34px, 5vw, 60px) 32px;
+}
+
+.about-page .about-ecosystem__intro h2 {
+  max-width: 760px;
+  margin: 0 0 20px;
+
+  font-size: clamp(2.5rem, 5.2vw, 4.8rem);
+  letter-spacing: -0.06em;
+  line-height: 0.98;
+}
+
+.about-page .about-ecosystem__intro p:not(.about-label) {
+  max-width: 540px;
   margin: 0;
-  padding: 0.2rem 0.6rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--gi-navy);
-  background: var(--gi-blue-soft);
-  border-radius: 999px;
+  font-size: 0.98rem;
+  line-height: 1.85;
+}
+
+.about-page .about-ecosystem__link--1 {
+  grid-row: 2;
+}
+
+.about-page .about-ecosystem__link--2 {
+  grid-row: 3;
+}
+
+.about-page .about-branch {
+  position: relative;
+  grid-column: 2;
+  align-self: center;
+  min-width: 0;
+  padding: 28px 0 28px 32px;
+}
+
+.about-page .about-branch--1 {
+  grid-row: 2;
+}
+
+.about-page .about-branch--2 {
+  grid-row: 3;
+}
+
+/* nœud d'arrivée : l'initiative */
+.about-page .about-branch::before {
+  position: absolute;
+  top: 50%;
+  left: -13px;
+
+  width: 26px;
+  height: 26px;
+  margin-top: -13px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--about-green-2) 0 32%,
+    var(--about-deep) 36%
+  );
+  box-shadow:
+    0 0 0 5px rgb(255 255 255 / 95%),
+    0 12px 20px -6px rgb(1 36 72 / 40%);
+  content: "";
+}
+
+.about-page .about-branch h3 {
+  margin: 0 0 8px;
+  font-size: clamp(2.2rem, 4.4vw, 3.8rem);
+  letter-spacing: -0.06em;
+}
+
+.about-page .about-branch p {
+  max-width: 500px;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.about-page .about-root {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 2%;
+
+  width: 18px;
+  height: 18px;
+  margin: -2px 0 0 -9px;
+  border-radius: 50%;
+  background: var(--about-green);
+  box-shadow:
+    0 0 0 5px rgb(255 255 255 / 95%),
+    0 10px 18px -6px rgb(1 36 72 / 35%);
+}
+
+/* ---------------------------------------------------------
+   ANIMATIONS
+   1) Hero : une seule séquence d'ouverture (lignes, puis nœuds)
+   2) Reste de la page : pilotées par le défilement
+   Sans prise en charge ou avec prefers-reduced-motion :
+   tout est affiché, dans son état final.
+   --------------------------------------------------------- */
+
+@keyframes about-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes about-pop {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+
+@keyframes about-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+
+@keyframes about-portrait-in {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes about-blob-in {
+  from {
+    opacity: 0;
+    transform: rotate(-16deg) scale(0.7);
+  }
+}
+
+@keyframes about-word-in {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+
+@keyframes about-wipe-x {
+  from {
+    clip-path: inset(-10px 100% -10px -10px);
+  }
+
+  to {
+    clip-path: inset(-10px -10px -10px -10px);
+  }
+}
+
+@keyframes about-wipe-y {
+  from {
+    clip-path: inset(-10px -10px 100% -10px);
+  }
+
+  to {
+    clip-path: inset(-10px -10px -10px -10px);
+  }
+}
+
+@keyframes about-drift-up {
+  to {
+    translate: 0 -46px;
+  }
+}
+
+@keyframes about-drift-down {
+  to {
+    translate: 0 60px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 1. Ouverture du hero (fonctionne partout) */
+  .about-page .about-hero .about-line {
+    animation: about-draw 1.5s cubic-bezier(0.4, 0, 0.2, 1) var(--d, 0s) both;
+  }
+
+  .about-page .about-hero .about-node {
+    animation: about-pop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) var(--d, 0s) both;
+  }
+
+  .about-page .about-hero__portrait img {
+    animation: about-portrait-in 1.3s ease-out both;
+  }
+
+  .about-page .about-hero__blob {
+    animation: about-blob-in 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both;
+  }
+
+  .about-page .about-hero__ring {
+    animation: about-pop 0.9s ease-out 0.5s both;
+  }
+
+  .about-page .about-hero__content h1 {
+    animation: about-rise 0.9s ease-out 0.15s both;
+  }
+
+  .about-page .about-hero__text,
+  .about-page .about-hero__tag {
+    animation: about-rise 0.9s ease-out 0.45s both;
+  }
+
+  /* 2. Le reste suit le défilement */
+  @supports (animation-timeline: scroll()) {
+    /* parallaxe douce du hero */
+    .about-page .about-hero__net--back {
+      animation: about-drift-down linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 700px;
+    }
+
+    .about-page .about-hero__figure {
+      animation: about-drift-up linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 700px;
+    }
+
+    /* ponts entre les parties */
+    .about-page .about-bridge svg {
+      animation: about-wipe-y linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 55%;
+    }
+
+    /* devise : un seul fil, quatre mots */
+    .about-page .about-chain {
+      view-timeline: --about-chain block;
+    }
+
+    .about-page .about-chain__svg--h .about-line {
+      animation: about-draw linear both;
+      animation-timeline: --about-chain;
+      animation-range: cover 5% cover 46%;
+    }
+
+    .about-page .about-chain__svg--v {
+      animation: about-wipe-y linear both;
+      animation-timeline: --about-chain;
+      animation-range: cover 5% cover 46%;
+    }
+
+    .about-page .about-chain__list li,
+    .about-page .about-chain__list li::before {
+      animation-timeline: --about-chain;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+      animation-duration: 1ms;
+    }
+
+    .about-page .about-chain__list li {
+      animation-name: about-word-in;
+    }
+
+    .about-page .about-chain__list li::before {
+      animation-name: about-pop;
+    }
+
+    .about-page .about-chain__list li:nth-child(1),
+    .about-page .about-chain__list li:nth-child(1)::before {
+      animation-range: cover 6% cover 16%;
+    }
+
+    .about-page .about-chain__list li:nth-child(2),
+    .about-page .about-chain__list li:nth-child(2)::before {
+      animation-range: cover 16% cover 26%;
+    }
+
+    .about-page .about-chain__list li:nth-child(3),
+    .about-page .about-chain__list li:nth-child(3)::before {
+      animation-range: cover 26% cover 36%;
+    }
+
+    .about-page .about-chain__list li:nth-child(4),
+    .about-page .about-chain__list li:nth-child(4)::before {
+      animation-range: cover 36% cover 46%;
+    }
+
+    /* écosystème : le réseau conduit aux deux initiatives */
+    .about-page .about-ecosystem__stem svg,
+    .about-page .about-ecosystem__link--1 svg {
+      animation: about-wipe-y linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+
+    .about-page .about-ecosystem__link--2 svg {
+      animation: about-wipe-x linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+
+    .about-page .about-branch {
+      animation: about-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 30% entry 100%;
+    }
+
+    .about-page .about-branch::before {
+      animation: about-pop linear both;
+      animation-timeline: view();
+      animation-range: entry 40% entry 85%;
+    }
+
+    .about-page .about-root {
+      animation: about-pop linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+
+/* ---------------------------------------------------------
+   TABLETTE
+   --------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .about-page .about-hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding-block: 28px 40px;
+  }
+
+  .about-page .about-hero__figure {
+    grid-column: 1;
+    grid-row: 1;
+    width: 80%;
+    max-width: 440px;
+    margin-left: auto;
+  }
+
+  .about-page .about-hero__content {
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: -64px;
+  }
+
+  .about-page .about-hero__content h1 {
+    font-size: clamp(3.4rem, 14vw, 6rem);
+  }
+
+  .about-page .about-philosophy__top {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------------------------------------------------------
+   MOBILE — réseau simplifié, lecture d'abord
+   --------------------------------------------------------- */
+
+@media (max-width: 720px) {
+  .about-page {
+    --about-stroke: 3;
+    --about-branch-col: 44px;
+    padding-bottom: 48px;
+  }
+
+  .about-page .about-hero__figure {
+    width: 88%;
+  }
+
+  .about-page .about-hero__tag {
+    bottom: 12%;
+    left: -2%;
+    font-size: 0.76rem;
+  }
+
+  .about-page .about-hero__net--back .about-line--soft,
+  .about-page .about-node--extra {
+    display: none;
+  }
+
+  .about-page .about-bridge {
+    display: none;
+  }
+
+  .about-page .about-philosophy {
+    padding-top: var(--about-space);
+  }
+
+  .about-page .about-philosophy::before {
+    top: 4%;
+    right: -30%;
+  }
+
+  /* devise : fil vertical */
+  .about-page .about-chain {
+    aspect-ratio: auto;
+  }
+
+  .about-page .about-chain__svg--h {
+    display: none;
+  }
+
+  .about-page .about-chain__svg--v {
+    display: block;
+    inset: 0 auto 0 0;
+    width: 56px;
+  }
+
+  .about-page .about-chain__list {
+    position: relative;
+    inset: auto;
+    display: grid;
+    grid-auto-rows: 1fr;
+    min-height: 360px;
+  }
+
+  .about-page .about-chain__list li {
+    position: static;
+    display: flex;
+    align-items: center;
+    padding: 12px 0 12px 76px;
+
+    font-size: clamp(2rem, 10vw, 2.8rem);
+    text-align: left;
+    transform: none;
+  }
+
+  .about-page .about-chain__list li::before {
+    top: 50%;
+    bottom: auto;
+    left: 28px;
+    margin: -8px 0 0 -8px;
+  }
+
+  .about-page .about-ecosystem__intro,
+  .about-page .about-branch {
+    padding-left: 18px;
+  }
+
+  .about-page .about-ecosystem__intro h2 {
+    font-size: clamp(2.3rem, 11vw, 3.4rem);
+  }
+}
+
+@media (max-width: 360px) {
+  .about-page {
+    --about-gutter: 16px;
+  }
+
+  .about-page .about-hero__content h1 {
+    font-size: 3.1rem;
+  }
 }

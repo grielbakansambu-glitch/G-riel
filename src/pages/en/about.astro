@@ -1,9 +1,22 @@
 ---
-// Version anglaise de la page V1 : about.html (contenu : src/data/pages/en, généré par scripts/i18n-extract.py)
 import DocLayout from "../../layouts/DocLayout.astro";
 import content from "../../data/pages/en/about.html?raw";
+import AcademicPresenceCard from "../../components/AcademicPresenceCard.astro";
+import "../../styles/spaces/about.css";
 ---
 
-<DocLayout title={"About — G-RIEL IT Garden"} description={"About — G-RIEL IT Garden, the Digital Garden of Gabriel Bakansambu."} lang="en">
+<DocLayout
+  title="About — G-RIEL IT Garden"
+  description="About G-RIEL IT Garden, Gabriel Bakansambu's personal digital garden."
+  lang="en"
+>
   <Fragment set:html={content} />
+
+  <AcademicPresenceCard
+    orcidId="0009-0004-0259-1761"
+    orcidUrl="https://orcid.org/0009-0004-0259-1761"
+    scholarSubtitle="Academic profile"
+    scholarUrl="https://scholar.google.com/citations?user=-KXsxRwAAAAJ"
+    footerUrl="/en/about"
+  />
 </DocLayout>
