@@ -1,9 +1,17 @@
 ---
-// Page migrée depuis la V1 : genese.html
 import DocLayout from "../../layouts/DocLayout.astro";
 import content from "../../data/pages/fr/genesis.html?raw";
+import "../../styles/spaces/genesis.css";
 ---
 
-<DocLayout title={"Genèse — G-RIEL IT Garden"} description={"Découvrez la genèse de G-RIEL IT Garden : un jardin numérique personnel né de l'expérimentation, de la documentation et d'une volonté de construire, maîtriser, protéger et transmettre."} lang="fr">
+<DocLayout
+  title="Genèse de G-RIEL IT Garden — Histoire et évolution du jardin numérique"
+  description="L’histoire de G-RIEL IT Garden : organiser son apprentissage, expérimenter, documenter et faire évoluer un jardin numérique de V1.0 à V2."
+  lang="fr"
+>
   <Fragment set:html={content} />
 </DocLayout>
+
+<script>
+  import "../../scripts/genesis-carousel.js";
+</script>

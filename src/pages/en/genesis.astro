@@ -1,9 +1,17 @@
 ---
-// Version anglaise de la page V1 : genese.html (contenu : src/data/pages/en, généré par scripts/i18n-extract.py)
 import DocLayout from "../../layouts/DocLayout.astro";
 import content from "../../data/pages/en/genesis.html?raw";
+import "../../styles/spaces/genesis.css";
 ---
 
-<DocLayout title={"Genesis — G-RIEL IT Garden"} description={"Discover the genesis of G-RIEL IT Garden: a personal digital garden born from experimentation, documentation and a desire to build, master, protect and share."} lang="en">
+<DocLayout
+  title="The Genesis of G-RIEL IT Garden — The Evolution of a Digital Garden"
+  description="The story of G-RIEL IT Garden: organizing learning, experimenting, documenting and growing a digital garden from V1.0 to V2."
+  lang="en"
+>
   <Fragment set:html={content} />
 </DocLayout>
+
+<script>
+  import "../../scripts/genesis-carousel.js";
+</script>
