@@ -1,9 +1,13 @@
 ---
-// Page migrée depuis la V1 : contact.html
 import DocLayout from "../../layouts/DocLayout.astro";
-import content from "../../data/pages/fr/contact.html?raw";
+import contactHtml from "../../data/pages/fr/contact.html?raw";
+import "../../styles/spaces/contact.css";
 ---
 
-<DocLayout title={"Contact — G-RIEL IT Garden"} description={"Contact — G-RIEL IT Garden, Digital Garden de Gabriel Bakansambu."} lang="fr">
-  <Fragment set:html={content} />
+<DocLayout
+  lang="fr"
+  title="Contact — G-RIEL IT Garden"
+  description="Contacter G-RIEL IT Garden : email, WhatsApp, GitHub et LinkedIn. Échangeons autour des technologies, de l'apprentissage et de la recherche."
+>
+  <Fragment set:html={contactHtml} />
 </DocLayout>

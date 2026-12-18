@@ -1,9 +1,13 @@
 ---
-// Version anglaise de la page V1 : contact.html (contenu : src/data/pages/en, généré par scripts/i18n-extract.py)
 import DocLayout from "../../layouts/DocLayout.astro";
-import content from "../../data/pages/en/contact.html?raw";
+import contactHtml from "../../data/pages/en/contact.html?raw";
+import "../../styles/spaces/contact.css";
 ---
 
-<DocLayout title={"Contact — G-RIEL IT Garden"} description={"Contact — G-RIEL IT Garden, the Digital Garden of Gabriel Bakansambu."} lang="en">
-  <Fragment set:html={content} />
+<DocLayout
+  lang="en"
+  title="Contact — G-RIEL IT Garden"
+  description="Get in touch with G-RIEL IT Garden via email, WhatsApp, GitHub or LinkedIn. Connect about technology, learning and research."
+>
+  <Fragment set:html={contactHtml} />
 </DocLayout>

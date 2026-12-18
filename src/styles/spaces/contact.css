@@ -1,0 +1,319 @@
+/* =========================================================
+   G-RIEL IT GARDEN — CONTACT (V2)
+   Expérience immersive centrée sur un smartphone interactif
+   ========================================================= */
+
+.contact-stage {
+  --ct-navy: #012448;
+  --ct-blue-dark: #032a7b;
+  --ct-blue: #0368cd;
+  --ct-blue-soft: #5b9de5;
+  --ct-green: #1c8d06;
+  --ct-green-light: #58b80c;
+  --ct-white: #ffffff;
+  --ct-bg: #f5f7fa;
+  --ct-text: #1e2f42;
+  --ct-muted: #5a6b7d;
+  --ct-border: rgba(1, 36, 72, 0.12);
+
+  position: relative;
+  overflow-x: clip;
+  background:
+    radial-gradient(
+      circle at 12% 18%,
+      rgba(91, 157, 229, 0.18),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 88% 22%,
+      rgba(88, 184, 12, 0.12),
+      transparent 42%
+    ),
+    linear-gradient(180deg, var(--ct-bg) 0%, var(--ct-white) 100%);
+  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 4vw, 3rem);
+}
+
+.contact-stage__inner {
+  width: min(100%, 1160px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(300px, 430px);
+  align-items: center;
+  gap: clamp(2.25rem, 5vw, 4.5rem);
+}
+
+/* Zone éditoriale */
+.contact-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  animation: ct-fade-up 0.55s ease both;
+}
+
+.contact-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(3, 104, 205, 0.09);
+  border: 1px solid rgba(3, 104, 205, 0.18);
+  color: var(--ct-blue-dark);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.contact-title {
+  margin: 0;
+  color: var(--ct-navy);
+  font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.contact-subtitle {
+  margin: 0;
+  color: var(--ct-blue);
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  font-weight: 600;
+}
+
+.contact-quote {
+  margin: 0.5rem 0 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--ct-green);
+  color: var(--ct-muted);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  max-width: 44ch;
+}
+
+/* Mise en scène du smartphone */
+.contact-device-wrap {
+  display: flex;
+  justify-content: center;
+  animation: ct-float 7s ease-in-out infinite;
+}
+
+.contact-phone {
+  position: relative;
+  width: min(100%, 380px);
+  padding: 12px;
+  border-radius: 44px;
+  background: linear-gradient(
+    155deg,
+    #0b2440 0%,
+    var(--ct-navy) 55%,
+    #07192e 100%
+  );
+  box-shadow:
+    0 28px 65px rgba(1, 36, 72, 0.22),
+    0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+}
+
+.contact-phone__notch {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 112px;
+  height: 22px;
+  border-radius: 999px;
+  background: #061322;
+  z-index: 2;
+}
+
+.contact-phone__screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 3.1rem 1.15rem 1.35rem;
+  border-radius: 34px;
+  background: linear-gradient(180deg, #ffffff 0%, var(--ct-bg) 100%);
+  overflow: hidden;
+}
+
+.contact-phone__header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.contact-phone__logo {
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid var(--ct-border);
+}
+
+.contact-phone__brand {
+  margin: 0;
+  color: var(--ct-navy);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.contact-phone__motto {
+  margin: 0;
+  color: var(--ct-green);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.contact-phone__welcome {
+  margin: 0.25rem 0 0;
+  color: var(--ct-muted);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+/* Liste des 4 moyens de contact */
+.contact-channels {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.contact-channel {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 60px;
+  padding: 0.7rem 0.85rem;
+  border-radius: 16px;
+  background: var(--ct-white);
+  border: 1px solid var(--ct-border);
+  text-decoration: none;
+  color: var(--ct-text);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.contact-channel:hover,
+.contact-channel:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--ct-blue);
+  box-shadow: 0 10px 24px rgba(3, 104, 205, 0.12);
+}
+
+.contact-channel:focus-visible {
+  outline: 3px solid var(--ct-blue-soft);
+  outline-offset: 2px;
+}
+
+.contact-channel__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(3, 104, 205, 0.1);
+  color: var(--ct-blue-dark);
+}
+
+.contact-channel--whatsapp .contact-channel__icon {
+  background: rgba(28, 141, 6, 0.12);
+  color: var(--ct-green);
+}
+
+.contact-channel__label {
+  display: block;
+  color: var(--ct-navy);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.contact-channel__desc {
+  display: block;
+  color: var(--ct-muted);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.contact-channel__chevron {
+  color: var(--ct-muted);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* Tablette */
+@media (max-width: 960px) {
+  .contact-stage__inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .contact-intro {
+    align-items: center;
+    max-width: 60ch;
+  }
+
+  .contact-quote {
+    text-align: left;
+  }
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+  .contact-stage {
+    padding: 2rem 1rem 3rem;
+  }
+
+  .contact-phone {
+    width: 100%;
+    max-width: 360px;
+    border-radius: 36px;
+  }
+
+  .contact-phone__screen {
+    border-radius: 28px;
+    padding: 2.9rem 0.9rem 1.15rem;
+  }
+
+  .contact-channel {
+    text-align: left;
+  }
+}
+
+@keyframes ct-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ct-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-intro,
+  .contact-device-wrap {
+    animation: none;
+  }
+
+  .contact-channel {
+    transition: none;
+  }
+}
