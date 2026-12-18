@@ -317,3 +317,41 @@
     transition: none;
   }
 }
+/* Sortie pleine largeur uniquement sur la page Contact */
+:is(.doc-page, .doc-container):has(.contact-stage) {
+  max-width: none;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.contact-stage {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background:
+    radial-gradient(
+      circle at 12% 18%,
+      rgba(91, 157, 229, 0.16),
+      transparent 46%
+    ),
+    radial-gradient(
+      circle at 88% 22%,
+      rgba(88, 184, 12, 0.11),
+      transparent 44%
+    ),
+    linear-gradient(180deg, var(--ct-bg, #f5f7fa) 0%, #ffffff 100%);
+}
+
+/* Si votre navigateur ou Astro ne fait pas correspondre :has() sur le parent direct */
+.contact-stage--bleed {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}
