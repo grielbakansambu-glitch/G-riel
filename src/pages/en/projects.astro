@@ -1,9 +1,13 @@
 ---
-// Version anglaise de la page V1 : projects.html (contenu : src/data/pages/en, généré par scripts/i18n-extract.py)
 import DocLayout from "../../layouts/DocLayout.astro";
 import content from "../../data/pages/en/projects.html?raw";
+import "../../styles/spaces/projects.css";
 ---
 
-<DocLayout title={"Projects — G-RIEL IT Garden"} description={"Projects — G-RIEL IT Garden, the Digital Garden of Gabriel Bakansambu."} lang="en">
+<DocLayout
+  title={"Projects & Works — G-RIEL IT Garden"}
+  description={"Personal projects, academic work, and technical experiments documented on G-RIEL IT Garden: G-Lisolo, SIGADP, Digital Campus, administration scripts, and Digital Garden V1."}
+  lang="en"
+>
   <Fragment set:html={content} />
 </DocLayout>

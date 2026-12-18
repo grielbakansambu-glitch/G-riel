@@ -1,9 +1,13 @@
 ---
-// Page migrée depuis la V1 : projects.html
 import DocLayout from "../../layouts/DocLayout.astro";
 import content from "../../data/pages/fr/projects.html?raw";
+import "../../styles/spaces/projects.css";
 ---
 
-<DocLayout title={"Projets — G-RIEL IT Garden"} description={"Projets — G-RIEL IT Garden, Digital Garden de Gabriel Bakansambu."} lang="fr">
+<DocLayout
+  title={"Projets & réalisations — G-RIEL IT Garden"}
+  description={"Projets personnels, travaux académiques et expérimentations techniques documentés sur G-RIEL IT Garden : G-Lisolo, SIGADP, Digital Campus, scripts d’administration et Digital Garden V1."}
+  lang="fr"
+>
   <Fragment set:html={content} />
 </DocLayout>
