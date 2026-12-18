@@ -1,9 +1,16 @@
 ---
-// Page migrée depuis la V1 : shadowops.html
 import DocLayout from "../../layouts/DocLayout.astro";
 import content from "../../data/pages/fr/shadowops.html?raw";
+import "../../styles/spaces/shadowops.css";
 ---
 
-<DocLayout title={"0x430 Shadow Ops — G-RIEL IT Garden"} description={"0x430 Shadow Ops — Collectif étudiant en Didactique de l'Informatique et Technologie. G-RIEL IT Garden, Digital Garden de Gabriel Bakansambu."} lang="fr">
+<DocLayout
+  title="0x430 Shadow Ops, collectif étudiant en informatique | G-RIEL IT Garden"
+  description="0x430 Shadow Ops, collectif étudiant en Informatique et Technologies : apprentissage, expérimentation, entraide et projets collaboratifs."
+  lang="fr"
+>
   <Fragment set:html={content} />
+  <script>
+    import "../../scripts/shadowops.js";
+  </script>
 </DocLayout>

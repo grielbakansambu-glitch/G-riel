@@ -1,0 +1,525 @@
+/* 0x430 Shadow Ops : tout est imbriqué sous la page */
+.doc-page[data-doc="shadowops"] {
+  --navy: #012448;
+  --blue: #0368cd;
+  --sky: #9cc8f5;
+  --green: #58b80c;
+  --paper: #eef5fc;
+  --ink: #26384a;
+  --pad: max(1.25rem, (100% - 1180px) / 2);
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  overflow: clip;
+  color: var(--ink);
+  background: #fff;
+
+  & .doc-container {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  & *,
+  & *::before,
+  & *::after {
+    box-sizing: border-box;
+  }
+  & [hidden] {
+    display: none;
+  }
+  & :is(header, section) {
+    width: 100%;
+    min-width: 0;
+    flex: none;
+    align-self: stretch;
+    margin: 0;
+    padding: clamp(3rem, 8vw, 7rem) var(--pad);
+    scroll-margin-top: 5rem;
+  }
+  & :is(h1, h2, h3) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: var(--navy);
+    text-wrap: balance;
+    overflow-wrap: normal;
+  }
+  & h2 {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  & p {
+    line-height: 1.7;
+  }
+  & :focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: 3px;
+  }
+  & .so-btn {
+    display: inline-block;
+    justify-self: start;
+    padding: 0.6rem 1.1rem;
+    font-size: 0.875rem;
+    border-radius: 99px;
+    background: var(--blue);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  & .so-btn:hover {
+    background: var(--navy);
+  }
+
+  & .so-hero {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 2rem 4rem;
+    align-items: end;
+    background: var(--paper);
+  }
+  & h1 {
+    font-size: clamp(3.2rem, 10vw, 8rem);
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    overflow-wrap: normal;
+  }
+  & h1 span {
+    display: block;
+    color: var(--blue);
+  }
+  & .so-hero p {
+    font-size: 1.2rem;
+  }
+
+  & .so-team {
+    background: #fff;
+  }
+  & .so-team h2 {
+    text-align: center;
+    max-width: 24ch;
+    margin-inline: auto;
+  }
+  & .so-carousel {
+    width: 100%;
+    max-width: 1040px;
+    margin: 2.5rem auto 0;
+  }
+  & .so-slides {
+    width: 100%;
+    min-width: 0;
+    --y1: 128px;
+    --y2: 232px;
+    position: relative;
+    display: grid;
+    gap: 1.5rem;
+    padding-block: 1.5rem;
+  }
+  /* axe : bande bleu clair, trait fin, prolongements en pointillés */
+  & .so-slides::before {
+    content: "";
+    position: absolute;
+    top: 22px;
+    bottom: 22px;
+    left: calc(50% - 19px);
+    width: 38px;
+    border-radius: 19px;
+    background: linear-gradient(var(--navy), var(--navy)) center / 2px 100%
+      no-repeat #b4d0ea;
+  }
+  & .so-slides::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 calc(50% - 1px);
+    border-left: 2px dashed var(--navy);
+  }
+  & .so-member {
+    --c: #8db33a;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(11rem, 1fr) 112px 120px 112px minmax(
+        11rem,
+        1fr
+      );
+    grid-template-areas: "text ring . info info";
+    align-items: center;
+    column-gap: 0.25rem;
+    min-width: 0;
+  }
+  & .so-member:nth-child(5n + 2) {
+    --c: #5caf68;
+  }
+  & .so-member:nth-child(5n + 3) {
+    --c: #2f9bbd;
+  }
+  & .so-member:nth-child(5n + 4) {
+    --c: #23868a;
+  }
+  & .so-member:nth-child(5n) {
+    --c: #4f7fd6;
+  }
+  & .so-member:nth-child(even) {
+    grid-template-areas: "info info . ring text";
+  }
+  /* point sur l'axe et liaison vers le cercle */
+  & .so-member::before {
+    content: "";
+    position: absolute;
+    top: calc(50% - 7px);
+    left: calc(50% - 7px);
+    z-index: 1;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--navy);
+    border-radius: 50%;
+    background: radial-gradient(var(--c) 0 3px, #fff 4px);
+  }
+  & .so-member::after {
+    content: "";
+    position: absolute;
+    top: calc(50% - 1px);
+    right: 50%;
+    width: 108px;
+    height: 2px;
+    background: var(--navy);
+  }
+  & .so-member:nth-child(even)::after {
+    right: auto;
+    left: 50%;
+  }
+  & .so-name-block {
+    grid-area: text;
+    text-align: right;
+    padding-inline: 0.75rem;
+  }
+  & .so-member:nth-child(even) .so-name-block {
+    text-align: left;
+  }
+  & .so-info {
+    grid-area: info;
+    padding-left: 1rem;
+  }
+  & .so-member:nth-child(even) .so-info {
+    text-align: right;
+    padding: 0 1rem 0 0;
+  }
+  & .so-dot {
+    grid-area: ring;
+    justify-self: center;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 80px;
+    height: 80px;
+    border: 9px solid var(--c);
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: inset 0 3px 9px #01244830;
+    color: var(--navy);
+    font-size: 1rem;
+    font-weight: 700;
+    transition:
+      width 0.5s,
+      height 0.5s,
+      box-shadow 0.5s;
+  }
+  & .so-member h3 {
+    color: color-mix(in srgb, var(--c) 55%, var(--navy));
+    font-size: 1.15rem;
+    line-height: 1.2;
+  }
+  & .so-role {
+    margin: 0.2rem 0;
+    font-size: 0.85rem;
+  }
+  & dl {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0 0 0.4rem;
+  }
+  & dt {
+    font-size: 0.75rem;
+  }
+  & dd {
+    margin: 0;
+    color: var(--navy);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+  & .so-on {
+    color: #2f6b00;
+  }
+  & .so-profile {
+    color: #526377;
+    font-size: 0.8rem;
+    cursor: default;
+  }
+
+  /* frise animée, ajoutée par le JS : sans lui, les 12 membres restent visibles */
+  & .is-ready {
+    & .so-slides {
+      display: block;
+      height: 580px;
+      padding: 0;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+    & .so-member {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      transform: translateY(calc(-50% + var(--y)));
+      cursor: pointer;
+      transition:
+        transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1),
+        opacity 0.4s,
+        visibility 0.4s;
+    }
+    & .so-member.is-far {
+      visibility: hidden;
+      opacity: 0;
+    }
+    & :is(dl, .so-profile) {
+      display: none;
+    }
+    & .is-active {
+      cursor: default;
+    }
+    & .is-active dl {
+      display: grid;
+    }
+    & .is-active .so-profile {
+      display: inline-block;
+    }
+    & .is-active h3 {
+      font-size: clamp(1.4rem, 3.2vw, 2.2rem);
+    }
+    & .is-active .so-dot {
+      width: 112px;
+      height: 112px;
+      font-size: 1.5rem;
+      box-shadow:
+        inset 0 3px 9px #01244830,
+        0 0 0 7px color-mix(in srgb, var(--c) 25%, transparent);
+    }
+  }
+  & .so-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+  }
+  & button {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid #c5d8ec;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--navy);
+    cursor: pointer;
+  }
+  & button:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+  & button svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  & .i-play,
+  & .is-playing .i-pause {
+    display: block;
+  }
+  & .i-pause,
+  & .is-playing .i-play {
+    display: none;
+  }
+  & output {
+    min-width: 4.5rem;
+    text-align: right;
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+  }
+  & .so-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  & .so-progress {
+    width: min(220px, 100%);
+    height: 3px;
+    margin: 0.25rem auto 0;
+    flex-basis: 220px;
+    order: 1;
+    background: #dce9f6;
+  }
+  & .so-controls::after {
+    content: "";
+    flex-basis: 100%;
+  }
+  & .so-progress span {
+    display: block;
+    height: 100%;
+    background: var(--green);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  & .is-playing .so-progress span {
+    animation: so-fill 6s linear forwards;
+  }
+  & .is-held .so-progress span {
+    animation-play-state: paused;
+  }
+
+  & .so-how {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 2rem 4rem;
+  }
+  & .so-text {
+    grid-row: span 3;
+    max-width: 68ch;
+  }
+  & .so-text p:first-child {
+    margin-top: 0;
+    font-size: 1.25rem;
+    color: var(--navy);
+  }
+  & .so-how ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  & .so-how li {
+    padding: 0.5rem 0;
+    color: var(--blue);
+    font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  & .so-work {
+    background: var(--paper);
+  }
+  & .so-work > p {
+    max-width: 65ch;
+  }
+  & .so-work article {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 2rem 4rem;
+    margin-top: 3rem;
+  }
+  & .so-work h3 {
+    font-size: clamp(3rem, 9vw, 7rem);
+    line-height: 1;
+    color: var(--blue);
+  }
+  & .so-kind {
+    margin-top: 0;
+    font-weight: 700;
+  }
+  & .so-work ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 1.5rem 0;
+    padding: 0;
+  }
+  & .so-work li {
+    padding: 0.35rem 0.8rem;
+    border-radius: 6px;
+    background: #fff;
+  }
+
+  @media (max-width: 800px) {
+    & .so-hero,
+    & .so-how,
+    & .so-work article {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    & .so-text {
+      grid-row: auto;
+    }
+    & .so-slides {
+      --y1: 145px;
+      --y2: 232px;
+    }
+    & .so-slides::before {
+      left: 4px;
+      width: 20px;
+    }
+    & .so-slides::after {
+      left: 13px;
+    }
+    & .so-member,
+    & .so-member:nth-child(even) {
+      grid-template-columns: 28px 76px minmax(0, 1fr);
+      grid-template-areas: ". ring text" ". ring info";
+      column-gap: 0.5rem;
+      align-content: center;
+    }
+    & .so-member::before {
+      left: 7px;
+    }
+    & .so-member::after,
+    & .so-member:nth-child(even)::after {
+      left: 14px;
+      right: auto;
+      width: 56px;
+    }
+    & .so-name-block,
+    & .so-member:nth-child(even) .so-name-block {
+      text-align: left;
+      align-self: end;
+      padding-inline: 0;
+    }
+    & .so-info,
+    & .so-member:nth-child(even) .so-info {
+      text-align: left;
+      padding: 0;
+      align-self: start;
+    }
+    & .so-dot {
+      width: 60px;
+      height: 60px;
+      border-width: 7px;
+      font-size: 0.85rem;
+    }
+    & .is-ready .is-active > .so-dot {
+      width: 76px;
+      height: 76px;
+      font-size: 1.05rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    & .so-member,
+    & .so-dot {
+      transition: none !important;
+    }
+  }
+}
+@keyframes so-fill {
+  to {
+    transform: scaleX(1);
+  }
+}

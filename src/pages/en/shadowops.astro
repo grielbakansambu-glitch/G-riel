@@ -1,9 +1,16 @@
 ---
-// Version anglaise de la page V1 : shadowops.html (contenu : src/data/pages/en, généré par scripts/i18n-extract.py)
 import DocLayout from "../../layouts/DocLayout.astro";
 import content from "../../data/pages/en/shadowops.html?raw";
+import "../../styles/spaces/shadowops.css";
 ---
 
-<DocLayout title={"0x430 Shadow Ops — G-RIEL IT Garden"} description={"0x430 Shadow Ops — Student collective in Computer Science and Technology Didactics. G-RIEL IT Garden, the Digital Garden of Gabriel Bakansambu."} lang="en">
+<DocLayout
+  title="0x430 Shadow Ops, student IT collective | G-RIEL IT Garden"
+  description="0x430 Shadow Ops, a student collective in Computer Science and Technology focused on learning, experimentation, mutual support and collaborative projects."
+  lang="en"
+>
   <Fragment set:html={content} />
+  <script>
+    import "../../scripts/shadowops.js";
+  </script>
 </DocLayout>
