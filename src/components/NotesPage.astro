@@ -1,6 +1,9 @@
 ---
 /*
- * Notes techniques (V3) — composant partagé FR/EN.
+ * Notes & Cours (V3, refonte) — composant partagé FR/EN.
+ * Structure : ouverture panoramique + trois espaces d'entrée → exploration par semestre → compléments (section bleu nuit).
+ * Les listes détaillées (cours, ressources, archives) sont rendues au build dans trois « espaces » que notes-v3.js ouvre à la demande ;
+ * sans JavaScript, ils restent tous visibles à la suite de la page (amélioration progressive).
  * Les textes sont écrits en français dans le gabarit ; L() les traduit pour la version anglaise (dictionnaire EN ci-dessous).
  * Les semestres sont rendus au build depuis src/data/isp-courses.json (43 cours) ; leurs libellés anglais : src/data/isp-i18n.en.json.
  * Les compteurs sont calculés au build à partir des données réelles du projet, puis animés côté client (reduced-motion respecté).
@@ -128,7 +131,35 @@ const EN: Record<string, string> = {
  "43": "43",
  "1": "1",
  "4": "4",
- "Rapports": "Reports"
+ "Rapports": "Reports",
+ "Notes & Cours": "Notes & Courses",
+ "Les cours suivis à l'ISP Mbanza-Ngungu, mes notes et les ressources qui les accompagnent. Ouvrez un espace pour consulter, ou cherchez directement un cours.": "The courses I took at ISP Mbanza-Ngungu, my notes and the resources that go with them. Open a space to browse, or search for a course directly.",
+ "Espaces de consultation": "Browse by space",
+ "semestres": "semesters",
+ "cours": "courses",
+ "ressources": "resources",
+ "dossiers": "items",
+ "Les cours des six semestres de la licence en Informatique et Technologie, chacun avec son support PDF.": "The courses of all six semesters of the Computer Science and Technology degree, each with its PDF material.",
+ "Linux, réseaux Cisco et Kali Linux : des supports complémentaires, avec les laboratoires qui vont avec.": "Linux, Cisco networking and Kali Linux: complementary materials, with the matching laboratories.",
+ "Le rapport de stage à l'ITC Badika et les archives du stage pédagogique au Lycée Kivuvu.": "The internship report at ITC Badika and the archive of the teaching internship at Lycée Kivuvu.",
+ "Ouvrir le parcours": "Open the journey",
+ "Ouvrir les ressources": "Open the resources",
+ "Ouvrir les archives": "Open the archive",
+ "Ouvrir": "Open",
+ "Explorer par domaine": "Explore by topic",
+ "Chaque semestre a sa thématique. Choisissez-en une pour aller directement aux cours correspondants.": "Each semester has its own theme. Pick one to go straight to its courses.",
+ "Archives et compléments": "Archive and more",
+ "Des documents à part, des laboratoires pour pratiquer et des pages pour mieux connaître le jardin.": "Documents of their own, laboratories to practise with, and pages to get to know the garden.",
+ "Premier stage, en Licence 2.": "First internship, in Bachelor 2.",
+ "Archives du stage de Licence 3, en préparation.": "Archive of the Bachelor 3 internship, in preparation.",
+ "Des exercices pratiques en Linux, réseau, Python, Web, Bash et sécurité.": "Hands-on exercises in Linux, networking, Python, web, Bash and security.",
+ "Laboratoires": "Laboratories",
+ "Voir dans les archives": "See in the archive",
+ "Ouvrir les laboratoires": "Open the laboratories",
+ "Les supports présentés peuvent avoir été transmis dans le cadre des enseignements ou recherchés personnellement comme ressources complémentaires.": "The materials shown may have been provided as part of the courses or found by myself as complementary resources.",
+ "Vue d'ensemble": "Overview",
+ "Retour à la vue d'ensemble": "Back to the overview",
+ "Chercher dans tout Notes & Cours": "Search all of Notes & Courses"
 };
 const L = (fr: string): string => (lang === "en" ? (EN[fr.replace(/&amp;/g, "&")] ?? fr) : fr);
 const tt = (fr: string) => (lang === "en" ? ((i18n.title as any)[fr] ?? fr) : fr);
@@ -193,8 +224,9 @@ const stats = [
   { n: labHours, suffix: "h+", label: "Heures de labo" },
 ];
 const toc = [
-  { id: "ressources", label: "Ressources techniques" }, { id: "parcours", label: "Parcours ISP" },
-  { id: "rapports", label: "Rapports & archives" }, { id: "chiffres", label: "En chiffres" },
+  { id: "accueil", label: "Vue d'ensemble" }, { id: "parcours", label: "Parcours ISP" },
+  { id: "ressources", label: "Ressources techniques" }, { id: "rapports", label: "Rapports & archives" },
+  { id: "chiffres", label: "En chiffres" },
 ];
 const summary: [string, string][] = [
   ["Semestres référencés", "6"], ["Enseignements référencés", "43"], ["Rapports de stage", "1"],
@@ -209,226 +241,314 @@ const summary: [string, string][] = [
   description={L("Notes — G-RIEL IT Garden, Digital Garden de Gabriel Bakansambu.")}
   pageCssUrl={notesCssUrl}
 >
-  <!-- 1. Ouverture ------------------------------------------------------>
-  <header class="nt-intro gi-on-dark">
-    <div class="nt-intro__art" data-parallax aria-hidden="true"></div>
-    <div class="gi-wrap nt-intro__grid">
-      <div class="nt-intro__text">
-        <p class="nt-kicker">{L("Digital Garden · Notes")}</p>
-        <h1>{L("Parcours académique")} <span>{L("— Informatique et Technologie")}</span></h1>
-        <p class="nt-lead">
-          {L("Cet espace rassemble une synthèse personnelle des enseignements suivis dans mon parcours en Informatique et Technologie, ainsi que les ressources associées à chaque matière. Les supports présentés peuvent avoir été transmis dans le cadre des enseignements ou recherchés personnellement comme ressources complémentaires.")}
-        </p>
-      </div>
-      <dl class="nt-stats" id="nt-stats">
-        {stats.map((s) => (
-          <div class="nt-stat">
-            <dd><span class="nt-stat__n" data-target={s.n}>{s.n}</span>{s.suffix && <span class="nt-stat__s">{s.suffix}</span>}</dd>
-            <dt>{L(s.label)}</dt>
-          </div>
-        ))}
-      </dl>
-    </div>
-  </header>
+  <div class="nt-root" id="nt-root" data-view="home">
 
-  <!-- 2. Corps : sommaire + contenu ------------------------------------->
-  <div class="gi-wrap nt-layout">
-    <nav class="gi-toc" id="nt-toc" aria-label={L("Sur cette page")}>
-      <p class="gi-toc__title" aria-hidden="true">{L("Sur cette page")}</p>
-      <ol>
-        {toc.map((t, i) => (
-          <li><a href={`#${t.id}`}><span class="gi-toc__n">0{i + 1}</span>{L(t.label)}</a></li>
-        ))}
-      </ol>
-      <p class="gi-toc__read" aria-hidden="true"><span id="nt-read">0</span>&nbsp;{L("% lu")}</p>
+    <!-- Sommaire : barre collante (navigation entre les espaces + progression de lecture) -->
+    <nav class="nt-toc gi-on-dark" id="nt-toc" aria-label={L("Sur cette page")}>
+      <div class="gi-wrap nt-toc__in">
+        <ol>
+          {toc.map((t) => <li><a href={`#${t.id}`}>{L(t.label)}</a></li>)}
+        </ol>
+        <p class="nt-toc__read" aria-hidden="true"><span id="nt-read">0</span>&nbsp;{L("% lu")}</p>
+      </div>
     </nav>
 
-    <div class="nt-main">
-      <!-- Recherche et filtres -->
-      <form class="nt-tools" role="search" id="nt-tools" aria-label={L("Rechercher dans les notes")}>
-        <div class="nt-search">
-          <Icon name="search" size={18} />
-          <label class="gi-sr" for="nt-q">{L("Rechercher une note, un cours, un enseignant ou un module")}</label>
-          <input id="nt-q" type="search" name="q" placeholder={L("Rechercher un cours, une note…")} autocomplete="off" enterkeyhint="search" />
-          <button type="button" class="gi-iconbtn gi-iconbtn--sm nt-search__clear" id="nt-clear" aria-label={L("Effacer la recherche")} hidden><Icon name="x" /></button>
-        </div>
-        <div class="nt-chips" role="group" aria-label={L("Filtrer par thème")}>
-          <button type="button" class="gi-chip" data-filter="all" aria-pressed="true">{L("Tous")}</button>
-          {filters.map((f) => <button type="button" class="gi-chip" data-filter={f.id} aria-pressed="false">{L(f.label)}</button>)}
-        </div>
-        <p class="nt-status" id="nt-status" role="status" aria-live="polite"></p>
-      </form>
+    <!-- 1. Ouverture panoramique + recherche et filtres -------------------->
+    <header class="nt-hero gi-on-dark" id="accueil">
+      <div class="nt-hero__bg" data-parallax aria-hidden="true">
+        <Img src="/assets/images/s1-lab.png" alt="" width={1915} height={821} sizes="100vw" eager zoom={false} />
+      </div>
+      <div class="gi-wrap nt-hero__in">
+        <h1>{L("Notes & Cours")} <span>{L("Parcours académique")} {L("— Informatique et Technologie")}</span></h1>
+        <p class="nt-lead">{L("Les cours suivis à l'ISP Mbanza-Ngungu, mes notes et les ressources qui les accompagnent. Ouvrez un espace pour consulter, ou cherchez directement un cours.")}</p>
 
-      <!-- 01 Ressources techniques -->
-      <section id="ressources" class="nt-section gi-reveal" aria-labelledby="h-res" data-section>
-        <header class="nt-section__head">
-          <span class="nt-num" aria-hidden="true">01</span>
-          <div>
-            <h2 id="h-res">{L("Ressources techniques & laboratoires")}</h2>
-            <p>{L("Ressources techniques, supports d'apprentissage et laboratoires associés à mon parcours en informatique et technologie.")}</p>
+        <form class="nt-tools" role="search" id="nt-tools" aria-label={L("Rechercher dans les notes")}>
+          <div class="nt-search">
+            <Icon name="search" size={18} />
+            <label class="gi-sr" for="nt-q">{L("Rechercher une note, un cours, un enseignant ou un module")}</label>
+            <input id="nt-q" type="search" name="q" placeholder={L("Rechercher un cours, une note…")} autocomplete="off" enterkeyhint="search" />
+            <button type="button" class="gi-iconbtn gi-iconbtn--sm nt-search__clear" id="nt-clear" aria-label={L("Effacer la recherche")} hidden><Icon name="x" /></button>
           </div>
-        </header>
-        <div class="nt-grid">
-          {resources.map((r, i) => (
-            <article class="gi-card nt-res gi-reveal" style={`--gi-i:${i}`} data-item data-cat={r.cat}>
-              <div class="gi-media" style={`--ratio:16/9;--fit:cover;--pos:${r.img.includes("kali") ? "0% 0%" : "50% 50%"}`}>
-                <Img src={r.img} alt={L(r.alt)} width={r.w} height={r.h} sizes="(min-width: 64rem) 17rem, (min-width: 40rem) 45vw, 92vw" />
-              </div>
-              <div class="nt-res__body">
-                <div class="nt-res__top">
-                  <span class="gi-eyebrow">{L(r.tag)}</span>
-                  <span class="nt-badges">{r.badges.map((b) => <span class={`gi-badge ${b === "Favori" ? "gi-badge--gold" : ""}`}>{L(b)}</span>)}</span>
-                </div>
-                <h3>{L(r.title)}</h3>
-                <p class="nt-res__desc">{L(r.desc)}</p>
-                <dl class="nt-facts">
-                  <div><dt>{L("Source")}</dt><dd>{L(r.source)}</dd></div>
-                  <div><dt>{L("Niveau estimé")}</dt><dd>{L(r.level)}</dd></div>
-                </dl>
-                <p class="nt-file gi-mono">{r.file}</p>
-                <div class="nt-actions">
-                  <a class="gi-btn gi-btn--primary gi-btn--sm" href={r.pdf} target="_blank" rel="noopener"><Icon name="eye" />{L("Consulter")}<span class="gi-sr"> {L(r.title)} ({L("nouvel onglet")})</span></a>
-                  <a class="gi-iconbtn gi-iconbtn--sm" href={r.pdf} download aria-label={`${L("Télécharger")} ${L(r.title)}`} title={L("Télécharger")}><Icon name="download" /></a>
-                  <a class="gi-btn gi-btn--ghost gi-btn--sm nt-actions__lab" href={`/${lang}/labs/`}>{L("Laboratoire")}<Icon name="arrow-right" /></a>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+          <div class="nt-chips" role="group" aria-label={L("Filtrer par thème")}>
+            <button type="button" class="gi-chip" data-filter="all" aria-pressed="true">{L("Tous")}</button>
+            {filters.map((f) => <button type="button" class="gi-chip" data-filter={f.id} aria-pressed="false">{L(f.label)}</button>)}
+          </div>
+          <p class="nt-status" id="nt-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </header>
+
+    <!-- 2. Les trois espaces d'entrée + exploration par domaine ------------>
+    <div class="nt-home" data-home>
+      <section class="gi-wrap nt-entries" aria-labelledby="h-entries">
+        <h2 class="gi-sr" id="h-entries">{L("Espaces de consultation")}</h2>
+        <article class="nt-entry">
+          <span class="nt-entry__ico"><svg class="gi-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4H11v15H4.5A1.5 1.5 0 0 0 3 20.5Z"/><path d="M21 5.5A1.5 1.5 0 0 0 19.5 4H13v15h6.5a1.5 1.5 0 0 1 1.5 1.5Z"/></svg></span>
+          <h3>{L("Parcours ISP")}</h3>
+          <p class="nt-entry__desc">{L("Les cours des six semestres de la licence en Informatique et Technologie, chacun avec son support PDF.")}</p>
+          <p class="nt-entry__meta">{Object.keys(courses).length} {L("semestres")} · {totalCourses} {L("cours")}</p>
+          <a class="gi-btn gi-btn--primary nt-entry__go" href="#parcours" data-open>{L("Ouvrir le parcours")}<Icon name="arrow-right" /></a>
+        </article>
+        <article class="nt-entry">
+          <span class="nt-entry__ico"><Icon name="flask" size={30} /></span>
+          <h3>{L("Ressources techniques")}</h3>
+          <p class="nt-entry__desc">{L("Linux, réseaux Cisco et Kali Linux : des supports complémentaires, avec les laboratoires qui vont avec.")}</p>
+          <p class="nt-entry__meta">{resources.length} {L("ressources")} · PDF</p>
+          <a class="gi-btn gi-btn--primary nt-entry__go" href="#ressources" data-open>{L("Ouvrir les ressources")}<Icon name="arrow-right" /></a>
+        </article>
+        <article class="nt-entry">
+          <span class="nt-entry__ico"><Icon name="folder" size={30} /></span>
+          <h3>{L("Rapports & archives")}</h3>
+          <p class="nt-entry__desc">{L("Le rapport de stage à l'ITC Badika et les archives du stage pédagogique au Lycée Kivuvu.")}</p>
+          <p class="nt-entry__meta">2 {L("dossiers")}</p>
+          <a class="gi-btn gi-btn--primary nt-entry__go" href="#rapports" data-open>{L("Ouvrir les archives")}<Icon name="arrow-right" /></a>
+        </article>
       </section>
 
-      <!-- 02 Parcours ISP -->
-      <section id="parcours" class="nt-section gi-reveal" aria-labelledby="h-isp" data-section>
-        <header class="nt-section__head">
-          <span class="nt-num" aria-hidden="true">02</span>
-          <div>
-            <h2 id="h-isp">{L("Parcours académique — ISP Mbanza-Ngungu")}</h2>
-            <p>{L("Synthèse personnelle des enseignements suivis en Informatique et Technologie, organisée par semestre, avec les ressources associées lorsqu'elles sont disponibles.")}</p>
-          </div>
+      <section class="gi-wrap nt-domains" id="domaines" aria-labelledby="h-dom">
+        <header class="nt-domains__head">
+          <h2 id="h-dom">{L("Explorer par domaine")}</h2>
+          <p>{L("Chaque semestre a sa thématique. Choisissez-en une pour aller directement aux cours correspondants.")}</p>
         </header>
-
-        <div class="nt-sem" id="nt-sem">
-          <div class="nt-tabs" role="tablist" aria-label={L("Semestres")} aria-orientation="horizontal">
-            {semesters.map((s, i) => {
-              const d: any = (courses as any)[s.key];
-              return (
-                <button type="button" role="tab" class="nt-tab" id={`tab-${s.key}`} aria-controls={`panel-${s.key}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>
-                  <span class="nt-tab__s">S{i + 1}</span>
-                  <span class="nt-tab__l">{tt(d.title).split(" • ")[0]}</span>
-                </button>
-              );
-            })}
-          </div>
-
+        <ul class="nt-domains__grid">
           {semesters.map((s, i) => {
             const d: any = (courses as any)[s.key];
             return (
-              <div class={`nt-panel ${i === 0 ? "is-active" : ""}`} role="tabpanel" id={`panel-${s.key}`} aria-labelledby={`tab-${s.key}`} data-sem={s.key}>
-                <div class="nt-panel__head">
-                  <figure class="gi-media nt-panel__media" style={`--ratio:3/2;--fit:${s.fit};--pos:${s.pos}`}>
-                    <Img src={s.img} alt={L(s.alt)} width={s.w} height={s.h} sizes="(min-width: 48rem) 20rem, 92vw" zoom={false} />
-                  </figure>
-                  <div class="nt-panel__intro">
-                    <p class="gi-eyebrow">{tt(d.title)}</p>
-                    <h3>{d.courses.length} {L("unités d'enseignement")}</h3>
-                    <p class="nt-panel__theme">{L(s.theme)}</p>
-                    <p class="nt-panel__count" data-count>{d.courses.length} {L("supports PDF")}</p>
-                  </div>
-                </div>
-                <ul class="nt-courses">
-                  {d.courses.map((c: any) => (
-                    <li class="nt-course" data-item data-cat="isp">
-                      <div class="nt-course__main">
-                        <h4>{nm(c.name)}</h4>
-                        <p>{L("Enseignant")} : {tc(c.teacher)} · {L("Support")} : {sr(c.source)}</p>
-                      </div>
-                      <div class="nt-course__actions">
-                        <span class="gi-badge gi-badge--muted">{L("PDF")}</span>
-                        <a class="gi-btn gi-btn--secondary gi-btn--sm" href={c.pdf} target="_blank" rel="noopener"><Icon name="eye" />{L("Voir")}<span class="gi-sr"> {nm(c.name)} ({L("nouvel onglet")})</span></a>
-                        <a class="gi-iconbtn gi-iconbtn--sm" href={c.pdf} download aria-label={`${L("Télécharger")} ${nm(c.name)}`} title={L("Télécharger")}><Icon name="download" /></a>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <li>
+                <a class="nt-dom" href={`#${s.key}`} data-open>
+                  <span class="nt-dom__s" aria-hidden="true">S{i + 1}</span>
+                  <span class="nt-dom__sem">{tt(d.title)}</span>
+                  <span class="nt-dom__t">{L(s.theme)}</span>
+                  <span class="nt-dom__m">{d.courses.length} {L("cours")}<span class="nt-dom__go">{L("Ouvrir")}<Icon name="arrow-right" size={14} /></span></span>
+                </a>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </section>
+    </div>
 
-      <!-- 03 Rapports & archives -->
-      <section id="rapports" class="nt-section gi-reveal" aria-labelledby="h-rep" data-section>
-        <header class="nt-section__head">
-          <span class="nt-num" aria-hidden="true">03</span>
-          <div>
+    <!-- 3. Espaces de consultation : ouverts à la demande (tous visibles sans JavaScript) -->
+    <div class="nt-stage" id="nt-stage">
+      <div class="gi-wrap">
+        <div class="nt-bar" id="nt-bar" hidden>
+          <button type="button" class="gi-btn gi-btn--secondary gi-btn--sm" id="nt-back"><span class="nt-flip"><Icon name="arrow-right" /></span><span id="nt-back-l">{L("Retour à la vue d'ensemble")}</span></button>
+          <p class="nt-bar__crumb" id="nt-crumb"></p>
+        </div>
+
+        <!-- Parcours ISP -->
+        <section id="parcours" class="nt-space" aria-labelledby="h-isp" data-section data-space data-title={L("Parcours ISP")}>
+          <header class="nt-space__head">
+            <h2 id="h-isp">{L("Parcours académique — ISP Mbanza-Ngungu")}</h2>
+            <p>{L("Synthèse personnelle des enseignements suivis en Informatique et Technologie, organisée par semestre, avec les ressources associées lorsqu'elles sont disponibles.")}</p>
+            <p class="nt-note">{L("Les supports présentés peuvent avoir été transmis dans le cadre des enseignements ou recherchés personnellement comme ressources complémentaires.")}</p>
+          </header>
+
+          <div class="nt-sem" id="nt-sem">
+            <div class="nt-tabs" role="tablist" aria-label={L("Semestres")} aria-orientation="horizontal">
+              {semesters.map((s, i) => {
+                const d: any = (courses as any)[s.key];
+                return (
+                  <button type="button" role="tab" class="nt-tab" id={`tab-${s.key}`} aria-controls={`panel-${s.key}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>
+                    <span class="nt-tab__s">S{i + 1}</span>
+                    <span class="nt-tab__l">{tt(d.title).split(" • ")[0]}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {semesters.map((s, i) => {
+              const d: any = (courses as any)[s.key];
+              return (
+                <div class={`nt-panel ${i === 0 ? "is-active" : ""}`} role="tabpanel" id={`panel-${s.key}`} aria-labelledby={`tab-${s.key}`} data-sem={s.key}>
+                  <div class="nt-panel__head">
+                    <figure class="gi-media nt-panel__media" style={`--ratio:3/2;--fit:${s.fit};--pos:${s.pos}`}>
+                      <Img src={s.img} alt={L(s.alt)} width={s.w} height={s.h} sizes="(min-width: 48rem) 16rem, 92vw" zoom={false} />
+                    </figure>
+                    <div class="nt-panel__intro">
+                      <p class="gi-eyebrow">{tt(d.title)}</p>
+                      <h3>{d.courses.length} {L("unités d'enseignement")}</h3>
+                      <p class="nt-panel__theme">{L(s.theme)}</p>
+                      <p class="nt-panel__count" data-count>{d.courses.length} {L("supports PDF")}</p>
+                    </div>
+                  </div>
+                  <ul class="nt-courses">
+                    {d.courses.map((c: any) => (
+                      <li class="nt-course" data-item data-cat="isp">
+                        <div class="nt-course__main">
+                          <h4>{nm(c.name)}</h4>
+                          <p>{L("Enseignant")} : {tc(c.teacher)} · {L("Support")} : {sr(c.source)}</p>
+                        </div>
+                        <div class="nt-course__actions">
+                          <span class="gi-badge gi-badge--muted">{L("PDF")}</span>
+                          <a class="gi-btn gi-btn--secondary gi-btn--sm" href={c.pdf} target="_blank" rel="noopener"><Icon name="eye" />{L("Voir")}<span class="gi-sr"> {nm(c.name)} ({L("nouvel onglet")})</span></a>
+                          <a class="gi-iconbtn gi-iconbtn--sm" href={c.pdf} download aria-label={`${L("Télécharger")} ${nm(c.name)}`} title={L("Télécharger")}><Icon name="download" /></a>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+          <p class="nt-space__end"><a class="nt-backlink" href="#accueil"><span class="nt-flip"><Icon name="arrow-right" /></span>{L("Retour à la vue d'ensemble")}</a></p>
+        </section>
+
+        <!-- Ressources techniques & laboratoires -->
+        <section id="ressources" class="nt-space" aria-labelledby="h-res" data-section data-space data-title={L("Ressources techniques")}>
+          <header class="nt-space__head">
+            <h2 id="h-res">{L("Ressources techniques & laboratoires")}</h2>
+            <p>{L("Ressources techniques, supports d'apprentissage et laboratoires associés à mon parcours en informatique et technologie.")}</p>
+          </header>
+          <div class="nt-grid">
+            {resources.map((r) => (
+              <article class="gi-card nt-res" data-item data-cat={r.cat}>
+                <div class="gi-media" style={`--ratio:16/9;--fit:cover;--pos:${r.img.includes("kali") ? "0% 0%" : "50% 50%"}`}>
+                  <Img src={r.img} alt={L(r.alt)} width={r.w} height={r.h} sizes="(min-width: 64rem) 17rem, (min-width: 40rem) 45vw, 92vw" />
+                </div>
+                <div class="nt-res__body">
+                  <div class="nt-res__top">
+                    <span class="gi-eyebrow">{L(r.tag)}</span>
+                    <span class="nt-badges">{r.badges.map((b) => <span class={`gi-badge ${b === "Favori" ? "gi-badge--gold" : ""}`}>{L(b)}</span>)}</span>
+                  </div>
+                  <h3>{L(r.title)}</h3>
+                  <p class="nt-res__desc">{L(r.desc)}</p>
+                  <dl class="nt-facts">
+                    <div><dt>{L("Source")}</dt><dd>{L(r.source)}</dd></div>
+                    <div><dt>{L("Niveau estimé")}</dt><dd>{L(r.level)}</dd></div>
+                  </dl>
+                  <p class="nt-file gi-mono">{r.file}</p>
+                  <div class="nt-actions">
+                    <a class="gi-btn gi-btn--primary gi-btn--sm" href={r.pdf} target="_blank" rel="noopener"><Icon name="eye" />{L("Consulter")}<span class="gi-sr"> {L(r.title)} ({L("nouvel onglet")})</span></a>
+                    <a class="gi-iconbtn gi-iconbtn--sm" href={r.pdf} download aria-label={`${L("Télécharger")} ${L(r.title)}`} title={L("Télécharger")}><Icon name="download" /></a>
+                    <a class="gi-btn gi-btn--ghost gi-btn--sm nt-actions__lab" href={`/${lang}/labs/`}>{L("Laboratoire")}<Icon name="arrow-right" /></a>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p class="nt-space__end"><a class="nt-backlink" href="#accueil"><span class="nt-flip"><Icon name="arrow-right" /></span>{L("Retour à la vue d'ensemble")}</a></p>
+        </section>
+
+        <!-- Rapports & archives -->
+        <section id="rapports" class="nt-space" aria-labelledby="h-rep" data-section data-space data-title={L("Rapports & archives")}>
+          <header class="nt-space__head">
             <h2 id="h-rep">{L("Rapports & archives pédagogiques")}</h2>
             <p>{L("Archives des travaux pédagogiques réalisés dans le cadre de la formation en Informatique et Technologie à l'Institut Supérieur Pédagogique de Mbanza-Ngungu.")}</p>
+          </header>
+          <div class="nt-grid nt-grid--wide">
+            <article class="gi-card nt-res" data-item data-cat="isp">
+              <div class="gi-media" style="--ratio:16/9;--fit:cover;--pos:62% 50%">
+                <Img src="/assets/images/badika.png" alt={L("Institut Technique Commercial Badika")} width={2084} height={755} sizes="(min-width: 64rem) 27rem, (min-width: 40rem) 45vw, 92vw" />
+              </div>
+              <div class="nt-res__body">
+                <div class="nt-res__top"><span class="gi-eyebrow">{L("Stage I")}</span><span class="nt-badges"><span class="gi-badge">{L("PDF")}</span></span></div>
+                <h3>{L("Rapport de stage — ITC Badika")}</h3>
+                <p class="nt-res__desc">{L("Rapport de stage réalisé dans le cadre de la formation en Informatique et Technologie à l'ISP de Mbanza-Ngungu. Il retrace une première expérience pratique en milieu professionnel et éducatif.")}</p>
+                <dl class="nt-facts"><div><dt>{L("Parcours")}</dt><dd>{L("Licence 2")}</dd></div><div><dt>{L("Type")}</dt><dd>{L("Rapport de stage")}</dd></div></dl>
+                <p class="nt-file gi-mono">rapport-stage-badika.pdf</p>
+                <div class="nt-actions">
+                  <a class="gi-btn gi-btn--primary gi-btn--sm" href="/assets/PDF/rapport-stage-badika.pdf" target="_blank" rel="noopener"><Icon name="eye" />{L("Consulter")}<span class="gi-sr"> {L("le rapport de stage ITC Badika (nouvel onglet)")}</span></a>
+                  <a class="gi-iconbtn gi-iconbtn--sm" href="/assets/PDF/rapport-stage-badika.pdf" download aria-label={L("Télécharger le rapport de stage ITC Badika")} title={L("Télécharger")}><Icon name="download" /></a>
+                </div>
+              </div>
+            </article>
+            <article class="gi-card nt-res" data-item data-cat="isp">
+              <div class="gi-media" style="--ratio:16/9;--fit:cover;--pos:50% 14%">
+                <Img src="/assets/images/Kivuvu.png" alt={L("Façade du Lycée Kivuvu")} width={1479} height={1063} sizes="(min-width: 64rem) 27rem, (min-width: 40rem) 45vw, 92vw" />
+              </div>
+              <div class="nt-res__body">
+                <div class="nt-res__top"><span class="gi-eyebrow">{L("Stage II")}</span><span class="nt-badges"><span class="gi-badge gi-badge--gold">{L("En préparation")}</span></span></div>
+                <h3>{L("Stage pédagogique — Lycée Kivuvu")}</h3>
+                <p class="nt-res__desc">{L("Archives du deuxième stage pédagogique : observations, activités, préparations, productions didactiques et réflexions issues de la pratique sur le terrain.")}</p>
+                <dl class="nt-facts"><div><dt>{L("Parcours")}</dt><dd>{L("Licence 3")}</dd></div><div><dt>{L("Type")}</dt><dd>{L("Stage pédagogique")}</dd></div></dl>
+                <p class="nt-file gi-mono">{L("Archives du stage · 2026–2027")}</p>
+                <div class="nt-actions">
+                  <a class="gi-btn gi-btn--primary gi-btn--sm" href={`/${lang}/publications/stage-pedagogique-ii/`}><Icon name="folder" />{L("Accéder aux archives")}</a>
+                </div>
+              </div>
+            </article>
           </div>
-        </header>
-        <div class="nt-grid nt-grid--wide">
-          <article class="gi-card nt-res gi-reveal" data-item data-cat="isp">
-            <div class="gi-media" style="--ratio:16/9;--fit:cover;--pos:62% 50%">
-              <Img src="/assets/images/badika.png" alt={L("Institut Technique Commercial Badika")} width={2084} height={755} sizes="(min-width: 64rem) 27rem, (min-width: 40rem) 45vw, 92vw" />
-            </div>
-            <div class="nt-res__body">
-              <div class="nt-res__top"><span class="gi-eyebrow">{L("Stage I")}</span><span class="nt-badges"><span class="gi-badge">{L("PDF")}</span></span></div>
-              <h3>{L("Rapport de stage — ITC Badika")}</h3>
-              <p class="nt-res__desc">{L("Rapport de stage réalisé dans le cadre de la formation en Informatique et Technologie à l'ISP de Mbanza-Ngungu. Il retrace une première expérience pratique en milieu professionnel et éducatif.")}</p>
-              <dl class="nt-facts"><div><dt>{L("Parcours")}</dt><dd>{L("Licence 2")}</dd></div><div><dt>{L("Type")}</dt><dd>{L("Rapport de stage")}</dd></div></dl>
-              <p class="nt-file gi-mono">rapport-stage-badika.pdf</p>
-              <div class="nt-actions">
-                <a class="gi-btn gi-btn--primary gi-btn--sm" href="/assets/PDF/rapport-stage-badika.pdf" target="_blank" rel="noopener"><Icon name="eye" />{L("Consulter")}<span class="gi-sr"> {L("le rapport de stage ITC Badika (nouvel onglet)")}</span></a>
-                <a class="gi-iconbtn gi-iconbtn--sm" href="/assets/PDF/rapport-stage-badika.pdf" download aria-label={L("Télécharger le rapport de stage ITC Badika")} title={L("Télécharger")}><Icon name="download" /></a>
-              </div>
-            </div>
-          </article>
-          <article class="gi-card nt-res gi-reveal" style="--gi-i:1" data-item data-cat="isp">
-            <div class="gi-media" style="--ratio:16/9;--fit:cover;--pos:50% 14%">
-              <Img src="/assets/images/Kivuvu.png" alt={L("Façade du Lycée Kivuvu")} width={1479} height={1063} sizes="(min-width: 64rem) 27rem, (min-width: 40rem) 45vw, 92vw" />
-            </div>
-            <div class="nt-res__body">
-              <div class="nt-res__top"><span class="gi-eyebrow">{L("Stage II")}</span><span class="nt-badges"><span class="gi-badge gi-badge--gold">{L("En préparation")}</span></span></div>
-              <h3>{L("Stage pédagogique — Lycée Kivuvu")}</h3>
-              <p class="nt-res__desc">{L("Archives du deuxième stage pédagogique : observations, activités, préparations, productions didactiques et réflexions issues de la pratique sur le terrain.")}</p>
-              <dl class="nt-facts"><div><dt>{L("Parcours")}</dt><dd>{L("Licence 3")}</dd></div><div><dt>{L("Type")}</dt><dd>{L("Stage pédagogique")}</dd></div></dl>
-              <p class="nt-file gi-mono">{L("Archives du stage · 2026–2027")}</p>
-              <div class="nt-actions">
-                <a class="gi-btn gi-btn--primary gi-btn--sm" href={`/${lang}/publications/stage-pedagogique-ii/`}><Icon name="folder" />{L("Accéder aux archives")}</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
+          <p class="nt-space__end"><a class="nt-backlink" href="#accueil"><span class="nt-flip"><Icon name="arrow-right" /></span>{L("Retour à la vue d'ensemble")}</a></p>
+        </section>
 
-      <!-- 04 En chiffres -->
-      <section id="chiffres" class="nt-section gi-reveal" aria-labelledby="h-sum">
-        <header class="nt-section__head">
-          <span class="nt-num" aria-hidden="true">04</span>
-          <div><h2 id="h-sum">{L("La bibliothèque en chiffres")}</h2></div>
-        </header>
-        <dl class="nt-summary">
-          {summary.map(([k, v]) => <div><dt>{L(k)}</dt><dd>{L(v)}</dd></div>)}
-        </dl>
-        <p class="nt-more">
-          <a class="gi-btn gi-btn--ghost" href={`/${lang}/profile/`}>{L("Profil académique")}<Icon name="arrow-right" /></a>
-          <a class="gi-btn gi-btn--ghost" href={`/${lang}/manifesto/`}>{L("Manifeste")}<Icon name="arrow-right" /></a>
+        <p class="nt-empty" id="nt-empty" hidden>
+          <span>{L("Aucun résultat ne correspond à cette recherche.")}</span>
+          <button type="button" class="gi-btn gi-btn--secondary gi-btn--sm" id="nt-reset">{L("Réinitialiser")}</button>
+          <button type="button" class="gi-btn gi-btn--ghost gi-btn--sm" id="nt-widen" hidden>{L("Chercher dans tout Notes & Cours")}</button>
         </p>
-      </section>
-
-      <p class="nt-empty" id="nt-empty" hidden>
-        {L("Aucun résultat ne correspond à cette recherche.")}
-        <button type="button" class="gi-btn gi-btn--secondary gi-btn--sm" id="nt-reset">{L("Réinitialiser")}</button>
-      </p>
+      </div>
     </div>
-  </div>
 
-  <!-- 3. Citation de clôture ------------------------------------------>
-  <section class="nt-quote gi-on-dark" aria-label={L("Citation")}>
-    <figure class="gi-wrap">
-      <blockquote><p>{L("« La connaissance s'acquiert par l'expérience, tout le reste n'est que de l'information. »")}</p></blockquote>
-      <figcaption>{L("— G-RIEL IT Garden / Jardin Numérique")}</figcaption>
-    </figure>
-  </section>
+    <!-- 4. Section bleu nuit : archives, compléments, chiffres ------------->
+    <section class="nt-more gi-on-dark" id="complements" data-home aria-labelledby="h-more">
+      <div class="gi-wrap">
+        <header class="nt-more__head">
+          <h2 id="h-more">{L("Archives et compléments")}</h2>
+          <p>{L("Des documents à part, des laboratoires pour pratiquer et des pages pour mieux connaître le jardin.")}</p>
+        </header>
+        <ul class="nt-teasers">
+          <li class="nt-teaser">
+            <div class="gi-media" style="--ratio:16/9;--fit:cover;--pos:62% 50%">
+              <Img src="/assets/images/badika.png" alt="" width={2084} height={755} sizes="(min-width: 64rem) 22rem, (min-width: 40rem) 30vw, 92vw" zoom={false} />
+            </div>
+            <div class="nt-teaser__body">
+              <h3>{L("Rapport de stage — ITC Badika")}</h3>
+              <p>{L("Premier stage, en Licence 2.")}</p>
+              <a class="nt-teaser__go" href="#rapports" data-open>{L("Voir dans les archives")}<Icon name="arrow-right" size={14} /></a>
+            </div>
+          </li>
+          <li class="nt-teaser">
+            <div class="gi-media" style="--ratio:16/9;--fit:cover;--pos:50% 14%">
+              <Img src="/assets/images/Kivuvu.png" alt="" width={1479} height={1063} sizes="(min-width: 64rem) 22rem, (min-width: 40rem) 30vw, 92vw" zoom={false} />
+            </div>
+            <div class="nt-teaser__body">
+              <h3>{L("Stage pédagogique — Lycée Kivuvu")}</h3>
+              <p>{L("Archives du stage de Licence 3, en préparation.")}</p>
+              <a class="nt-teaser__go" href="#rapports" data-open>{L("Voir dans les archives")}<Icon name="arrow-right" size={14} /></a>
+            </div>
+          </li>
+          <li class="nt-teaser">
+            <div class="gi-media" style="--ratio:16/9;--fit:cover;--pos:50% 50%">
+              <Img src="/assets/images/linux_web.jpg" alt="" width={736} height={414} sizes="(min-width: 64rem) 22rem, (min-width: 40rem) 30vw, 92vw" zoom={false} />
+            </div>
+            <div class="nt-teaser__body">
+              <h3>{L("Laboratoires")}</h3>
+              <p>{L("Des exercices pratiques en Linux, réseau, Python, Web, Bash et sécurité.")}</p>
+              <a class="nt-teaser__go" href={`/${lang}/labs/`}>{L("Ouvrir les laboratoires")}<Icon name="arrow-right" size={14} /></a>
+            </div>
+          </li>
+        </ul>
+
+        <div class="nt-figures" id="chiffres" aria-labelledby="h-sum">
+          <h3 id="h-sum">{L("La bibliothèque en chiffres")}</h3>
+          <dl class="nt-stats" id="nt-stats">
+            {stats.map((s) => (
+              <div class="nt-stat">
+                <dd><span class="nt-stat__n" data-target={s.n}>{s.n}</span>{s.suffix && <span class="nt-stat__s">{s.suffix}</span>}</dd>
+                <dt>{L(s.label)}</dt>
+              </div>
+            ))}
+          </dl>
+          <dl class="nt-summary">
+            {summary.map(([k, v]) => <div><dt>{L(k)}</dt><dd>{L(v)}</dd></div>)}
+          </dl>
+          <p class="nt-more__links">
+            <a class="nt-darklink" href={`/${lang}/profile/`}>{L("Profil académique")}<Icon name="arrow-right" /></a>
+            <a class="nt-darklink" href={`/${lang}/manifesto/`}>{L("Manifeste")}<Icon name="arrow-right" /></a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Citation de clôture ------------------------------------------>
+    <section class="nt-quote" aria-label={L("Citation")}>
+      <figure class="gi-wrap">
+        <blockquote><p>{L("« La connaissance s'acquiert par l'expérience, tout le reste n'est que de l'information. »")}</p></blockquote>
+        <figcaption>{L("— G-RIEL IT Garden / Jardin Numérique")}</figcaption>
+      </figure>
+    </section>
+  </div>
 
   <script>
     import "../scripts/notes-v3.js";
