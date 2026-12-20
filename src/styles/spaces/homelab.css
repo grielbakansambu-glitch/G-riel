@@ -1,284 +1,176 @@
-/* Home Lab — exploration technique : motif de grille, bento d'équipements, évolution en étapes, tuiles de labs numérotées. */
+/* HOMELAB — refonte V2.
+   Chargée automatiquement par DocLayout (data-doc="homelab"). Toutes les classes sont préfixées « hl- » pour ne pas
+   entrer en conflit avec doc.css / ui.css / pages.css. Aucune dépendance aux variables globales --gi-*. */
 .gi-page[data-doc="homelab"] {
-  --hero-art:
-    linear-gradient(rgba(91, 157, 229, 0.11) 1px, transparent 1px) 0 0 / 40px 40px,
-    linear-gradient(90deg, rgba(91, 157, 229, 0.11) 1px, transparent 1px) 0 0 / 40px 40px;
+  --hl-deep: #012448;
+  --hl-navy: #032A7B;
+  --hl-blue: #0368CD;
+  --hl-sky: #5B9DE5;
+  --hl-mist: #EAF3FC;
+  --hl-green: #1C8D06;
+  --hl-lime: #58B80C;
+  --hl-cloud: #F5F7FA;
+  --hl-ink: #26384A;
+  --hl-soft: #64748B;
+  --hl-line: #DCE4EC;
+  --hl-pad: clamp(1.25rem, 5vw, 3rem);
+  /* Ajuster si un espace apparaît au-dessus du hero (padding haut de .doc-page, selon doc.css). */
+  --hl-lift: 0px;
+  overflow-x: clip;
 }
-.gi-page[data-doc="homelab"] .hero-tag {
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-}
-.gi-page[data-doc="homelab"] .homelab-section {
-  padding-block: clamp(1.75rem, 4vw, 3rem);
-  border-top: 1px solid var(--gi-line);
-}
-.gi-page[data-doc="homelab"] .homelab-hero + .homelab-section {
-  border-top: 0;
-}
-.gi-page[data-doc="homelab"] .content-section > h2 {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-bottom: 1.25rem;
-}
-.gi-page[data-doc="homelab"] .content-section > h2::before {
-  content: "";
-  width: 0.55rem;
-  height: 1.4rem;
-  border-radius: 3px;
-  background: linear-gradient(var(--gi-blue), var(--gi-green));
-}
-/* Bento : l'équipement principal à la une (6 colonnes), les autres par 3 puis 2 */
-.gi-page[data-doc="homelab"] .doc-container .lab-grid.lab-grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 1rem;
-}
-.gi-page[data-doc="homelab"] .lab-card {
-  display: flex;
-  flex-direction: column;
-  grid-column: span 2;
-  min-width: 0;
-  overflow: hidden;
-  color: inherit;
-  text-decoration: none;
-  background: #fff;
-  border: 1px solid var(--gi-line);
-  border-radius: var(--gi-radius);
-  box-shadow: var(--gi-shadow);
-  transition: box-shadow 0.3s var(--gi-ease), transform 0.3s var(--gi-ease), border-color 0.3s ease;
-}
-.gi-page[data-doc="homelab"] .lab-card > img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  border-bottom: 1px solid var(--gi-line);
-  transition: transform 0.7s var(--gi-ease);
-}
-.gi-page[data-doc="homelab"] .lab-card > img[src*="laptop"] {
-  object-position: 50% 35%;
-}
-.gi-page[data-doc="homelab"] .lab-card > :is(h3, p) {
-  margin: 0;
-  padding-inline: 1.1rem;
-}
-.gi-page[data-doc="homelab"] .lab-card > h3 {
-  padding-top: 0.9rem;
-  font-size: 1.05rem;
-}
-.gi-page[data-doc="homelab"] .lab-card > p {
-  padding-top: 0.25rem;
-  padding-bottom: 1.05rem;
-  font-size: 0.9rem;
-  color: var(--gi-ink-soft);
-}
-@media (hover: hover) {
-  .gi-page[data-doc="homelab"] .lab-card:hover {
-    transform: translateY(-3px);
-    border-color: #c5d3e2;
-    box-shadow: var(--gi-shadow-hover);
-  }
-  .gi-page[data-doc="homelab"] .lab-card:hover > img {
-    transform: scale(1.03);
-  }
-}
-@media (min-width: 56rem) {
-  .gi-page[data-doc="homelab"] .lab-card:has(> img):first-child {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: 42% minmax(0, 1fr);
-    grid-template-rows: 1fr auto 1fr;
-    align-items: start;
-  }
-  .gi-page[data-doc="homelab"] .lab-card:has(> img):first-child > img {
-    grid-row: 1 / -1;
-    height: 100%;
-    min-height: 15rem;
-    aspect-ratio: auto;
-    border-bottom: 0;
-    border-right: 1px solid var(--gi-line);
-  }
-  .gi-page[data-doc="homelab"] .lab-card:has(> img):first-child > h3 {
-    grid-row: 2;
-    align-self: end;
-    padding-inline: 2rem;
-    font-size: 1.4rem;
-  }
-  .gi-page[data-doc="homelab"] .lab-card:has(> img):first-child > p {
-    grid-row: 3;
-    padding-inline: 2rem;
-    font-size: 1rem;
-  }
-  .gi-page[data-doc="homelab"] .lab-card:has(> img):nth-child(n + 5) {
-    grid-column: span 3;
-  }
-}
-/* Évolution prévue : étapes reliées */
-.gi-page[data-doc="homelab"] .lab-roadmap {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-  gap: 1rem;
-  counter-reset: step;
-}
-.gi-page[data-doc="homelab"] .roadmap-item {
-  position: relative;
-  display: grid;
-  gap: 0.35rem;
-  padding: 1.6rem 1.1rem 1.1rem;
-  counter-increment: step;
-  background: #fff;
-  border: 1px solid var(--gi-line);
-  border-top: 3px solid var(--gi-line);
-  border-radius: var(--gi-radius);
-}
-.gi-page[data-doc="homelab"] .roadmap-item:has(.tag-orange) {
-  border-top-color: var(--gi-gold);
-}
-.gi-page[data-doc="homelab"] .roadmap-item::before {
-  content: "0" counter(step);
-  position: absolute;
-  top: 0.55rem;
-  right: 0.9rem;
-  font-size: 1.4rem;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  color: var(--gi-blue);
-  opacity: 0.25;
-}
-.gi-page[data-doc="homelab"] .roadmap-item :is(h3, p) {
-  margin: 0;
-}
-.gi-page[data-doc="homelab"] .roadmap-item p {
-  font-size: 0.9rem;
-}
-/* Tuiles de laboratoires (liens) */
-.gi-page[data-doc="homelab"] a.lab-card:not(:has(> img)) {
-  position: relative;
-  grid-column: span 2;
-  padding: 1rem 1.1rem 1.1rem;
-}
-.gi-page[data-doc="homelab"] a.lab-card:not(:has(> img)) > :is(h3, p) {
-  padding-inline: 0;
-}
-.gi-page[data-doc="homelab"] a.lab-card:not(:has(> img)) > h3 {
-  padding-top: 0;
-  color: var(--gi-navy);
-}
-.gi-page[data-doc="homelab"] a.lab-card:not(:has(> img)) > p {
-  padding-bottom: 0;
-}
-.gi-page[data-doc="homelab"] a.lab-card:not(:has(> img))::after {
-  content: "→";
-  position: absolute;
-  top: 0.95rem;
-  right: 1.1rem;
-  color: var(--gi-blue);
-  transition: transform 0.2s var(--gi-ease);
-}
-.gi-page[data-doc="homelab"] a.lab-card:not(:has(> img)):hover::after {
-  transform: translateX(3px);
-}
-.gi-page[data-doc="homelab"] a.lab-card:focus-visible {
-  outline: 2px solid var(--gi-blue);
-  outline-offset: 2px;
-}
-@media (max-width: 55.99rem) {
-  .gi-page[data-doc="homelab"] .doc-container .lab-grid.lab-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .gi-page[data-doc="homelab"] .lab-card {
-    grid-column: span 1 !important;
-  }
-  .gi-page[data-doc="homelab"] .lab-card:has(> img):first-child {
-    grid-column: 1 / -1 !important;
-  }
-}
-@media (max-width: 34rem) {
-  .gi-page[data-doc="homelab"] .doc-container .lab-grid.lab-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
+.gi-page[data-doc="homelab"] .hl { color: var(--hl-ink); margin-top: var(--hl-lift); }
+.gi-page[data-doc="homelab"] :where(.hl) :where(h1, h2, h3, p, ul, ol, figure) { margin: 0; padding: 0; }
+.gi-page[data-doc="homelab"] :where(.hl) :where(ul, ol) { list-style: none; }
+.gi-page[data-doc="homelab"] :where(.hl) img { display: block; max-width: 100%; }
+.gi-page[data-doc="homelab"] .hl .hl-ico { width: 1.5rem; height: 1.5rem; flex: none; }
+.gi-page[data-doc="homelab"] .hl .hl-ico-sm { width: 1.05rem; height: 1.05rem; }
+.gi-page[data-doc="homelab"] .hl a:focus-visible { outline: 3px solid var(--hl-sky); outline-offset: 3px; border-radius: 4px; }
 
-/* Technologies & outils : 16 vignettes compactes (la copie de défilement dupliquée a été retirée du contenu) */
-.gi-page[data-doc="homelab"] .technologies-section {
-  padding-block: clamp(2rem, 4vw, 3rem);
-  border-top: 1px solid var(--gi-line);
+.gi-page[data-doc="homelab"] .hl-wrap { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: var(--hl-pad); box-sizing: border-box; }
+/* Bandes pleine largeur dans le conteneur centré du document */
+.gi-page[data-doc="homelab"] .hl-bleed { position: relative; width: 100vw; margin-inline: calc(50% - 50vw); box-sizing: border-box; }
+
+/* 1 — Hero */
+.gi-page[data-doc="homelab"] .hl-hero {
+  isolation: isolate; overflow: hidden; color: #fff; background: var(--hl-deep);
+  padding-block: clamp(3.5rem, 9vw, 6.5rem) clamp(7.5rem, 13vw, 9.5rem);
+  min-height: clamp(26rem, 56vh, 35rem);
 }
-.gi-page[data-doc="homelab"] .technologies-section .container {
-  max-width: 100%;
-  text-align: left;
+.gi-page[data-doc="homelab"] .hl-hero-bg { position: absolute; inset: 0; z-index: -1; }
+.gi-page[data-doc="homelab"] .hl-hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 40%; max-width: none; }
+.gi-page[data-doc="homelab"] .hl-hero-bg::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(1,36,72,.96) 0%, rgba(3,42,123,.84) 42%, rgba(1,36,72,.38) 100%);
 }
-.gi-page[data-doc="homelab"] .section-tag {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--gi-blue);
+.gi-page[data-doc="homelab"] .hl-hero-title { display: grid; gap: .5rem; max-width: 40rem; color: #fff; font-weight: 800; line-height: 1.08; text-transform: uppercase; letter-spacing: .03em; }
+.gi-page[data-doc="homelab"] .hl-hero-title span:first-child { font-size: clamp(2.6rem, 8vw, 4.6rem); }
+.gi-page[data-doc="homelab"] .hl-hero-title span:last-child { font-size: clamp(1.25rem, 3.4vw, 2rem); letter-spacing: .05em; }
+.gi-page[data-doc="homelab"] .hl-hero-title::after { content: ""; width: 3rem; height: 3px; margin-top: .9rem; background: var(--hl-sky); }
+.gi-page[data-doc="homelab"] .hl-hero-intro { max-width: 31rem; margin-top: 1.25rem; font-size: clamp(1rem, 1.6vw, 1.12rem); line-height: 1.65; color: var(--hl-mist); }
+.gi-page[data-doc="homelab"] .hl-btn {
+  display: inline-flex; align-items: center; margin-top: 1.75rem; padding: .85rem 1.7rem;
+  font-weight: 700; font-size: .95rem; color: var(--hl-deep); background: #fff; border-radius: 999px; text-decoration: none;
+  transition: background-color .2s ease, transform .2s ease;
 }
-.gi-page[data-doc="homelab"] .technologies-section h2 {
-  margin: 0.3rem 0 0.4rem;
+.gi-page[data-doc="homelab"] .hl-btn:hover { background: var(--hl-mist); transform: translateY(-1px); }
+
+/* 2 — Bandeau flottant */
+.gi-page[data-doc="homelab"] .hl-strip-wrap { position: relative; z-index: 2; margin-top: calc(-1 * clamp(4rem, 7vw, 5rem)); }
+.gi-page[data-doc="homelab"] .hl-strip {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.2fr);
+  background: #fff; border: 1px solid var(--hl-line); border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(1, 36, 72, .14);
 }
-.gi-page[data-doc="homelab"] .section-subtitle {
-  max-width: 42rem;
-  margin-bottom: 1.25rem;
-  color: var(--gi-ink-soft);
+.gi-page[data-doc="homelab"] .hl-strip-item {
+  display: flex; flex-direction: column; align-items: center; gap: .15rem; padding: 1.5rem .9rem; text-align: center; min-width: 0;
 }
-.gi-page[data-doc="homelab"] .skills-ticker-container {
-  overflow: visible;
-  -webkit-mask-image: none;
-  mask-image: none;
+.gi-page[data-doc="homelab"] .hl-strip-item + .hl-strip-item { border-left: 1px solid var(--hl-line); }
+.gi-page[data-doc="homelab"] .hl-strip-item .hl-ico { color: var(--hl-blue); width: 1.9rem; height: 1.9rem; margin-bottom: .55rem; }
+.gi-page[data-doc="homelab"] .hl-strip-item strong { font-size: .95rem; line-height: 1.25; color: var(--hl-deep); }
+.gi-page[data-doc="homelab"] .hl-strip-item span:not(.hl-go) { font-size: .85rem; line-height: 1.35; color: var(--hl-soft); }
+.gi-page[data-doc="homelab"] .hl-strip-next { display: block; padding: 0; border-left: 0 !important; }
+.gi-page[data-doc="homelab"] .hl-strip-next a {
+  display: flex; flex-direction: column; align-items: center; gap: .15rem; width: 100%; height: 100%; box-sizing: border-box;
+  margin-block: -1rem; padding: 2rem .9rem 1.5rem; text-align: center; text-decoration: none; color: #fff;
+  background: linear-gradient(160deg, var(--hl-navy), var(--hl-blue)); border-radius: 12px;
+  box-shadow: 0 14px 30px rgba(3, 42, 123, .35);
 }
-.gi-page[data-doc="homelab"] .ticker-track {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
-  gap: 0.75rem;
-  width: auto;
-  animation: none;
-  transform: none;
+.gi-page[data-doc="homelab"] .hl-strip-next a .hl-ico { color: #fff; }
+.gi-page[data-doc="homelab"] .hl-strip-next a strong { color: #fff; }
+.gi-page[data-doc="homelab"] .hl-strip-next a span:not(.hl-go) { color: var(--hl-mist); }
+.gi-page[data-doc="homelab"] .hl-go { display: grid; flex: none; aspect-ratio: 1; place-items: center; width: 1.9rem; height: 1.9rem; margin-top: .6rem; color: var(--hl-navy); background: #fff; border-radius: 50%; }
+.gi-page[data-doc="homelab"] .hl-strip-next .hl-go .hl-ico { color: var(--hl-navy); width: 1rem; height: 1rem; margin: 0; }
+
+/* 3 — Présentation éditoriale */
+.gi-page[data-doc="homelab"] .hl-why { padding-block: clamp(3.5rem, 8vw, 5.5rem) clamp(3rem, 7vw, 5rem); }
+.gi-page[data-doc="homelab"] .hl-why-title { text-align: center; font-size: clamp(1.4rem, 2.6vw, 1.8rem); font-weight: 800; color: var(--hl-navy); }
+.gi-page[data-doc="homelab"] .hl-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 8.5rem)); justify-content: center; margin-top: 1.25rem; }
+.gi-page[data-doc="homelab"] .hl-steps li { position: relative; padding-bottom: 1.5rem; text-align: center; font-size: .88rem; font-weight: 600; color: var(--hl-deep); }
+.gi-page[data-doc="homelab"] .hl-steps li::before { content: ""; position: absolute; bottom: 0; left: 50%; width: 10px; height: 10px; margin-left: -5px; background: var(--hl-blue); border: 2px solid #fff; box-shadow: 0 0 0 1px var(--hl-blue); border-radius: 50%; z-index: 1; }
+.gi-page[data-doc="homelab"] .hl-steps li:not(:last-child)::after { content: ""; position: absolute; bottom: 4px; left: 50%; width: 100%; height: 2px; background: var(--hl-line); }
+.gi-page[data-doc="homelab"] .hl-edit { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(2rem, 7vw, 5.5rem); align-items: center; margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+.gi-page[data-doc="homelab"] .hl-edit-fig { position: relative; isolation: isolate; width: min(calc(100% - 2rem), 24rem); margin-left: 2rem ; justify-self: center; aspect-ratio: 4 / 5; }
+.gi-page[data-doc="homelab"] .hl-edit-fig::before, .gi-page[data-doc="homelab"] .hl-edit-fig::after { content: ""; position: absolute; border-radius: 14px; }
+.gi-page[data-doc="homelab"] .hl-edit-fig::before { z-index: -1; top: 1rem; bottom: -1rem; left: -1rem; width: 72%; background: var(--hl-blue); }
+.gi-page[data-doc="homelab"] .hl-edit-fig::after { z-index: -2; top: 2rem; bottom: -2rem; left: -2rem; width: 60%; background: var(--hl-deep); }
+.gi-page[data-doc="homelab"] .hl-edit-fig img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; box-shadow: 0 14px 34px rgba(1, 36, 72, .22); }
+.gi-page[data-doc="homelab"] .hl-edit-text { display: grid; gap: 1.1rem; max-width: 34rem; }
+.gi-page[data-doc="homelab"] .hl-edit-text p { font-size: 1.05rem; line-height: 1.7; }
+
+/* 4 — Environnements et organisation */
+.gi-page[data-doc="homelab"] .hl-env { padding-block: clamp(3rem, 7vw, 5rem); background: var(--hl-mist); }
+.gi-page[data-doc="homelab"] .hl-env-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 2fr); gap: clamp(2rem, 5vw, 3.5rem); align-items: center; }
+.gi-page[data-doc="homelab"] .hl-env-intro h2 { font-size: clamp(1.5rem, 2.6vw, 1.95rem); line-height: 1.2; font-weight: 800; color: var(--hl-deep); }
+.gi-page[data-doc="homelab"] .hl-env-intro h2::after { content: ""; display: block; width: 2.5rem; height: 3px; margin: 1rem 0; background: var(--hl-blue); }
+.gi-page[data-doc="homelab"] .hl-env-intro > p:not(.hl-labs-intro) { line-height: 1.65; }
+.gi-page[data-doc="homelab"] .hl-more { display: inline-flex; align-items: center; gap: .45rem; margin-top: 1.25rem; font-weight: 700; font-size: .95rem; color: var(--hl-navy); text-decoration: none; }
+.gi-page[data-doc="homelab"] .hl-more:hover { text-decoration: underline; text-underline-offset: 4px; }
+.gi-page[data-doc="homelab"] .hl-labs-intro { margin-top: 1.75rem; font-size: .85rem; font-weight: 600; color: var(--hl-ink); }
+.gi-page[data-doc="homelab"] .hl-labs { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin-top: .5rem; }
+.gi-page[data-doc="homelab"] .hl-labs a { font-size: .92rem; font-weight: 600; color: var(--hl-blue); text-underline-offset: 3px; }
+.gi-page[data-doc="homelab"] .hl-env-blocks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.gi-page[data-doc="homelab"] .hl-env-block { display: flex; flex-direction: column; overflow: hidden; background: #fff; border-radius: 14px; box-shadow: 0 10px 30px rgba(1, 36, 72, .1); }
+.gi-page[data-doc="homelab"] .hl-env-fig img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.gi-page[data-doc="homelab"] .hl-env-body { position: relative; flex: 1; display: flex; flex-direction: column; gap: .5rem; padding: 2rem 1.4rem 1.4rem; }
+.gi-page[data-doc="homelab"] .hl-env-body h3 { font-size: 1.2rem; line-height: 1.25; font-weight: 800; color: var(--hl-deep); }
+.gi-page[data-doc="homelab"] .hl-env-body p { font-size: .95rem; line-height: 1.6; }
+.gi-page[data-doc="homelab"] .hl-env-body .hl-env-status { margin-top: auto; padding-top: .8rem; border-top: 1px solid var(--hl-line); font-size: .85rem; color: var(--hl-soft); }
+.gi-page[data-doc="homelab"] .hl-badge {
+  display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; color: #fff;
+  background: linear-gradient(160deg, var(--hl-navy), var(--hl-blue)); border-radius: 50%;
 }
-.gi-page[data-doc="homelab"] .tech-card {
-  display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr);
-  grid-template-rows: auto auto auto;
-  column-gap: 0.7rem;
-  align-items: center;
-  width: auto;
-  min-width: 0;
-  padding: 0.7rem 0.8rem;
-  text-align: left;
-  background: #fff;
-  border: 1px solid var(--gi-line);
-  border-radius: 10px;
-  box-shadow: none;
+.gi-page[data-doc="homelab"] .hl-env-body .hl-badge { position: absolute; top: -1.375rem; left: 1.4rem; box-shadow: 0 0 0 3px #fff; }
+
+/* 5 — Infrastructure et modules (section sombre) */
+.gi-page[data-doc="homelab"] .hl-dark {
+  padding-block: clamp(3rem, 7vw, 5rem); color: #fff; background-color: var(--hl-deep);
+  background-image: linear-gradient(rgba(91,157,229,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(91,157,229,.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+  scroll-margin-top: 5rem;
 }
-.gi-page[data-doc="homelab"] .tech-card .tech-icon {
-  grid-row: 1 / 4;
-  width: 2.75rem;
-  height: 2.75rem;
-  margin: 0;
-  object-fit: contain;
-  border-radius: 8px;
-  background: #fff;
+.gi-page[data-doc="homelab"] .hl-dark-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 2fr); gap: clamp(2rem, 5vw, 3.5rem); align-items: center; }
+.gi-page[data-doc="homelab"] .hl-dark-intro h2 { font-size: clamp(1.5rem, 2.8vw, 2rem); line-height: 1.2; font-weight: 800; color: #fff; }
+.gi-page[data-doc="homelab"] .hl-dark-intro h2::after { content: ""; display: block; width: 2.5rem; height: 3px; margin: 1rem 0; background: var(--hl-sky); }
+.gi-page[data-doc="homelab"] .hl-dark-intro p { line-height: 1.65; color: #CFE0F2; }
+.gi-page[data-doc="homelab"] .hl-circle { display: inline-grid; place-items: center; width: 3rem; height: 3rem; margin-top: 1.5rem; color: var(--hl-deep); background: #fff; border-radius: 50%; transition: transform .2s ease; }
+.gi-page[data-doc="homelab"] .hl-circle:hover { transform: translateX(3px); }
+.gi-page[data-doc="homelab"] .hl-mods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.gi-page[data-doc="homelab"] .hl-mod { display: flex; gap: 1rem; align-items: flex-start; padding: 1.25rem; background: rgba(1, 36, 72, .6); border: 1px solid rgba(91, 157, 229, .45); border-radius: 10px; }
+.gi-page[data-doc="homelab"] .hl-mod-main { display: grid; gap: .35rem; min-width: 0; }
+.gi-page[data-doc="homelab"] .hl-mod-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .75rem; }
+.gi-page[data-doc="homelab"] .hl-mod h3 { font-size: 1.1rem; font-weight: 800; color: #fff; }
+.gi-page[data-doc="homelab"] .hl-mod-role { font-size: .85rem; font-weight: 600; color: var(--hl-sky); }
+.gi-page[data-doc="homelab"] .hl-mod-role span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.gi-page[data-doc="homelab"] .hl-mod-main > p:last-child { font-size: .92rem; line-height: 1.55; color: #E3EEF9; }
+.gi-page[data-doc="homelab"] .hl-status { padding: .15rem .65rem; font-size: .75rem; font-weight: 700; border: 1px solid currentColor; border-radius: 999px; white-space: nowrap; }
+.gi-page[data-doc="homelab"] .hl-status-next { color: var(--hl-lime); }
+.gi-page[data-doc="homelab"] .hl-status-goal { color: var(--hl-sky); }
+.gi-page[data-doc="homelab"] .hl-shadow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 2rem; margin-top: clamp(2rem, 4vw, 3rem); padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, .18); }
+.gi-page[data-doc="homelab"] .hl-shadow p { max-width: 46rem; font-size: .95rem; line-height: 1.6; color: #CFE0F2; }
+.gi-page[data-doc="homelab"] .hl-shadow strong { color: #fff; }
+.gi-page[data-doc="homelab"] .hl-more-light { margin-top: 0; color: #fff; }
+
+/* Responsive */
+@media (max-width: 64rem) {
+  .gi-page[data-doc="homelab"] .hl-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: hidden; background: var(--hl-line); gap: 1px; }
+  .gi-page[data-doc="homelab"] .hl-strip-item { background: #fff; border-left: 0 !important; }
+  .gi-page[data-doc="homelab"] .hl-strip-next { grid-column: 1 / -1; padding: 0; background: transparent; }
+  .gi-page[data-doc="homelab"] .hl-strip-next a { margin-block: 0; border-radius: 0; box-shadow: none; padding: 1.25rem .9rem; }
+  .gi-page[data-doc="homelab"] .hl-env-grid, .gi-page[data-doc="homelab"] .hl-dark-grid { grid-template-columns: minmax(0, 1fr); }
+  .gi-page[data-doc="homelab"] .hl-env-intro, .gi-page[data-doc="homelab"] .hl-dark-intro { max-width: 40rem; }
 }
-.gi-page[data-doc="homelab"] .tech-card h3 {
-  margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.2;
+@media (max-width: 52rem) {
+  .gi-page[data-doc="homelab"] .hl-edit { grid-template-columns: minmax(0, 1fr); }
+  .gi-page[data-doc="homelab"] .hl-edit-text { max-width: none; }
+  .gi-page[data-doc="homelab"] .hl-mods { grid-template-columns: minmax(0, 1fr); }
 }
-.gi-page[data-doc="homelab"] .tech-card h3 small {
-  display: block;
-  margin-top: 0.1rem;
-  font-size: 0.72rem;
-  font-weight: 500;
-  color: var(--gi-ink-soft);
+@media (max-width: 40rem) {
+  .gi-page[data-doc="homelab"] .hl-env-blocks { grid-template-columns: minmax(0, 1fr); }
+  .gi-page[data-doc="homelab"] .hl-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .gi-page[data-doc="homelab"] .hl-steps li { font-size: .78rem; }
+  .gi-page[data-doc="homelab"] .hl-hero { padding-block: 3rem 8.5rem; }
 }
-.gi-page[data-doc="homelab"] .tech-card .progress-bar {
-  height: 4px;
-  margin: 0.4rem 0 0.2rem;
-  overflow: hidden;
-  background: var(--gi-line);
-  border-radius: 4px;
-}
-.gi-page[data-doc="homelab"] .tech-card .progress-label {
-  font-size: 0.68rem;
-  font-weight: 600;
-  color: var(--gi-ink-soft);
+@media (prefers-reduced-motion: reduce) {
+  .gi-page[data-doc="homelab"] .hl * { transition: none !important; animation: none !important; }
+  .gi-page[data-doc="homelab"] .hl-btn:hover, .gi-page[data-doc="homelab"] .hl-circle:hover { transform: none; }
 }
