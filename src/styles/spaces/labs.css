@@ -193,3 +193,51 @@
   .gi-page[data-doc="labs"] .lb * { transition: none !important; }
   .gi-page[data-doc="labs"] .lb-card:hover .lb-card-media img, .gi-page[data-doc="labs"] .lb-card:hover .lb-go { transform: none; }
 }
+
+/* ==========================================================================
+   CATALOGUES DE DOMAINE (/labs/web, /labs/linux…) — wrapper .lc, classes préfixées « lc- ».
+   Ajout uniquement : aucune règle existante (index .lb-*, .lab-*) n'est modifiée.
+   Pour ajouter un laboratoire : dupliquer un <li class="lc-item"> dans la <ol class="lc-list">.
+   ========================================================================== */
+.gi-page[data-doc="labs"] .lc { max-width: 64rem; margin-inline: auto; color: #26384A; }
+.gi-page[data-doc="labs"] :where(.lc) :where(h1, p, ol, li) { margin: 0; padding: 0; }
+.gi-page[data-doc="labs"] :where(.lc) ol { list-style: none; }
+.gi-page[data-doc="labs"] .lc-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(1.75rem, 4vw, 2.5rem); margin-bottom: clamp(1.5rem, 4vw, 2.25rem); border-bottom: 1px solid #DCE4EC; }
+.gi-page[data-doc="labs"] .lc-eyebrow { display: inline-flex; align-items: center; gap: .6rem; font-size: .85rem; font-weight: 700; color: #0368CD; }
+.gi-page[data-doc="labs"] .lc-eyebrow::before { content: ""; width: 1.75rem; height: 2px; background: #5B9DE5; }
+.gi-page[data-doc="labs"] .lc-head h1 { margin-top: .8rem; font-size: clamp(2.1rem, 5.5vw, 3.5rem); line-height: 1.05; letter-spacing: -.02em; font-weight: 800; color: #012448; overflow-wrap: anywhere; }
+.gi-page[data-doc="labs"] .lc-desc { max-width: 36rem; margin-top: 1rem; font-size: 1.05rem; line-height: 1.65; }
+.gi-page[data-doc="labs"] .lc-art { width: clamp(6rem, 16vw, 9.5rem); aspect-ratio: 1; box-sizing: border-box; padding: clamp(.9rem, 2vw, 1.25rem); background: #EAF3FC; border: 1px solid #DCE4EC; border-radius: 24px; }
+.gi-page[data-doc="labs"] .lc-art svg { display: block; width: 100%; height: 100%; }
+.gi-page[data-doc="labs"] .lc-art .st { fill: none; stroke: #032A7B; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.gi-page[data-doc="labs"] .lc-art .st.lt { fill: #fff; }
+.gi-page[data-doc="labs"] .lc-art .lt { fill: #fff; }
+.gi-page[data-doc="labs"] .lc-art .ac { fill: #5B9DE5; }
+.gi-page[data-doc="labs"] .lc-art .bl { fill: #0368CD; }
+.gi-page[data-doc="labs"] .lc-art .dk { fill: #012448; }
+.gi-page[data-doc="labs"] .lc-art .sk { fill: none; stroke: #5B9DE5; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+
+.gi-page[data-doc="labs"] .lc-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: .9rem; }
+.gi-page[data-doc="labs"] .lc-link {
+  display: flex; align-items: center; gap: 1rem; box-sizing: border-box; min-height: 4.75rem; padding: 1rem 1.1rem 1rem 1.2rem;
+  color: inherit; text-decoration: none; background: #fff; border: 1px solid #DCE4EC; border-left: 4px solid #0368CD; border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(1, 36, 72, .06);
+  transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.gi-page[data-doc="labs"] .lc-num { flex: none; padding: .3rem .7rem; font-size: .78rem; font-weight: 800; white-space: nowrap; color: #032A7B; background: #EAF3FC; border-radius: 999px; }
+.gi-page[data-doc="labs"] .lc-title { flex: 1; min-width: 0; font-size: 1.08rem; font-weight: 700; line-height: 1.3; color: #012448; overflow-wrap: anywhere; }
+.gi-page[data-doc="labs"] .lc-go { flex: none; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; font-size: 1rem; line-height: 1; color: #fff; background: #032A7B; border-radius: 50%; transition: background-color .2s ease, transform .2s ease; }
+.gi-page[data-doc="labs"] .lc-link:focus-visible { outline: 3px solid #0368CD; outline-offset: 3px; }
+@media (hover: hover) {
+  .gi-page[data-doc="labs"] .lc-link:hover { background: #F5F7FA; border-color: #5B9DE5; border-left-color: #0368CD; box-shadow: 0 10px 26px rgba(1, 36, 72, .12); transform: translateY(-2px); }
+  .gi-page[data-doc="labs"] .lc-link:hover .lc-go { background: #0368CD; transform: translateX(3px); }
+}
+@media (max-width: 36rem) {
+  .gi-page[data-doc="labs"] .lc-head { grid-template-columns: minmax(0, 1fr); }
+  .gi-page[data-doc="labs"] .lc-art { order: -1; width: 5.5rem; }
+  .gi-page[data-doc="labs"] .lc-link { gap: .75rem; padding-inline: .9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gi-page[data-doc="labs"] .lc-link, .gi-page[data-doc="labs"] .lc-go { transition: none; }
+  .gi-page[data-doc="labs"] .lc-link:hover, .gi-page[data-doc="labs"] .lc-link:hover .lc-go { transform: none; }
+}
