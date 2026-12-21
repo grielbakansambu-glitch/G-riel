@@ -545,3 +545,68 @@
 .griel-assistant-message-bot a:hover {
   color: #0a58ca !important;
 }
+
+/* =========================================================
+   ADAPTATION MOBILE — CLAVIER VIRTUEL
+   ========================================================= */
+
+@media (max-width: 600px) {
+  #g-riel-assistant-window {
+    top: calc(var(--griel-viewport-top, 0px) + 8px);
+    right: 10px;
+    bottom: auto;
+    left: auto;
+
+    width: calc(100vw - 20px);
+    height: calc(var(--griel-viewport-height, 100vh) - 16px);
+    max-height: none;
+    min-height: 0;
+
+    border-radius: 18px;
+  }
+
+  .griel-assistant-header,
+  .griel-assistant-form {
+    flex-shrink: 0;
+  }
+
+  .griel-assistant-messages {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .griel-assistant-form {
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+}
+
+/* Petits téléphones en mode paysage */
+@media (max-height: 500px) and (pointer: coarse) {
+  #g-riel-assistant-window {
+    top: calc(var(--griel-viewport-top, 0px) + 8px);
+    right: 10px;
+    bottom: auto;
+    left: auto;
+
+    width: min(560px, calc(100vw - 20px));
+    height: calc(var(--griel-viewport-height, 100vh) - 16px);
+    max-height: none;
+    min-height: 0;
+  }
+
+  .griel-assistant-header,
+  .griel-assistant-form {
+    flex-shrink: 0;
+  }
+
+  .griel-assistant-messages {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+}

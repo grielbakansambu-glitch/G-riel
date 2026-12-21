@@ -359,13 +359,55 @@
      * ---------------------------------------------------------
      */
 
+    /*
+     * ---------------------------------------------------------
+     * 13 bis. Adaptation au clavier virtuel mobile
+     * ---------------------------------------------------------
+     */
+
+    const assistantVisualViewport = window.visualViewport;
+
+    function syncAssistantViewport() {
+      if (!assistantVisualViewport || chatWindow.hidden) {
+        return;
+      }
+
+      chatWindow.style.setProperty(
+        "--griel-viewport-height",
+        `${assistantVisualViewport.height}px`,
+      );
+
+      chatWindow.style.setProperty(
+        "--griel-viewport-top",
+        `${Math.max(0, assistantVisualViewport.offsetTop)}px`,
+      );
+    }
+
+    if (assistantVisualViewport) {
+      assistantVisualViewport.addEventListener("resize", syncAssistantViewport);
+      assistantVisualViewport.addEventListener("scroll", syncAssistantViewport);
+    }
+
+    window.addEventListener("orientationchange", syncAssistantViewport);
+
+    /*
+     * ---------------------------------------------------------
+     * 13 ter. Fonctions d'ouverture / fermeture
+     * ---------------------------------------------------------
+     */
+
     function openAssistant() {
       chatWindow.hidden = false;
       chatWindow.style.display = "flex";
 
       backdrop.classList.add("is-visible");
 
-      input.focus();
+      syncAssistantViewport();
+
+      // Ne pas ouvrir automatiquement le clavier sur mobile.
+      if (!window.matchMedia("(hover: none) and (pointer: coarse)").matches) {
+        input.focus();
+      }
     }
 
     function closeAssistant() {
