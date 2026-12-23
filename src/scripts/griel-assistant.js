@@ -770,8 +770,7 @@
 
     // Worker Cloudflare existant (contrat d'API inchangé). Surcharge possible par variable publique d'environnement.
     const WORKER_URL =
-      import.meta.env.PUBLIC_ASSISTANT_WORKER_URL ||
-      "https://griel-assistant-backend.grielbakansambu.workers.dev";
+      import.meta.env.PUBLIC_ASSISTANT_WORKER_URL || "/api/assistant";
 
     form.addEventListener("submit", async function (event) {
       event.preventDefault();
