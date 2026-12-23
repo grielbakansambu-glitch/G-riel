@@ -1,0 +1,20 @@
+---
+import L from "../../layouts/AdminLayout.astro";
+import Nav from "../../components/admin/AdminNav.astro";
+---
+<L title="Assistant IA">
+  <script is:inline src="/admin-assets/ia.js" defer></script>
+  <div class="shell">
+    <Nav active="/admin/ia/" />
+    <main>
+      <h1>Assistant IA</h1>
+      <p id="status" role="status">Chargement…</p>
+      <label>Période <select id="days"><option value="1">24 heures</option><option value="7" selected>7 jours</option><option value="30">30 jours</option></select></label>
+      <h2>Fournisseurs</h2><div id="providers"></div>
+      <button id="test" type="button" hidden>Vérifier les clés et les modèles</button>
+      <h2>Activité</h2><div id="stats"></div>
+      <h2>Configuration</h2><form id="config"></form>
+      <h2>Historique technique</h2><div id="events" class="scroll"></div>
+    </main>
+  </div>
+</L>

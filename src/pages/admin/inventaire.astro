@@ -1,0 +1,26 @@
+---
+import L from "../../layouts/AdminLayout.astro";
+import Nav from "../../components/admin/AdminNav.astro";
+---
+<L title="Inventaire">
+  <script is:inline src="/admin-assets/inventaire.js" defer></script>
+  <div class="shell">
+    <Nav active="/admin/inventaire/" />
+    <main>
+      <h1>Inventaire du site</h1>
+      <form id="filters">
+        <label class="wide">Recherche <input name="q" type="search" /></label>
+        <label>Langue <select name="lang"><option value="">Toutes</option><option value="fr">Français</option><option value="en">Anglais</option></select></label>
+        <label>Espace <select name="category"><option value="">Tous</option></select></label>
+        <label>Type <select name="type"><option value="">Tous</option></select></label>
+        <label>État <select name="state"><option value="">Tous</option><option value="problem">Avec problème</option><option value="broken">Lien cassé</option><option value="orphan">Orpheline</option></select></label>
+        <label>Tri <select name="sort"><option value="url">Adresse</option><option value="title">Titre</option><option value="problems">Problèmes</option></select></label>
+      </form>
+      <p id="status" role="status">Chargement…</p>
+      <div class="inbox">
+        <section aria-label="Pages"><ul id="list"></ul></section>
+        <article id="detail" tabindex="-1"><p>Sélectionnez une page.</p></article>
+      </div>
+    </main>
+  </div>
+</L>

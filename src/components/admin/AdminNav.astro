@@ -1,0 +1,10 @@
+---
+const { active } = Astro.props;
+const links = [["/admin/", "Vue générale"], ["/admin/retours/", "Retours"], ["/admin/inventaire/", "Inventaire"], ["/admin/ia/", "Assistant IA"], ["/admin/services/", "Services"], ["/admin/parametres/", "Paramètres"], ["/admin/acces/", "Accès"], ["/admin/journal/", "Journal"]];
+---
+<nav aria-label="Administration">
+  <p class="brand">G-Riel IT Garden</p>
+  {links.map(([href, label]) => <a href={href} aria-current={href === active ? "page" : undefined}>{label}</a>)}
+  <a href="/fr/">Voir le site</a>
+  <button id="logout">Se déconnecter</button>
+</nav>

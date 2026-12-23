@@ -1,0 +1,32 @@
+---
+import L from "../../layouts/AdminLayout.astro";
+import Nav from "../../components/admin/AdminNav.astro";
+---
+<L title="Retours">
+  <script is:inline src="/admin-assets/retours.js" defer></script>
+  <div class="shell">
+    <Nav active="/admin/retours/" />
+    <main>
+      <h1>Retours</h1>
+      <form id="filters">
+        <label class="wide">Recherche <input name="q" type="search" maxlength="80" /></label>
+        <label>Origine <select name="source"><option value="">Toutes</option><option value="general">Général</option><option value="page">Page</option><option value="lab">LABS</option></select></label>
+        <label>Statut <select name="status"><option value="">Tous</option></select></label>
+        <label>Catégorie <select name="category"><option value="">Toutes</option></select></label>
+        <label>Langue <select name="locale"><option value="">Toutes</option><option value="fr">Français</option><option value="en">Anglais</option></select></label>
+        <label>Du <input name="from" type="date" /></label>
+        <label>Au <input name="to" type="date" /></label>
+        <label>Tri <select name="sort"><option value="recent">Plus récents</option><option value="old">Plus anciens</option><option value="updated">Dernière mise à jour</option></select></label>
+        <button>Appliquer</button>
+      </form>
+      <p id="status" role="status"></p>
+      <div class="inbox">
+        <section aria-label="Liste des retours">
+          <ul id="list"></ul>
+          <p class="pager"><button id="prev" type="button">Précédent</button> <span id="pageinfo"></span> <button id="next" type="button">Suivant</button></p>
+        </section>
+        <article id="detail" aria-live="polite" tabindex="-1"><p>Sélectionnez un retour.</p></article>
+      </div>
+    </main>
+  </div>
+</L>

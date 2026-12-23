@@ -1,0 +1,21 @@
+import test from "node:test"; import assert from "node:assert/strict";
+import { onRequest } from "../functions/api/feedback.js";
+const env = { SUPABASE_URL: "https://x.test", SUPABASE_SECRET_KEY: "k", IP_HASH_SALT: "s" };
+const ok = { source: "page", category: "error", locale: "fr", page_path: "/fr/about/", message: "Bonjour" };
+const call = (body, e = env, origin = "https://s.test") => onRequest({ env: e, request: new Request("https://s.test/api/feedback", { method: "POST", headers: { Origin: origin, "Content-Type": "application/json" }, body: JSON.stringify(body) }) });
+test("validation, configuration, réponses amont", async () => {
+  let n = 0, reply = () => new Response('"id"');
+  globalThis.fetch = async () => (n++, reply());
+  assert.equal((await call(ok)).status, 201);
+  assert.equal((await call(ok, {})).status, 503);
+  assert.equal((await call(ok, env, "https://evil.test")).status, 403);
+  assert.equal((await call({ ...ok, message: "" })).status, 400);
+  assert.equal((await call({ ...ok, page_path: null })).status, 400);
+  assert.equal((await call({ ...ok, email: "x" })).status, 400);
+  assert.equal((await call({ ...ok, website: "spam" })).status, 201);
+  assert.equal(n, 1);
+  reply = () => Response.json({ message: "rate_limited" }, { status: 400 });
+  assert.equal((await call(ok)).status, 429);
+  reply = () => { throw new Error("réseau"); };
+  assert.equal((await call(ok)).status, 502);
+});
