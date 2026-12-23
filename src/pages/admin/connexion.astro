@@ -1,0 +1,24 @@
+---
+import L from "../../layouts/AdminLayout.astro";
+---
+<L title="Connexion">
+  <main class="login">
+    <p class="brand">G-Riel IT Garden</p>
+    <h1>Administration</h1>
+    <p id="status" role="alert"></p>
+    <form id="login" method="post">
+      <label>Adresse e-mail <input name="email" type="email" autocomplete="username" required /></label>
+      <label>Mot de passe <input name="password" type="password" autocomplete="current-password" required /></label>
+      <button>Continuer</button>
+    </form>
+    <form id="mfa" method="post" hidden>
+      <div id="enroll" hidden>
+        <p>Scannez ce code avec votre application d’authentification.</p>
+        <img id="qr" alt="Code QR d’activation" width="180" height="180" />
+        <p>Saisie manuelle : <code id="secret"></code></p>
+      </div>
+      <label>Code à 6 chiffres <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="\d{6}" required /></label>
+      <button>Se connecter</button>
+    </form>
+  </main>
+</L>

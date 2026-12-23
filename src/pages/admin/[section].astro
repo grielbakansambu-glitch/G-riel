@@ -1,0 +1,14 @@
+---
+import L from "../../layouts/AdminLayout.astro";
+import Nav from "../../components/admin/AdminNav.astro";
+export const getStaticPaths = () => [["services", "État des services"], ["parametres", "Paramètres"], ["acces", "Gestion des accès"], ["journal", "Journal d’activité"]].map(([section, title]) => ({ params: { section }, props: { title } }));
+const { section } = Astro.params;
+const { title } = Astro.props;
+---
+<L title={title}>
+  <script is:inline src="/admin-assets/config.js" defer></script>
+  <div class="shell">
+    <Nav active={`/admin/${section}/`} />
+    <main><h1>{title}</h1><p id="status" role="status">Chargement…</p><div id="view" class="scroll" data-section={section}></div></main>
+  </div>
+</L>

@@ -97,6 +97,8 @@ function build(LANG) {
   const chrome = htmlByRoute.get(`/${LANG}/`) ?? "";
   for (const part of chrome.matchAll(/<(header|footer)[\s\S]*?<\/\1>/g))
     for (const m of part[0].matchAll(/<a\s[^>]*href="([^"]*)"/g)) { const t = normalize(decode(m[1])); if (t) inbound.add(t); }
+  // Ouverte par script depuis les pages internes : accessible, mais sans lien éditorial à dessiner.
+  inbound.add(`/${LANG}/feedback/`);
   for (const n of nodes.values()) n.isOrphan = n.group !== "root" && !inbound.has(n.id);
 
   const nodeList = [...nodes.values()].sort((a, b) => a.id.localeCompare(b.id));

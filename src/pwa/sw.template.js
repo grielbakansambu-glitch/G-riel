@@ -61,6 +61,7 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET" || request.headers.has("range")) return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  if (/^\/(admin|api)(\/|$)/.test(url.pathname)) return; // privé : jamais mis en cache
   if (url.pathname === "/sw.js" || url.pathname.toLowerCase().endsWith(".pdf")) return;
 
   if (request.mode === "navigate") {
