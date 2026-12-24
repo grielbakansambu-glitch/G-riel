@@ -16,6 +16,8 @@
     return table;
   };
   get("/admin/inventory.json").then(({ pages, documents, generatedAt, coherence }) => {
+    $("k-pages").textContent = pages.length; $("k-docs").textContent = documents.length;
+    $("k-labs").textContent = pages.filter((p) => /lab/i.test(p.category)).length;
     const has = (code) => pages.reduce((n, p) => n + p.issues.filter((i) => i.code === code).length, 0);
     const problems = pages.filter((p) => p.issues.some((i) => i.level === "problem")).length;
     const gap = coherence.mapWithoutPage.length + coherence.sitemapWithoutPage.length;
@@ -27,6 +29,7 @@
   }).catch((e) => $("site").replaceChildren(e.message));
   get("/api/admin/overview").then(({ feedback: f, services }) => {
     $("services").replaceChildren(rows(services));
+    if (f) $("k-fb").textContent = f.total;
     if (!f) return $("feedback").replaceChildren("Service indisponible.");
     if (!f.total) return $("feedback").replaceChildren("Aucun retour reçu pour le moment.");
     $("feedback").replaceChildren(el("p", `${f.total} retour(s) reçu(s)`),
@@ -34,4 +37,14 @@
       rows([["Général", f.source.general], ["Page", f.source.page], ["LABS", f.source.lab]], f.total),
       el("a", "Ouvrir la boîte de réception", { href: "/admin/retours/" }));
   }).catch((e) => { $("services").replaceChildren(e.message); $("feedback").replaceChildren(e.message); });
+  get("/api/admin/feedback?page=1").then(({ rows: list }) => {
+    if (!list.length) return $("recent").replaceChildren("Aucun retour récent.");
+    const ul = el("ul");
+    for (const f of list.slice(0, 4)) {
+      const li = el("li");
+      li.append(el("a", f.message.slice(0, 60), { href: "/admin/retours/?id=" + encodeURIComponent(f.id) }), el("small", new Date(f.created_at).toLocaleString("fr-FR")));
+      ul.append(li);
+    }
+    $("recent").replaceChildren(ul);
+  }).catch((e) => $("recent").replaceChildren(e.message));
 })();

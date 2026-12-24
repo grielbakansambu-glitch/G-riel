@@ -1,10 +1,29 @@
 ---
 const { active } = Astro.props;
-const links = [["/admin/", "Vue générale"], ["/admin/retours/", "Retours"], ["/admin/inventaire/", "Inventaire"], ["/admin/ia/", "Assistant IA"], ["/admin/services/", "Services"], ["/admin/parametres/", "Paramètres"], ["/admin/acces/", "Accès"], ["/admin/journal/", "Journal"]];
+const links = [
+  ["/admin/", "Tableau de bord", "M3 11l9-8 9 8v10h-6v-6H9v6H3z"],
+  ["/admin/retours/", "Retours & avis", "M3 4h18v13H9l-6 4z"],
+  ["/admin/inventaire/", "Inventaire", "M4 4h16v4H4zm0 6h16v4H4zm0 6h16v4H4z"],
+  ["/admin/ia/", "Assistant IA", "M12 2l2.5 7.500L22 12l-7.500 2.500L12 22l-2.500-7.500L2 12l7.500-2.500z"],
+  ["/admin/services/", "Services", "M13 2L4 14h7l-1 8 10-13h-7z"],
+  ["/admin/parametres/", "Paramètres", "M3 6h10V3h4v3h4v2h-4v3h-4V8H3zm0 10h4v-3h4v3h10v2H11v3H7v-3H3z"],
+  ["/admin/acces/", "Accès", "M12 3a4 4 0 110 8 4 4 0 010-8zM4 21c0-10 16-10 16 0z"],
+  ["/admin/journal/", "Journal", "M5 3h14v18H5zm3 4v2h8V7zm0 4v2h8v-2zm0 4v2h5v-2z"],
+];
 ---
-<nav aria-label="Administration">
-  <p class="brand">G-Riel IT Garden</p>
-  {links.map(([href, label]) => <a href={href} aria-current={href === active ? "page" : undefined}>{label}</a>)}
-  <a href="/fr/">Voir le site</a>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<nav class="side" aria-label="Administration">
+  <p class="brand"><img src="/admin-assets/logo.webp" alt="" width="52" height="52" /><span>G-Riel<br />IT Garden<small>Admin V2</small></span></p>
+  <div class="links">
+    {links.map(([href, label, d]) => <a href={href} aria-current={href === active ? "page" : undefined}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>{label}</a>)}
+    <a href="/fr/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h7v2H7v10h10v-5h2v7H5zm9-2h7v7h-2V6l-8 8-1-1 8-8h-4z" /></svg>Voir le site</a>
+  </div>
+  <p class="motto">Learn. Build.<br />Document. Evolve.</p>
   <button id="logout">Se déconnecter</button>
 </nav>
+<header class="top">
+  <form class="search" action="/admin/inventaire/" role="search"><input id="search" type="search" name="q" aria-label="Rechercher une page" placeholder="Rechercher une page… (Ctrl + K)" /></form>
+  <a class="bell" href="/admin/retours/" aria-label="Retours"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 016 6v6l2 2v1H4v-1l2-2V9a6 6 0 016-6zm-2 16h4a2 2 0 01-4 0z" /></svg><b id="badge" hidden></b></a>
+  <button id="theme" type="button" aria-label="Thème sombre" aria-pressed="false">◐</button>
+  <span class="who"><img src="/admin-assets/profile.webp" alt="" width="40" height="40" />G-Riel</span>
+</header>

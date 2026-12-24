@@ -45,3 +45,19 @@ if ($("logout")) {
   }).catch((e) => (e.status === 401 ? leave() : say(e.message)));
   $("logout").addEventListener("click", () => api("/api/auth/logout", {}).then(leave).catch((e) => say("Déconnexion impossible : " + e.message)));
 }
+const setTheme = (dark) => { document.documentElement.dataset.theme = dark ? "dark" : "light"; $("theme")?.setAttribute("aria-pressed", dark); };
+try { setTheme(localStorage.getItem("admin-theme") === "dark"); } catch {}
+$("theme")?.addEventListener("click", () => {
+  const dark = document.documentElement.dataset.theme !== "dark";
+  setTheme(dark);
+  try { localStorage.setItem("admin-theme", dark ? "dark" : "light"); } catch {}
+});
+addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k" && $("search")) { e.preventDefault(); $("search").focus(); } });
+if ($("date")) {
+  const tick = () => { const d = new Date(); $("date").textContent = d.toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" }); $("time").textContent = d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }); };
+  tick(); setInterval(tick, 30000);
+}
+if ($("badge")) fetch("/api/admin/overview").then((r) => (r.ok ? r.json() : null)).then((d) => {
+  const n = d?.feedback?.status.new;
+  if (n) { $("badge").textContent = n; $("badge").hidden = false; $("badge").parentElement.setAttribute("aria-label", `Retours : ${n} nouveau(x)`); }
+}).catch(() => {});
