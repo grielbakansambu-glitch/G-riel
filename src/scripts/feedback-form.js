@@ -95,15 +95,16 @@ else {
   // Entrées discrètes ajoutées par script : ni accueil modifié, ni lien artificiel dans la carte.
   const entry = (text, run) => Object.assign(document.createElement("button"), { type: "button", className: "fb-link", innerHTML: icon(BUBBLE) + `<span>${text}</span>`, onclick: run });
   const host = document.querySelector(".doc-container") || document.querySelector(".gi-page"), kind = host?.closest("[data-doc]")?.dataset.doc;
-  if (host && kind !== "lab") {
-    const bar = Object.assign(document.createElement("aside"), { className: "fb-entry" });
-    bar.append(entry(t("Donner un retour sur cette page", "Give feedback on this page"), () => openFeedback("page")));
-    host.append(bar);
-  }
   const menu = document.querySelector(".footer-nav ul");
   if (menu) {
-    const item = document.createElement("li");
-    item.append(entry(general, () => openFeedback("general")));
-    menu.append(item);
+    const generalItem = document.createElement("li");
+    generalItem.append(entry(general, () => openFeedback("general")));
+    menu.append(generalItem);
+
+    if (host && kind !== "lab") {
+      const pageItem = document.createElement("li");
+      pageItem.append(entry(t("Donner un retour sur cette page", "Give feedback on this page"), () => openFeedback("page")));
+      menu.append(pageItem);
+    }
   } else if (host) host.append(entry(general, () => openFeedback("general")));
 }
