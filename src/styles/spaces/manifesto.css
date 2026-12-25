@@ -1,0 +1,471 @@
+﻿/* ==========================================================
+   G-RIEL — MANIFESTE
+   Composition éditoriale FR / EN
+   Feuille isolée : manifesto.css
+   ========================================================== */
+
+.doc-container {
+  --manifest-ink: #102d49;
+  --manifest-blue: #0756a4;
+  --manifest-gold: #c69a36;
+  --manifest-muted: #64748b;
+  --manifest-line: #dce5ee;
+  --manifest-paper: #f7f9fc;
+}
+
+/* 01 — INTRODUCTION */
+
+.doc-container > .notes-hero.profile-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(300px, 38vw, 440px);
+  margin: 0 0 clamp(2rem, 5vw, 4rem);
+  padding: clamp(2rem, 7vw, 5.5rem);
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--manifest-ink);
+  background:
+    radial-gradient(circle at 85% 20%, rgba(91,157,229,.15), transparent 34%),
+    linear-gradient(135deg, #f2f7fc 0%, #ffffff 58%, #eaf2fa 100%);
+  border: 1px solid #e1eaf3;
+  border-radius: 0 0 26px 26px;
+}
+
+.doc-container > .notes-hero.profile-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: clamp(-3rem, 5vw, 4rem);
+  bottom: -7rem;
+  width: clamp(180px, 30vw, 390px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(7,86,164,.13);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 28px rgba(7,86,164,.025),
+    0 0 0 58px rgba(7,86,164,.02);
+}
+
+.doc-container .notes-hero.profile-hero .hero-content {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 760px);
+}
+
+.doc-container > .notes-hero.profile-hero h1 {
+  max-width: 780px;
+  margin: 0 0 1.25rem;
+  color: var(--manifest-ink);
+  font-size: clamp(2.4rem, 5.6vw, 5rem);
+  line-height: 1.04;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+
+.doc-container > .notes-hero.profile-hero p {
+  max-width: 620px;
+  margin: 0;
+  color: #52677c;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.85;
+}
+
+.doc-container .notes-hero.profile-hero .badge-tech {
+  margin-bottom: 1.5rem;
+  color: var(--manifest-blue);
+  background: rgba(7,86,164,.06);
+  border-color: rgba(7,86,164,.2);
+  letter-spacing: .1em;
+  font-size: .75rem;
+}
+
+/* 02 — CITATION */
+
+.doc-container > .manifest-quote.container {
+  position: relative;
+  width: min(100% - 2rem, 980px);
+  margin: 0 auto clamp(4rem, 8vw, 7rem);
+  padding: clamp(2rem, 5vw, 3.75rem) clamp(1.5rem, 5vw, 4rem);
+  background: var(--manifest-paper);
+  border: 0;
+  border-left: 3px solid var(--manifest-gold);
+  border-radius: 0 14px 14px 0;
+}
+
+.doc-container .manifest-quote blockquote {
+  margin: 0;
+  color: var(--manifest-ink);
+  font-size: clamp(1.25rem, 2.7vw, 2rem);
+  font-weight: 600;
+  line-height: 1.65;
+  letter-spacing: -.025em;
+  text-align: center;
+}
+
+/* 03 — RYTHME DES SECTIONS */
+
+.doc-container .profile-section {
+  margin-top: clamp(4rem, 8vw, 7rem);
+  margin-bottom: clamp(4rem, 8vw, 7rem);
+}
+
+.doc-container .profile-section > .section-header {
+  max-width: 760px;
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+}
+
+.doc-container .profile-section > .section-header h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .75rem;
+  margin-bottom: .8rem;
+  color: var(--manifest-ink);
+  font-size: clamp(1.7rem, 3.4vw, 2.65rem);
+  line-height: 1.2;
+  letter-spacing: -.04em;
+}
+
+.doc-container .profile-section > .section-header .accent {
+  color: var(--manifest-gold);
+  font-size: .85em;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.doc-container .profile-section > .section-header p {
+  max-width: 680px;
+  color: var(--manifest-muted);
+  line-height: 1.85;
+}
+
+/* 04 — DOCUMENT PDF */
+
+.doc-container .profile-card {
+  padding: clamp(1.25rem, 3.5vw, 2.5rem);
+  background: #fff;
+  border: 1px solid var(--manifest-line);
+  border-radius: 18px;
+  box-shadow: 0 16px 45px rgba(16,45,73,.055);
+}
+
+.doc-container .pdf-card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.doc-container .pdf-card-grid > div {
+  min-width: 0;
+}
+
+.doc-container .pdf-viewer-container {
+  width: 100%;
+  min-height: 300px;
+  overflow: hidden;
+  background: #edf2f7;
+  border: 1px solid var(--manifest-line);
+  border-radius: 12px;
+}
+
+.doc-container .pdf-viewer-container iframe {
+  display: block;
+  width: 100%;
+  min-height: 480px;
+  border: 0;
+}
+
+.doc-container .profile-card .btn {
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.doc-container .profile-card .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(16,45,73,.12);
+}
+
+/* 05 — CHRONOLOGIE */
+
+.doc-container .timeline-container {
+  max-width: 900px;
+  margin-inline: auto;
+  padding-left: clamp(2rem, 5vw, 3.5rem);
+}
+
+.doc-container .timeline-container::before,
+.doc-container .timeline-container::after {
+  left: .55rem;
+  width: 2px;
+}
+
+.doc-container .timeline-container .timeline-item {
+  padding: 0 0 clamp(2rem, 4vw, 3rem);
+}
+
+.doc-container .timeline-container .timeline-item::before {
+  width: 13px;
+  height: 13px;
+  left: calc(.55rem + 1px - 6.5px - var(--tl-pad));
+  border: 2px solid var(--manifest-blue);
+  background: #fff;
+}
+
+.doc-container .timeline-container .timeline-content {
+  padding: clamp(1rem, 2.5vw, 1.6rem);
+  background: #fff;
+  border: 1px solid var(--manifest-line);
+  border-radius: 12px;
+  box-shadow: 0 7px 22px rgba(16,45,73,.035);
+}
+
+.doc-container .timeline-container .timeline-year {
+  color: var(--manifest-blue);
+  font-size: .9rem;
+  letter-spacing: .06em;
+}
+
+/* 06 — BOXE : DISCIPLINE ET RÉSILIENCE */
+
+.doc-container .semestres-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+.doc-container .semester-card {
+  min-width: 0;
+  padding: 0 0 1.5rem;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--manifest-line);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(16,45,73,.05);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.doc-container .semester-card > a {
+  display: block;
+  overflow: hidden;
+  background: #eaf0f6;
+}
+
+.doc-container .semester-card img.semester-image {
+  display: block;
+  width: 100%;
+  height: clamp(210px, 28vw, 340px);
+  margin: 0;
+  object-fit: cover;
+  object-position: center;
+  border: 0;
+  border-radius: 0;
+  transition: transform .6s ease;
+}
+
+.doc-container .semester-card h3 {
+  margin: 1.4rem 1.5rem .5rem;
+  color: var(--manifest-ink);
+  font-size: 1.35rem;
+  letter-spacing: -.025em;
+}
+
+.doc-container .semester-card .semester-subtitle {
+  display: block;
+  margin: 0 1.5rem;
+  color: var(--manifest-muted);
+  font-size: .95rem;
+  line-height: 1.75;
+}
+
+@media (hover: hover) {
+  .doc-container .semester-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 42px rgba(16,45,73,.11);
+  }
+
+  .doc-container .semester-card:hover img.semester-image {
+    transform: scale(1.035);
+  }
+}
+
+/* 07 — LES HUIT PRINCIPES */
+
+.doc-container .principles-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  background: var(--manifest-line);
+  border: 1px solid var(--manifest-line);
+  border-radius: 16px;
+}
+
+.doc-container .principle-card {
+  display: flex;
+  min-width: 0;
+  min-height: 145px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1rem;
+  padding: clamp(1rem, 2.5vw, 1.7rem);
+  background: #fff;
+  border: 0;
+  border-radius: 0;
+  border-top: 0;
+  transition: background-color .2s ease;
+}
+
+.doc-container .principle-card svg.principle-icon {
+  display: block;
+  width: 27px;
+  height: 27px;
+  min-width: 27px;
+  max-width: 27px;
+  flex: 0 0 27px;
+  overflow: visible;
+  color: var(--manifest-blue);
+  stroke-width: 1.65;
+}
+
+.doc-container .principle-card span {
+  color: var(--manifest-ink);
+  font-size: .98rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+@media (hover: hover) {
+  .doc-container .principle-card:hover {
+    background: #f3f8fd;
+  }
+
+  .doc-container .principle-card:hover svg {
+    color: var(--manifest-gold);
+  }
+}
+
+/* 08 — ENGAGEMENT FINAL */
+
+.doc-container > section:has(> .engagement-box) {
+  margin-top: clamp(4rem, 8vw, 7rem);
+  margin-bottom: clamp(4rem, 8vw, 6rem);
+}
+
+.doc-container .engagement-box {
+  position: relative;
+  max-width: 1000px;
+  margin-inline: auto;
+  padding: clamp(2rem, 5vw, 4rem);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(91,157,229,.13), transparent 35%),
+    #f2f7fc;
+  border: 1px solid #dce8f4;
+  border-radius: 20px;
+}
+
+.doc-container .engagement-box h2 {
+  margin-top: 0;
+  color: var(--manifest-ink);
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  letter-spacing: -.04em;
+}
+
+.doc-container .engagement-box p {
+  max-width: 720px;
+  color: #52677c;
+  font-size: 1.05rem;
+  line-height: 1.9;
+}
+
+.doc-container .engagement-box strong {
+  color: var(--manifest-ink);
+}
+
+/* 09 — FIN DE PAGE */
+
+.doc-container .manifest-meta-footer {
+  margin-top: 3rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--manifest-line);
+  color: var(--manifest-muted);
+  font-size: .85rem;
+}
+
+.doc-container .profile-return-section {
+  margin: 2rem auto 4rem;
+  text-align: center;
+}
+
+/* 10 — RESPONSIVE */
+
+@media (max-width: 900px) {
+  .doc-container .principles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .doc-container .pdf-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .doc-container .pdf-viewer-container iframe {
+    min-height: 420px;
+  }
+}
+
+@media (max-width: 600px) {
+  .doc-container > .notes-hero.profile-hero {
+    min-height: 300px;
+    padding: 2.5rem 1.4rem;
+    border-radius: 0 0 18px 18px;
+  }
+
+  .doc-container > .notes-hero.profile-hero h1 {
+    font-size: clamp(2.2rem, 10vw, 3.2rem);
+  }
+
+  .doc-container > .manifest-quote.container {
+    width: calc(100% - 2rem);
+    padding: 1.75rem 1.2rem;
+  }
+
+  .doc-container .manifest-quote blockquote {
+    font-size: 1.2rem;
+  }
+
+  .doc-container .semestres-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .doc-container .semester-card img.semester-image {
+    height: 260px;
+  }
+
+  .doc-container .principles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .doc-container .principle-card {
+    min-height: 120px;
+    padding: 1.1rem;
+  }
+
+  .doc-container .engagement-box {
+    padding: 1.75rem 1.25rem;
+  }
+
+  .doc-container .pdf-viewer-container iframe {
+    min-height: 350px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doc-container .semester-card,
+  .doc-container .semester-card img,
+  .doc-container .principle-card,
+  .doc-container .profile-card .btn {
+    transition: none;
+  }
+}
