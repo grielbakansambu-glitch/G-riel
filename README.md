@@ -1,44 +1,203 @@
-# G-RIEL IT Garden — V2 (version finale)
+# G-RIEL IT Garden — V2
 
-Jardin numérique de Gabriel Bakansambu : notes, Home Lab, projets, publications, laboratoires, carte interactive.
-Site statique **Astro 7** (FR + EN), recherche **Pagefind**, PWA, assistant G-RIEL.
+<p align="center">
+  <strong>Un jardin numérique personnel</strong>
+</p>
 
-> La page d'accueil (`/fr/`, `/en/`, `/`) est la référence visuelle du projet et n'a **pas** été modifiée dans cette mission
-> (SHA-256 des trois fichiers construits identiques à l'état initial, 0 pixel de différence — voir `docs/V2-FINAL-RAPPORT.md`).
+<p align="center">
+  Apprendre · Construire · Documenter · Évoluer
+</p>
 
-## Installation et lancement
+<p align="center">
+  <a href="https://g-riel.pages.dev">
+    🌱 Explorer G-RIEL IT Garden
+  </a>
+</p>
 
-Prérequis : **Node.js ≥ 22.12**.
+---
 
-```sh
-npm ci            # installe exactement les dépendances du package-lock.json
-npm run dev       # serveur de développement (http://localhost:4321)
-npm run build     # build complet : astro build → pagefind → carte (FR+EN) → sitemap → service worker
-npm run preview   # prévisualise dist/ (après npm run build)
+## 🌿 Présentation
+
+**G-RIEL IT Garden** est un jardin numérique personnel créé par Gabriel Bakansambu, étudiant en Informatique et Technologie à l'ISP Mbanza-Ngungu, en République démocratique du Congo.
+
+C'est un espace évolutif consacré à l'apprentissage, à la documentation des connaissances, à l'expérimentation technologique et au partage de ressources et de réalisations.
+
+Le jardin rassemble des notes personnelles, des laboratoires techniques, des projets, des publications académiques et des réflexions.
+
+Il ne s'agit pas d'un portfolio classique ni d'une simple vitrine de réalisations. Son objectif est de conserver le processus d'apprentissage, de construction, de compréhension et de documentation.
+
+## 🌱 Une approche : le jardin numérique
+
+Un jardin numérique considère les connaissances comme quelque chose qui grandit avec le temps.
+
+Un contenu peut être incomplet, révisé, enrichi, réorganisé ou consulté à nouveau à mesure que la compréhension évolue.
+
+G-RIEL IT Garden adopte cette approche en proposant un espace où l'apprentissage et l'expérimentation coexistent avec une documentation plus structurée.
+
+Sa ligne directrice :
+
+> Apprendre. Construire. Documenter. Évoluer.
+
+## 🧭 Les espaces du jardin
+
+Le jardin comprend plusieurs espaces complémentaires :
+
+| Espace | Description |
+|---|---|
+| Notes | Documentation personnelle, réflexions et traces d'apprentissage. |
+| Projets | Présentation de projets et de travaux pratiques. |
+| Laboratoires | Expérimentations techniques et explorations pratiques. |
+| Home Lab | Documentation liée aux systèmes et aux environnements techniques. |
+| Publications | Documents académiques et pédagogiques. |
+| Carte interactive | Exploration visuelle des contenus du jardin. |
+
+### Fonctionnalités
+
+- **Recherche :** recherche plein texte dans les contenus indexés.
+- **Assistant G-RIEL :** assistant intégré au jardin.
+- **Interface bilingue :** contenus disponibles en français et en anglais.
+- **Progressive Web App :** possibilité d'installer le jardin sur les appareils compatibles.
+- **Espaces interactifs :** outils et fonctionnalités destinés à enrichir l'exploration des contenus.
+
+Le jardin et ses fonctionnalités peuvent continuer à évoluer.
+
+## 🏗️ Une nouvelle génération : V2
+
+La version 2 représente une nouvelle génération architecturale de G-RIEL IT Garden.
+
+Après plusieurs expérimentations et une première reconstruction autonome en HTML, CSS et JavaScript, cette version introduit une architecture basée sur **Astro**.
+
+L'objectif est d'améliorer l'organisation, la maintenabilité, la navigation et l'évolution du jardin tout en préservant son identité initiale.
+
+Cette évolution ne consiste pas uniquement à changer de technologie : elle permet de mieux structurer les contenus et de développer de nouveaux espaces.
+
+## 🛠️ Technologies
+
+| Technologie | Utilisation |
+|---|---|
+| Astro 7 | Architecture du site |
+| HTML5 | Structure des pages |
+| CSS3 | Présentation visuelle |
+| JavaScript | Fonctionnalités interactives |
+| Pagefind | Recherche plein texte |
+| Git | Gestion des versions |
+| GitHub | Hébergement du code source |
+| Cloudflare Pages | Déploiement du site |
+| Supabase | Services de données distants pour certaines fonctionnalités |
+
+D'autres outils interviennent dans la génération des contenus, l'optimisation des images, les diagrammes et les processus de production.
+
+## 🚀 Installation et développement
+
+### Prérequis
+
+- Node.js ≥ 22.12
+- npm
+
+### Cloner le dépôt
+
+```bash
+git clone <repository-url>
+cd <repository-directory>
 ```
 
-Le dossier `dist/` est entièrement généré. Aucune variable d'environnement n'est nécessaire. Aucun secret n'est stocké dans le dépôt.
+### Installer les dépendances
 
-## Organisation
+```bash
+npm ci
+```
 
-| Dossier | Contenu |
+### Lancer le serveur de développement
+
+```bash
+npm run dev
+```
+
+Le serveur local est accessible à l'adresse :
+
+```text
+http://localhost:4321
+```
+
+### Construire le projet
+
+```bash
+npm run build
+```
+
+Le processus génère le site statique et ses ressources de production, notamment les index de recherche, la carte interactive, le sitemap et le service worker.
+
+### Prévisualiser la version de production
+
+```bash
+npm run preview
+```
+
+Cette commande permet de prévisualiser le contenu généré dans le dossier `dist/`.
+
+## 📁 Organisation du projet
+
+| Dossier | Description |
 |---|---|
-| `src/pages/fr`, `src/pages/en` | Routes (33 pages par langue). Les pages EN réutilisent les mêmes gabarits que les pages FR. |
-| `src/data/pages/fr`, `src/data/pages/en` | Contenus HTML. **`fr` est la source** ; `en` est **généré** (voir `docs/I18N.md`). |
-| `src/i18n/en-dict.json` | Dictionnaire FR → EN (1 050 chaînes) utilisé pour produire les contenus anglais. |
-| `src/layouts` | `Layout.astro` (partagé avec l'accueil — non modifié), `DocLayout.astro` (pages internes), `ReadingLayout.astro` (Notes). |
-| `src/styles` | `ui.css` + `pages.css` (système V3), `spaces/*.css` (une composition par espace), `notes.css`, `doc.css` (socle hérité). |
-| `src/scripts` | `ui-enhance.js`, `reading-tools.js`, `notes-v3.js`, `garden-map-v3.js`, `labs.js`, … |
-| `src/components` | `GardenMap`, `NotesPage` (bilingues), `ui/Icon`, `ui/Img`, … |
-| `public/assets` | Images (+ `images/opt/` : dérivés WebP), PDF, diagrammes SVG. |
-| `scripts/` | Outils de build et de production : carte, sitemap, service worker, traduction, optimisation d'images. |
-| `functions/` | Fonctions Cloudflare Pages (non modifiées). |
-| `docs/` | Rapports, conception, internationalisation, déploiement. |
+| `src/pages/fr` | Routes françaises |
+| `src/pages/en` | Routes anglaises |
+| `src/data/pages/fr` | Contenus français principaux |
+| `src/data/pages/en` | Contenus anglais générés |
+| `src/i18n` | Ressources d'internationalisation |
+| `src/layouts` | Gabarits partagés des pages |
+| `src/styles` | Styles globaux et propres aux espaces |
+| `src/scripts` | Fonctionnalités interactives et utilitaires |
+| `src/components` | Composants Astro réutilisables |
+| `public/assets` | Images, PDF et diagrammes |
+| `scripts` | Scripts de construction et de production |
+| `functions` | Fonctions Cloudflare Pages |
+| `docs` | Documentation technique |
 
-## Points d'attention
+## 🌍 Gestion des langues
 
-- `public/assets/PDF/isp/s1/angla-1.pdf` (28 Mo) est servi par Cloudflare R2 via `functions/` : il n'existe pas dans `public/` (voir `docs/deployment-cloudflare.md`).
-- Les labs enregistrent les avis via Supabase (service distant, non modifié).
-- Régénérer les contenus anglais après toute modification d'un contenu français : `python3 scripts/i18n-extract.py build` (voir `docs/I18N.md`).
-- Régénérer les images optimisées : `npm i --no-save sharp && node scripts/optimize-images.mjs`.
-- Régénérer les diagrammes : `mmdc -i src/diagrams/architecture.fr.mmd -o public/assets/diagrams/architecture.fr.svg` (idem `en`).
+Le jardin est disponible en français et en anglais.
+
+Le français constitue la source principale des contenus. Les contenus anglais sont générés à travers le système d'internationalisation du projet.
+
+Après toute modification d'un contenu français, les contenus anglais doivent être régénérés avec :
+
+```bash
+python3 scripts/i18n-extract.py build
+```
+
+Pour plus d'informations, consulter :
+
+```text
+docs/I18N.md
+```
+
+## ⚙️ Notes techniques
+
+- Le fichier `public/assets/PDF/isp/s1/angla-1.pdf` est servi par Cloudflare R2 à travers les fonctions du projet. Il n'est pas directement stocké dans `public/`.
+- Certaines fonctionnalités de retour des laboratoires utilisent Supabase comme service distant.
+- Les images optimisées peuvent être régénérées à l'aide du script prévu à cet effet.
+- Les diagrammes Mermaid peuvent être régénérés avec les outils de construction correspondants.
+
+La documentation du dossier `docs/` contient des informations complémentaires relatives au déploiement, à l'internationalisation et au développement.
+
+## 👤 Auteur
+
+**Gabriel Bakansambu Basikila**
+
+Étudiant en Informatique et Technologie  
+ISP Mbanza-Ngungu  
+République démocratique du Congo
+
+G-RIEL IT Garden est un projet personnel indépendant qui documente un parcours continu d'apprentissage, d'expérimentation et de partage des connaissances.
+
+## 🌐 Explorer le jardin
+
+**Site Web :** https://g-riel.pages.dev
+
+## 📜 Licence et utilisation
+
+G-RIEL IT Garden est un projet personnel principalement destiné à l'apprentissage, à l'expérimentation, à la documentation et au partage de certaines ressources.
+
+Veuillez consulter les ressources individuelles et les fichiers du dépôt pour connaître leurs conditions d'utilisation respectives.
+
+© 2026 Gabriel Bakansambu Basikila
