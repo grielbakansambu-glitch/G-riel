@@ -37,10 +37,356 @@ const navigation = [
   },
 ];
 
+interface CommunityResource {
+  id: string;
+  name: string;
+  shortName: string;
+  href: string;
+  displayUrl: string;
+  logo: "obsidian" | "gallery" | "forum" | "history" | "quartz" | "logseq" | "github";
+  description: {
+    fr: string;
+    en: string;
+  };
+}
+
+const resources: CommunityResource[] = [
+  {
+    id: "obsidian",
+    name: "Obsidian",
+    shortName: "OBSIDIAN",
+    href: "https://obsidian.md/",
+    displayUrl: "obsidian.md",
+    logo: "obsidian",
+    description: {
+      fr: "Un espace de travail personnel permettant de créer, organiser et relier des notes et des connaissances.",
+      en: "A personal workspace for creating, organizing, and linking notes and knowledge.",
+    },
+  },
+  {
+    id: "obsidian-garden-gallery",
+    name: "Obsidian Garden Gallery",
+    shortName: "OBSIDIAN GARDEN GALLERY",
+    href: "https://vaults.obsidian-community.com/digital-gardens",
+    displayUrl: "vaults.obsidian-community.com/digital-gardens",
+    logo: "gallery",
+    description: {
+      fr: "Une galerie de jardins numériques permettant de découvrir des espaces de connaissances construits avec Obsidian.",
+      en: "A digital garden gallery for discovering knowledge spaces built with Obsidian.",
+    },
+  },
+  {
+    id: "obsidian-community",
+    name: "La Communauté Obsidian",
+    shortName: "LA COMMUNAUTÉ",
+    href: "https://forum.obsidian.md/",
+    displayUrl: "forum.obsidian.md",
+    logo: "forum",
+    description: {
+      fr: "Un espace communautaire d'échange, de discussion et de partage autour d'Obsidian et de ses usages.",
+      en: "A community forum for discussion, exchange, and sharing around Obsidian and its workflows.",
+    },
+  },
+  {
+    id: "digital-garden-history",
+    name: "Jardins numériques — Digital Garden History",
+    shortName: "JARDINS NUMÉRIQUES",
+    href: "https://maggieappleton.com/garden-history",
+    displayUrl: "maggieappleton.com/garden-history",
+    logo: "history",
+    description: {
+      fr: "Une ressource consacrée à l'histoire, aux principes et à l'évolution du concept de jardin numérique.",
+      en: "A resource dedicated to the history, principles, and evolution of the digital garden concept.",
+    },
+  },
+  {
+    id: "quartz",
+    name: "Quartz",
+    shortName: "QUARTZ",
+    href: "https://quartz.jzhao.xyz/",
+    displayUrl: "quartz.jzhao.xyz",
+    logo: "quartz",
+    description: {
+      fr: "Un générateur de sites statiques permettant de publier des notes Markdown sous forme de jardin numérique interconnecté.",
+      en: "A static site generator for publishing Markdown notes as an interconnected digital garden.",
+    },
+  },
+  {
+    id: "logseq",
+    name: "Logseq",
+    shortName: "LOGSEQ",
+    href: "https://logseq.com/",
+    displayUrl: "logseq.com",
+    logo: "logseq",
+    description: {
+      fr: "Un outil de gestion des connaissances et de prise de notes orienté vers les liens entre les idées.",
+      en: "A knowledge management and note-taking tool focused on connections between ideas.",
+    },
+  },
+  {
+    id: "github-garden",
+    name: "GitHub Garden",
+    shortName: "GITHUB GARDEN",
+    href: "https://github.com/topics/digital-garden",
+    displayUrl: "github.com/topics/digital-garden",
+    logo: "github",
+    description: {
+      fr: "Un espace de découverte de projets open source et de dépôts GitHub consacrés aux jardins numériques.",
+      en: "A discovery hub for open-source projects and GitHub repositories dedicated to digital gardens.",
+    },
+  },
+];
+
+const defaultIndex = 1; // Obsidian Garden Gallery sélectionné par défaut
+const initialResource = resources[defaultIndex];
+
 const currentYear = new Date().getFullYear();
+
+const i18n = {
+  sectionTitle: isEnglish ? "COMMUNITIES & RESOURCES" : "COMMUNAUTÉS & RESSOURCES",
+  sectionSubtitle: isEnglish
+    ? "Resources and communities that support digital gardens."
+    : "Les ressources et communautés qui soutiennent les jardins numériques",
+  prevLabel: isEnglish ? "Previous resource" : "Ressource précédente",
+  nextLabel: isEnglish ? "Next resource" : "Ressource suivante",
+  carouselLabel: isEnglish ? "Digital garden communities and resources" : "Communautés et ressources des jardins numériques",
+  linkPrefix: isEnglish ? "Link" : "Lien",
+  ctaLabel: isEnglish ? "Explore" : "Explorer",
+  panelLabel: isEnglish ? "Selected resource details" : "Détails de la ressource sélectionnée",
+};
 ---
 
-<footer class="site-footer">
+<footer class="site-footer" data-footer-root>
+  <!-- Section COMMUNAUTÉS & RESSOURCES (allégée, translucide, avec chevauchement réel) -->
+  <section
+    class="communities-section"
+    aria-labelledby="communities-heading"
+    data-resources={JSON.stringify(resources)}
+    data-locale={isEnglish ? "en" : "fr"}
+    data-initial-index={defaultIndex}
+  >
+    <div class="communities-backdrop" aria-hidden="true"></div>
+
+    <div class="communities-inner">
+      <header class="communities-header">
+        <h2 id="communities-heading" class="communities-title">
+          {i18n.sectionTitle}
+        </h2>
+        <p class="communities-subtitle">
+          {i18n.sectionSubtitle}
+        </p>
+      </header>
+
+      <div class="carousel-shell" role="region" aria-roledescription="carousel" aria-label={i18n.carouselLabel}>
+        <button
+          type="button"
+          class="carousel-arrow carousel-arrow--prev"
+          aria-label={i18n.prevLabel}
+          data-carousel-prev
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M15 18l-6-6 6-6"
+            />
+          </svg>
+        </button>
+
+        <div class="carousel-track" role="tablist" aria-label={i18n.carouselLabel} data-carousel-track>
+          {resources.map((item, index) => {
+            const isActive = index === defaultIndex;
+            return (
+              <button
+                type="button"
+                role="tab"
+                id={`resource-tab-${item.id}`}
+                aria-selected={isActive ? "true" : "false"}
+                aria-controls="resource-detail-panel"
+                tabindex={isActive ? 0 : -1}
+                class:list={["resource-tile", { "is-active": isActive }]}
+                data-resource-index={index}
+                aria-label={item.name}
+              >
+                <span class="resource-logo" aria-hidden="true">
+                  {item.logo === "obsidian" && (
+                    <svg viewBox="0 0 24 24" role="img">
+                      <path
+                        fill="#a882ff"
+                        d="M16.923 1.385a1.5 1.5 0 0 0-1.91-.37l-4.53 2.718a1.5 1.5 0 0 0-.627.768l-2.09 5.573a1.5 1.5 0 0 0 .145 1.335l4.467 6.968a1.5 1.5 0 0 0 .876.647l4.265 1.138a1.5 1.5 0 0 0 1.84-1.09l1.564-6.066a1.5 1.5 0 0 0-.235-1.242L16.923 1.385z"
+                      />
+                      <path
+                        fill="#7c3aed"
+                        d="M11.615 10.615 7.911 11.41l4.467 6.968a1.5 1.5 0 0 0 .876.647l1.396.373-3.035-8.783z"
+                      />
+                      <path
+                        fill="#c4b5fd"
+                        fill-opacity="0.85"
+                        d="M16.923 1.385a1.5 1.5 0 0 0-1.91-.37l-4.53 2.718a1.5 1.5 0 0 0-.627.768L11.615 10.615l5.308-9.23z"
+                      />
+                      <path
+                        fill="#5b21b6"
+                        fill-opacity="0.8"
+                        d="m11.615 10.615 3.035 8.783 2.869.765a1.5 1.5 0 0 0 1.84-1.09l1.564-6.066a1.5 1.5 0 0 0-.235-1.242l-9.073-1.15z"
+                      />
+                    </svg>
+                  )}
+
+                  {item.logo === "gallery" && (
+                    <svg viewBox="0 0 48 48" role="img">
+                      <rect x="7" y="8" width="15" height="14" rx="2.5" fill="rgba(255,255,255,0.08)" stroke="#f8fafc" stroke-width="2.3" />
+                      <circle cx="12" cy="13" r="1.8" fill="#f8fafc" />
+                      <path d="M9.5 19.5l4-4 3 3 2.5-2.2 1 3.2" fill="none" stroke="#f8fafc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                      <rect x="26" y="8" width="15" height="14" rx="2.5" fill="rgba(255,255,255,0.08)" stroke="#f8fafc" stroke-width="2.3" />
+                      <path d="M29 19l4.5-5 3.5 3.5 2-2" fill="none" stroke="#f8fafc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                      <rect x="7" y="26" width="15" height="14" rx="2.5" fill="rgba(255,255,255,0.08)" stroke="#f8fafc" stroke-width="2.3" />
+                      <path d="M10 37l4-4.5 3 3 2.5-2" fill="none" stroke="#f8fafc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                      <rect x="26" y="26" width="15" height="14" rx="2.5" fill="rgba(255,255,255,0.08)" stroke="#f8fafc" stroke-width="2.3" />
+                      <path d="M26 33h15M33.5 26v14" stroke="#f8fafc" stroke-width="2" />
+                    </svg>
+                  )}
+
+                  {item.logo === "forum" && (
+                    <svg viewBox="0 0 24 24" role="img">
+                      <path
+                        fill="rgba(168,130,255,0.18)"
+                        stroke="#c4b5fd"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M7.5 17.5 4 20V6.5A2.5 2.5 0 0 1 6.5 4h7A2.5 2.5 0 0 1 16 6.5V15a2.5 2.5 0 0 1-2.5 2.5h-6z"
+                      />
+                      <path
+                        fill="#a882ff"
+                        fill-opacity="0.24"
+                        stroke="#a882ff"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M16 9.5h1.5A2.5 2.5 0 0 1 20 12v9l-3.5-2.5H11A2.5 2.5 0 0 1 9 17.5"
+                      />
+                    </svg>
+                  )}
+
+                  {item.logo === "history" && (
+                    <svg viewBox="0 0 48 48" role="img">
+                      <path
+                        fill="none"
+                        stroke="#f8fafc"
+                        stroke-width="2.4"
+                        stroke-linecap="round"
+                        d="M24 41V22M24 31c-6 0-10-4-10-9.5 5.5 0 10 3.8 10 9.5zm0-2c6 0 10-4 10-9.5-5.5 0-10 3.8-10 9.5z"
+                      />
+                      <circle cx="24" cy="12" r="4.5" fill="rgba(255,255,255,0.12)" stroke="#f8fafc" stroke-width="2.2" />
+                      <circle cx="15" cy="15.5" r="2.8" fill="none" stroke="#e2e8f0" stroke-width="1.8" />
+                      <circle cx="33" cy="15.5" r="2.8" fill="none" stroke="#e2e8f0" stroke-width="1.8" />
+                    </svg>
+                  )}
+
+                  {item.logo === "quartz" && (
+                    <svg viewBox="0 0 24 24" role="img">
+                      <path
+                        fill="#f8fafc"
+                        d="M12 2L4.5 9.2 12 22l7.5-12.8L12 2zm0 2.65 4.88 4.68H7.12L12 4.65zM6.9 11.1h4.18v7.6L6.9 11.1zm6.02 7.6v-7.6h4.18l-4.18 7.6z"
+                      />
+                    </svg>
+                  )}
+
+                  {item.logo === "logseq" && (
+                    <svg viewBox="0 0 24 24" role="img">
+                      <circle cx="7" cy="16.5" r="3.5" fill="#85c8c8" />
+                      <circle cx="15.5" cy="16.5" r="3.5" fill="#85c8c8" />
+                      <circle cx="11.25" cy="8.5" r="4.5" fill="#d7f3f3" />
+                    </svg>
+                  )}
+
+                  {item.logo === "github" && (
+                    <svg viewBox="0 0 24 24" role="img">
+                      <path
+                        fill="#ffffff"
+                        d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                      />
+                    </svg>
+                  )}
+                </span>
+
+                <span class="resource-label">{item.shortName}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <button
+          type="button"
+          class="carousel-arrow carousel-arrow--next"
+          aria-label={i18n.nextLabel}
+          data-carousel-next
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M9 18l6-6-6-6"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Carte descriptive superposée au sommet du footer original -->
+      <div
+        id="resource-detail-panel"
+        class="resource-panel"
+        role="tabpanel"
+        aria-labelledby={`resource-tab-${initialResource.id}`}
+        aria-label={i18n.panelLabel}
+        data-detail-panel
+      >
+        <p class="resource-desc" data-detail-desc>
+          {isEnglish ? initialResource.description.en : initialResource.description.fr}
+        </p>
+
+        <p class="resource-link-line">
+          <span>{i18n.linkPrefix} : </span>
+          <a
+            href={initialResource.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-detail-url-link
+          >
+            {initialResource.displayUrl}
+          </a>
+        </p>
+
+        <a
+          href={initialResource.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="resource-cta"
+          data-detail-cta
+        >
+          <span data-detail-cta-label>{i18n.ctaLabel}</span>
+          <svg class="cta-arrow" viewBox="0 0 20 20" aria-hidden="true">
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M4 10h12m-5-5l5 5-5 5"
+            />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer original G-RIEL IT Garden (conservé intégralement) -->
   <div class="footer-container">
 
     <!-- 1. Logo et présentation -->
@@ -183,18 +529,413 @@ const currentYear = new Date().getFullYear();
   </div>
 </footer>
 
+<script>
+  interface ClientResource {
+    id: string;
+    href: string;
+    displayUrl: string;
+    description: {
+      fr: string;
+      en: string;
+    };
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-footer-root]").forEach((footer) => {
+    const section = footer.querySelector<HTMLElement>(".communities-section");
+    if (!section) return;
+
+    const rawResources = section.getAttribute("data-resources");
+    if (!rawResources) return;
+
+    const resources = JSON.parse(rawResources) as ClientResource[];
+    const locale = section.getAttribute("data-locale") === "en" ? "en" : "fr";
+    let activeIndex = Number(section.getAttribute("data-initial-index") || 1);
+
+    const track = section.querySelector<HTMLElement>("[data-carousel-track]");
+    const tabs = Array.from(section.querySelectorAll<HTMLButtonElement>("[data-resource-index]"));
+    const prevBtn = section.querySelector<HTMLButtonElement>("[data-carousel-prev]");
+    const nextBtn = section.querySelector<HTMLButtonElement>("[data-carousel-next]");
+    const panel = section.querySelector<HTMLElement>("[data-detail-panel]");
+    const descEl = section.querySelector<HTMLElement>("[data-detail-desc]");
+    const urlLinkEl = section.querySelector<HTMLAnchorElement>("[data-detail-url-link]");
+    const ctaEl = section.querySelector<HTMLAnchorElement>("[data-detail-cta]");
+    const ctaLabelEl = section.querySelector<HTMLElement>("[data-detail-cta-label]");
+
+    function selectResource(
+      index: number,
+      { focusTab = false, scrollIntoView = false }: { focusTab?: boolean; scrollIntoView?: boolean } = {}
+    ) {
+      const total = resources.length;
+      activeIndex = ((index % total) + total) % total;
+      const current = resources[activeIndex];
+
+      tabs.forEach((tab, idx: number) => {
+        const isSelected = idx === activeIndex;
+        tab.classList.toggle("is-active", isSelected);
+        tab.setAttribute("aria-selected", String(isSelected));
+        tab.setAttribute("tabindex", isSelected ? "0" : "-1");
+
+        if (isSelected && scrollIntoView && track) {
+          const tabRect = tab.getBoundingClientRect();
+          const trackRect = track.getBoundingClientRect();
+          const offset = tab.offsetLeft - track.clientWidth / 2 + tab.clientWidth / 2;
+          if (trackRect.width > 0 && tabRect.width > 0) {
+            track.scrollTo({ left: Math.max(0, offset), behavior: "smooth" });
+          }
+        }
+      });
+
+      if (panel) {
+        panel.setAttribute("aria-labelledby", `resource-tab-${current.id}`);
+      }
+      if (descEl) {
+        descEl.textContent = current.description[locale];
+      }
+      if (urlLinkEl) {
+        urlLinkEl.textContent = current.displayUrl;
+        urlLinkEl.setAttribute("href", current.href);
+      }
+      if (ctaEl) {
+        ctaEl.setAttribute("href", current.href);
+      }
+      if (ctaLabelEl) {
+        ctaLabelEl.textContent = locale === "en" ? "Explore" : "Explorer";
+      }
+
+      if (focusTab && tabs[activeIndex]) {
+        tabs[activeIndex].focus();
+      }
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const idx = Number(tab.getAttribute("data-resource-index"));
+        selectResource(idx, { scrollIntoView: true });
+      });
+
+      tab.addEventListener("keydown", (event: KeyboardEvent) => {
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          selectResource(activeIndex + 1, { focusTab: true, scrollIntoView: true });
+        } else if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          selectResource(activeIndex - 1, { focusTab: true, scrollIntoView: true });
+        } else if (event.key === "Home") {
+          event.preventDefault();
+          selectResource(0, { focusTab: true, scrollIntoView: true });
+        } else if (event.key === "End") {
+          event.preventDefault();
+          selectResource(resources.length - 1, { focusTab: true, scrollIntoView: true });
+        }
+      });
+    });
+
+    prevBtn?.addEventListener("click", () => {
+      selectResource(activeIndex - 1, { scrollIntoView: true });
+    });
+
+    nextBtn?.addEventListener("click", () => {
+      selectResource(activeIndex + 1, { scrollIntoView: true });
+    });
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    track?.addEventListener(
+      "touchstart",
+      (event: TouchEvent) => {
+        const touch = event.touches[0];
+        if (!touch) return;
+        touchStartX = touch.clientX;
+        touchStartY = touch.clientY;
+      },
+      { passive: true }
+    );
+
+    track?.addEventListener(
+      "touchend",
+      (event: TouchEvent) => {
+        const touch = event.changedTouches[0];
+        if (!touch) return;
+        const dx = touch.clientX - touchStartX;
+        const dy = touch.clientY - touchStartY;
+        if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 2) {
+          if (dx < 0) {
+            selectResource(activeIndex + 1, { scrollIntoView: true });
+          } else {
+            selectResource(activeIndex - 1, { scrollIntoView: true });
+          }
+        }
+      },
+      { passive: true }
+    );
+  });
+</script>
+
 <style>
 .site-footer {
+  --garden-bg-image: url("/assets/images/communities-bg.jpg");
+  --panel-overlap: 68px;
   background-color: #0b132b;
   color: #c5c5c5;
-  padding: 50px 20px 20px;
+  padding: 0 0 20px;
   border-top: 1px solid #1c2541;
   font-family: inherit;
+  overflow-x: clip;
 }
 
+/* --- Section COMMUNAUTÉS & RESSOURCES (légère, translucide, débordante) --- */
+.communities-section {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 46px 16px 26px;
+  margin-bottom: calc(-1 * var(--panel-overlap));
+  background-color: transparent;
+  overflow: visible;
+}
+
+.communities-backdrop {
+  position: absolute;
+  inset: 0;
+  bottom: var(--panel-overlap);
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(15, 23, 42, 0.34) 0%,
+      rgba(15, 23, 42, 0.52) 72%,
+      rgba(11, 19, 43, 0.12) 100%
+    ),
+    var(--garden-bg-image);
+  background-size: cover;
+  background-position: center;
+  filter: blur(0.6px) saturate(0.95) brightness(1.06);
+  transform: scale(1.02);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.communities-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 62%, #0b132b 100%);
+  pointer-events: none;
+}
+
+.communities-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.communities-header {
+  margin-bottom: 22px;
+}
+
+.communities-title {
+  margin: 0 0 6px;
+  font-size: clamp(1.25rem, 3.6vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px rgba(2, 6, 23, 0.45);
+}
+
+.communities-subtitle {
+  margin: 0;
+  font-size: clamp(0.86rem, 2.3vw, 1rem);
+  color: #f1f5f9;
+  text-shadow: 0 1px 10px rgba(2, 6, 23, 0.45);
+}
+
+.carousel-shell {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.carousel-arrow {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 54px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.carousel-arrow:hover {
+  background: rgba(88, 184, 12, 0.25);
+  border-color: #58B80C;
+  color: #ffffff;
+}
+
+.carousel-arrow svg {
+  width: 20px;
+  height: 20px;
+}
+
+.carousel-track {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(226, 232, 240, 0.35) transparent;
+  padding: 4px 2px 8px;
+}
+
+.resource-tile {
+  flex: 0 0 112px;
+  scroll-snap-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 8px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  color: #f1f5f9;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.resource-tile:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+.resource-tile.is-active {
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  border-color: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.22);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.resource-logo {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.resource-logo svg {
+  width: 42px;
+  height: 42px;
+  display: block;
+}
+
+.resource-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: center;
+  text-shadow: 0 1px 6px rgba(2, 6, 23, 0.5);
+}
+
+/* Carte descriptive translucide chevauchant le sommet du footer original */
+.resource-panel {
+  position: relative;
+  z-index: 5;
+  margin-top: 18px;
+  margin-bottom: calc(-1 * var(--panel-overlap));
+  width: 100%;
+  max-width: 680px;
+  padding: 20px 22px;
+  background: rgba(30, 41, 59, 0.48);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 12px;
+  box-shadow: 0 10px 26px rgba(2, 6, 23, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.resource-desc {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: #f8fafc;
+  max-width: 56ch;
+}
+
+.resource-link-line {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #e2e8f0;
+  word-break: break-word;
+}
+
+.resource-link-line a {
+  color: #bae6fd;
+  text-decoration: none;
+}
+
+.resource-link-line a:hover {
+  text-decoration: underline;
+}
+
+.resource-cta {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 22px;
+  background: #22c55e;
+  color: #052e16;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.resource-cta:hover {
+  background: #4ade80;
+  transform: translateY(-1px);
+}
+
+.cta-arrow {
+  width: 16px;
+  height: 16px;
+}
+
+/* --- Footer original G-RIEL IT Garden (préservé et décalé pour accueillir le chevauchement) --- */
 .footer-container {
+  position: relative;
+  z-index: 1;
   max-width: 800px;
   margin: 0 auto;
+  padding: calc(var(--panel-overlap) + 28px) 20px 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -307,12 +1048,49 @@ const currentYear = new Date().getFullYear();
   border-radius: 4px;
 }
 
+@media (min-width: 900px) {
+  .site-footer {
+    --panel-overlap: 76px;
+  }
+
+  .carousel-track {
+    justify-content: center;
+    overflow-x: visible;
+  }
+
+  .resource-tile {
+    flex: 1 1 0;
+    min-width: 108px;
+    max-width: 136px;
+  }
+}
+
 @media (max-width: 600px) {
   .site-footer {
-    padding: 40px 16px 20px;
+    --panel-overlap: 52px;
+  }
+
+  .communities-section {
+    padding: 34px 10px 18px;
+  }
+
+  .carousel-arrow {
+    width: 28px;
+    height: 48px;
+  }
+
+  .resource-tile {
+    flex: 0 0 98px;
+    padding: 10px 6px;
+  }
+
+  .resource-panel {
+    padding: 16px 14px;
+    border-radius: 10px;
   }
 
   .footer-container {
+    padding: calc(var(--panel-overlap) + 22px) 16px 0;
     gap: 32px;
   }
 
