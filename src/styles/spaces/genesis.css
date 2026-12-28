@@ -734,6 +734,175 @@
   font-weight: 600;
 }
 
+/* ==========================================================================
+   FONCTIONNEMENT ACTUEL — OBSIDIAN & ASTRO
+   Classes communes aux versions française et anglaise
+   ========================================================================== */
+
+.genesis-page .gn-current .gn-body {
+  max-width: 68rem;
+}
+
+.genesis-page .gn-current__intro {
+  max-width: 54rem;
+  margin-top: 1rem;
+  font-size: clamp(1rem, 1.4vw, 1.12rem);
+  line-height: 1.8;
+}
+
+/* ENVIRONNEMENTS */
+
+.genesis-page .gn-tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.25rem;
+}
+
+.genesis-page .gn-tool {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border: 1px solid var(--g-border);
+  border-radius: var(--g-radius);
+  background: linear-gradient(145deg, rgba(37, 99, 235, 0.065), var(--g-glass));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.055);
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.genesis-page .gn-tool:hover {
+  transform: translateY(-5px);
+  border-color: rgba(37, 99, 235, 0.35);
+  box-shadow: 0 25px 55px rgba(0, 0, 0, 0.09);
+}
+
+/* IDENTIFIANT VISUEL */
+
+.genesis-page .gn-tool__number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--g-border);
+  border-radius: 12px;
+  background: rgba(37, 99, 235, 0.08);
+  color: var(--g-blue);
+  font-size: 0.78rem;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+}
+
+/* TITRES ET TEXTES */
+
+.genesis-page .gn-tool h3 {
+  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.genesis-page .gn-tool p {
+  margin-top: 0.85rem;
+  font-size: 0.98rem;
+  line-height: 1.8;
+}
+
+.genesis-page .gn-tool strong {
+  color: var(--text-primary, #0f172a);
+  font-weight: 750;
+}
+
+/* DISTINCTION DES DEUX ENVIRONNEMENTS */
+
+.genesis-page .gn-tool:first-child {
+  border-top: 3px solid var(--g-green);
+}
+
+.genesis-page .gn-tool:first-child .gn-tool__number {
+  color: var(--g-green);
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.genesis-page .gn-tool:last-child {
+  border-top: 3px solid var(--g-blue);
+}
+
+/* CONCLUSION DE LA SECTION */
+
+.genesis-page .gn-current__closing {
+  margin-top: 2rem;
+  padding: 1.35rem 1.5rem;
+  border-left: 3px solid var(--g-green);
+  border-radius: 0 14px 14px 0;
+  background: rgba(16, 185, 129, 0.055);
+  color: var(--text-primary, #0f172a);
+  font-size: clamp(1rem, 1.5vw, 1.12rem);
+  font-weight: 650;
+  line-height: 1.75;
+}
+
+/* CONFIDENTIALITÉ DE L'ENVIRONNEMENT PERSONNEL */
+
+.genesis-page .gn-current__privacy {
+  margin-top: 1.15rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--g-border);
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: var(--text-secondary, #64748b);
+}
+
+/* MENTION ÉDITORIALE SUR L'UTILISATION DE L'IA */
+
+.genesis-page .gn-ai-note {
+  max-width: 68rem;
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--g-border);
+  color: var(--text-secondary, #64748b);
+  font-size: 0.78rem;
+  line-height: 1.7;
+}
+
+.genesis-page .gn-ai-note strong {
+  color: var(--text-primary, #475569);
+  font-weight: 750;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 42rem) {
+  .genesis-page .gn-tools {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 1.75rem;
+  }
+
+  .genesis-page .gn-tool {
+    padding: 1.4rem;
+  }
+
+  .genesis-page .gn-tool__number {
+    margin-bottom: 1.1rem;
+  }
+
+  .genesis-page .gn-current__closing {
+    padding: 1.1rem;
+  }
+
+  .genesis-page .gn-ai-note {
+    margin-top: 2rem;
+  }
+}
+
 /* CONCLUSION & DEVISE */
 .genesis-page .gn-end {
   margin-top: 2rem;
