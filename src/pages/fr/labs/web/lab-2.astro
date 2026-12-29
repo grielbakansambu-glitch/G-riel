@@ -1,9 +1,12 @@
 ---
-// Page migrée depuis la V1 : labs/web/lab-2.html
 import DocLayout from "../../../../layouts/DocLayout.astro";
+import LabPage from "../../../../components/LabPage.astro";
 import content from "../../../../data/pages/fr/labs/web/lab-2.html?raw";
 ---
 
 <DocLayout title={"TaskFlow — G-RIEL IT Garden"} description={"TaskFlow — G-RIEL IT Garden"} lang="fr">
-  <Fragment set:html={content} />
+  <LabPage content={content} code="LAB 01" domain="Développement Web" title="LAB 01 : TaskFlow, planifier ses tâches"
+    summary="Construire sans framework une petite application pour organiser ses activités d’étude et de travail."
+    status="En cours" date="24 sept. 2026" repo="https://github.com/grielbakansambu-glitch/TASKFLOW" />
+  <script>import "../../../../scripts/labs.js";</script>
 </DocLayout>

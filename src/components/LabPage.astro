@@ -1,0 +1,73 @@
+---
+/* Gabarit des laboratoires V2. Le sommaire, les onglets et la navigation latérale sont générés
+   depuis le contenu : <section id="…" data-nav="…" data-icon="…"> (attributs dans cet ordre). */
+interface Props {
+  content: string; lang?: "fr" | "en"; code: string; domain: string; title: string; summary: string;
+  status: string; level?: string; duration?: string; date: string; repo?: string; cover?: string;
+}
+const { content, lang = "fr", code, domain, title, summary, status, level, duration, date, repo,
+  cover = "/assets/images/labs/cover-rack.webp" } = Astro.props;
+const fr = lang === "fr";
+const nav = [...content.matchAll(/<section id="([^"]+)" data-nav="([^"]+)" data-icon="([^"]+)"/g)].map(([, id, label, icon]) => ({ id, label, icon }));
+const paths: Record<string, string> = {
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',
+  tree: '<path d="M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+  chart: '<path d="M5 20v-6M12 20V9M19 20V4"/>',
+  bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11v1h6v-1a6 6 0 0 0-3-11z"/>',
+  folder: '<path d="M3 6h6l2 2h10v11H3z"/>',
+  flask: '<path d="M9 3h6M10 3v6l-5 11h14L14 9V3"/>',
+};
+const svg = (n: string) => `<svg class="lx-ic" viewBox="0 0 24 24" aria-hidden="true">${paths[n] ?? paths.info}</svg>`;
+const back = `/${lang}/labs/`;
+const facts = [[fr ? "Domaine" : "Domain", domain], [fr ? "Niveau" : "Level", level], [fr ? "Statut" : "Status", status],
+  [fr ? "Durée" : "Duration", duration], [fr ? "Dernière mise à jour" : "Last update", date]].filter(([, v]) => v);
+---
+<div class="lx" data-lab-slug={code.toLowerCase().replace(/\s+/g, "-")} data-lab-category={domain}>
+  <aside class="lx-side">
+    <p class="lx-brand"><Fragment set:html={svg("flask")} />LABS</p>
+    <a href={back}>← {fr ? "Retour aux LABS" : "Back to LABS"}</a>
+    <nav aria-label={fr ? "Navigation du laboratoire" : "Lab navigation"}>
+      <p class="lx-current">{code}</p>
+      {nav.map((s) => <a href={`#${s.id}`}><Fragment set:html={svg(s.icon)} />{s.label}</a>)}
+    </nav>
+    <figure class="lx-quote">
+      <img src="/assets/images/labs/garden-quote.webp" alt="" />
+      <figcaption><em>{fr ? "Apprendre aujourd’hui, bâtir demain." : "Learn today, build tomorrow."}</em><small>— G-Riel IT Garden</small></figcaption>
+    </figure>
+  </aside>
+  <div class="lx-body">
+    <header class="lx-hero" style={`--cover:url('${cover}')`}>
+      <a class="lx-back" href={back}>← LABS</a>
+      <p class="lx-pill">{code} • {domain}</p>
+      <h1>{title}</h1>
+      <p>{summary}</p>
+      <ul>
+        <li class="lx-status">{status}</li>
+        {duration && <li>{duration}</li>}
+        {level && <li>{fr ? "Niveau" : "Level"} : {level}</li>}
+        <li>{fr ? "Mis à jour le" : "Updated"} {date}</li>
+      </ul>
+    </header>
+    <nav class="lx-tabs" aria-label={fr ? "Sections" : "Sections"}>
+      {nav.map((s) => <a href={`#${s.id}`}><Fragment set:html={svg(s.icon)} />{s.label}</a>)}
+    </nav>
+    <div class="lx-cols">
+      <article class="lx-content" set:html={content.replace(/<h2 data-icon="([^"]+)">/g, (_, i) => `<h2>${svg(i)}`)} />
+      <aside class="lx-aside">
+        <nav class="lx-box lx-toc" aria-label={fr ? "Sommaire" : "Contents"}>
+          <p>{fr ? "Sommaire" : "Contents"}</p>
+          <ol>{nav.map((s, i) => <li><a href={`#${s.id}`}>{i + 1}. {s.label}</a></li>)}</ol>
+        </nav>
+        <button type="button" class="lx-feedback" data-lx-feedback>{fr ? "Donner une remarque" : "Give feedback"} ›</button>
+        <p class="lx-note">{fr ? "Votre retour nous aide à améliorer la qualité de nos LABS." : "Your feedback helps us improve our LABS."}</p>
+        <div class="lx-box">
+          <p>{fr ? "Informations du Lab" : "Lab information"}</p>
+          <dl>{facts.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
+          {repo && <a href={repo} rel="noopener">{fr ? "Dépôt GitHub" : "GitHub repository"}</a>}
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>

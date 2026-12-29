@@ -15,3 +15,75 @@
 .gi-page[data-doc="lab"] .doc-container .prereq-box > h2::after {
   content: none;
 }
+
+/* ===== Laboratoires V2 (.lx) — les anciens labs n'utilisent pas ces sélecteurs ===== */
+.doc-page:has(.lx) { margin: 0; padding: 0; background: var(--color-surface-base); }
+.doc-page:has(.lx) .doc-container { max-width: none; width: 100%; margin: 0; padding: 0; }
+.doc-page .lx { --side: 16.5rem; --top: 78px; --accent: var(--color-brand-blue-light); display: grid; grid-template-columns: var(--side) minmax(0, 1fr); color: var(--color-text-primary); }
+.doc-page .lx :is(h1, h2, h3, p, ul, ol, dl, dd, figure) { margin: 0; padding: 0; border: 0; }
+.doc-page .lx :is(h2, h3)::before, .doc-page .lx h2::after { content: none; }
+.doc-page .lx a { text-decoration: none; }
+.doc-page .lx li + li { margin: 0; }
+.lx-ic { width: 1.25rem; height: 1.25rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lx-side { background: var(--color-brand-navy); }
+.lx-side { display: flex; flex-direction: column; }
+.doc-page .lx-side :is(a, p) { display: flex; align-items: center; gap: .75rem; padding: .7rem 1rem; margin: 0 1rem; border-radius: 6px; color: #fff; font-size: .92rem; }
+.doc-page .lx-side nav a.active, .doc-page .lx-side .lx-current, .doc-page .lx-side a:hover { background: #0b4a94; }
+.lx-side nav { display: grid; gap: .1rem; }
+.lx-brand, .lx-current { font-weight: 700; }
+.doc-page .lx .lx-quote { margin: 3rem 1.25rem 1.5rem; border: 1px solid #ffffff30; border-radius: 10px; overflow: hidden; background: #050d1c; color: #fff; text-align: center; }
+.doc-page .lx-quote img { width: 100%; display: block; margin: 0; border-radius: 0; }
+.lx-quote figcaption { display: grid; gap: .4rem; padding: .6rem .8rem .8rem; font-size: .9rem; }
+.doc-page .lx-hero { min-height: 17.25rem; padding: 1.8rem 3rem 1.4rem; color: #fff; background: linear-gradient(90deg, #041737 40%, #04173700 75%), var(--cover) right center / auto 100% no-repeat, #041737; }
+.doc-page .lx-hero h1 { color: #fff; font-size: clamp(1.6rem, 2.6vw, 2.15rem); line-height: 1.2; max-width: 20ch; margin: .8rem 0 .6rem; }
+.doc-page .lx-hero p { color: #fff; max-width: 35rem; }
+.doc-page .lx-hero .lx-pill { display: inline-block; background: #0b5cc4; border-radius: 99px; padding: .2rem .9rem; font-size: .88rem; font-weight: 700; }
+.doc-page .lx-hero ul { list-style: none; display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.1rem; font-size: .86rem; }
+.doc-page .lx .lx-hero li { color: #fff; padding: .25rem .8rem; border-radius: 99px; background: #ffffff1a; }
+.doc-page .lx .lx-hero .lx-status { background: #8a4b08; font-weight: 700; }
+.doc-page .lx .lx-back { display: none; color: #fff; }
+.lx-tabs { position: sticky; top: var(--top); z-index: 5; display: flex; gap: 1rem; overflow-x: auto; padding: 0 3rem; background: var(--color-surface-base); border-bottom: 1px solid var(--color-border-subtle); }
+.doc-page .lx-tabs a { display: flex; gap: .5rem; align-items: center; white-space: nowrap; padding: 1rem .6rem .8rem; border-bottom: 3px solid transparent; color: var(--color-text-secondary); font-size: .9rem; }
+.doc-page .lx-tabs a.active { color: var(--accent); border-color: var(--accent); font-weight: 700; }
+.lx-cols { display: grid; grid-template-columns: minmax(0, 1fr) 18.75rem; gap: 1.8rem; padding: 1.2rem 1.25rem 3rem 3rem; }
+.lx-content section { scroll-margin-top: 9rem; margin-bottom: 2.2rem; }
+.doc-page .lx-content h2 { display: flex; align-items: center; gap: .8rem; border-left: 5px solid var(--accent); padding-left: 1rem; margin-bottom: .7rem; font-size: 1.35rem; }
+.lx-content h2 .lx-ic { color: var(--accent); width: 1.7rem; height: 1.7rem; }
+.doc-page .lx-content :is(p, ul) { margin-bottom: .8rem; }
+.doc-page .lx-content ul { padding-left: 1.2rem; }
+.lx-panel { border: 1px solid var(--color-border-subtle); border-radius: 10px; overflow: hidden; margin: .5rem 0 1rem; background: var(--color-surface-base); }
+.lx-panel > header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .6rem 1rem; background: var(--color-surface-subtle); font-weight: 700; }
+.lx-panel button { font: inherit; font-size: .82rem; padding: .35rem .7rem; border: 1px solid var(--color-border-default); border-radius: 6px; background: var(--color-surface-base); color: inherit; cursor: pointer; }
+.doc-page .lx .lx-flow { list-style: none; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; padding: 1.5rem 1rem; text-align: center; }
+.lx-flow li { flex: 1 1 8rem; max-width: 12rem; padding: 1rem .6rem; border: 2px solid var(--accent); border-radius: 10px; font-weight: 700; }
+.lx-flow li.todo { border-style: dashed; border-color: var(--color-border-strong); color: var(--color-text-secondary); }
+.doc-page .lx pre { margin: 0; padding: 1rem; overflow-x: auto; background: #111418; color: #f1f5f9; font-size: .82rem; line-height: 1.6; border-radius: 0; }
+.lx-aside { display: flex; flex-direction: column; gap: .9rem; position: sticky; top: calc(var(--top) + 4rem); align-self: start; max-height: calc(100vh - var(--top) - 5rem); overflow-y: auto; }
+.lx-box { border: 1px solid var(--color-border-subtle); border-radius: 10px; padding: .9rem 1rem; font-size: .9rem; }
+.doc-page .lx-box > p { font-weight: 700; margin-bottom: .6rem; }
+.doc-page .lx .lx-toc ol { list-style: none; }
+.doc-page .lx-toc a { position: relative; display: block; padding: .4rem 0 .4rem 1.8rem; color: inherit; }
+.lx-toc a::before { content: ""; position: absolute; left: .25rem; top: .75rem; width: .6rem; height: .6rem; border-radius: 50%; background: var(--accent); }
+.lx-toc li:not(:last-child) a::after { content: ""; position: absolute; left: .5rem; top: 1.2rem; bottom: -.8rem; width: 2px; background: var(--accent); }
+.doc-page .lx-toc a.active { color: var(--accent); font-weight: 700; }
+.lx-toc a.active::before { box-shadow: 0 0 0 4px #0368cd40; }
+.doc-page .lx .lx-feedback { flex: none; padding: .85rem; border: 0; border-radius: 8px; background: #0b5cc4; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.doc-page .lx .lx-note { padding: .8rem 1rem; border-radius: 8px; background: #e6f0fc; font-size: .82rem; }
+.lx-box dl { display: grid; grid-template-columns: auto 1fr; gap: .3rem .8rem; margin-bottom: .6rem; font-size: .82rem; }
+.lx-dialog { width: min(96vw, 70rem); padding: 1rem; border: 0; border-radius: 10px; }
+@media (min-width: 1101px) { .lx-side { min-height: 100%; } }
+@media (max-width: 1280px) {
+  .lx-cols { grid-template-columns: minmax(0, 1fr); padding: 1.2rem 1.5rem 3rem; }
+  .lx-aside { position: static; max-height: none; }
+  .lx-toc { display: none; }
+  .lx-tabs { padding: 0 .9rem; }
+}
+@media (max-width: 900px) {
+  .doc-page .lx { grid-template-columns: minmax(0, 1fr); }
+  .lx-side { display: none; }
+  .doc-page .lx .lx-back { display: block; margin-bottom: .8rem; }
+  .doc-page .lx-hero { padding: 1.2rem 1.25rem; background: linear-gradient(#041737d9, #041737d9), var(--cover) center / cover; }
+  .lx-cols { padding: 1rem 1rem 3rem; }
+}
+main:has(.lx) { margin: 0; padding: 0; }
+.doc-page:has(.lx) .doc-container > .lx:first-child { margin: 0; }

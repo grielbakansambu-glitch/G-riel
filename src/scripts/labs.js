@@ -22,6 +22,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     initCopyButtons();
     initBackToTop();
     initImageLightbox();
+    initLabV2();
 });
 
 
@@ -221,7 +222,7 @@ function initBackToTop() {
 
     backToTopBtn.setAttribute(
         'aria-label',
-        'Retour en haut'
+        GI_EN ? 'Back to top' : 'Retour en haut'
     );
 
     backToTopBtn.className =
@@ -420,3 +421,36 @@ function downloadScript(
 /* Bouton « Donner une remarque » du contenu migré */
 window.openModal = () => openFeedback("lab");
 window.downloadScript = downloadScript;
+
+/* Laboratoires V2 (.lx) : section active, remarque, plein écran */
+function initLabV2() {
+    const root = document.querySelector('.lx');
+    if (!root) return;
+    const sections = [...root.querySelectorAll('.lx-content section[id]')];
+    const links = [...root.querySelectorAll('a[href^="#"]')];
+    let current;
+    const update = () => {
+        const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+        const active = atEnd ? sections.at(-1) : sections.filter(s => s.getBoundingClientRect().top < 180).at(-1) || sections[0];
+        if (!active || active.id === current) return;
+        current = active.id;
+        links.forEach(a => {
+            const on = a.hash === '#' + current;
+            a.classList.toggle('active', on);
+            on ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current');
+            const bar = a.closest('.lx-tabs');
+            if (on && bar) bar.scrollTo({ left: a.offsetLeft - 24, behavior: 'smooth' });
+        });
+    };
+    addEventListener('scroll', update, { passive: true });
+    update();
+    root.querySelector('[data-lx-feedback]')?.addEventListener('click', () => openFeedback('lab'));
+    root.querySelectorAll('[data-lx-zoom]').forEach(button => button.addEventListener('click', () => {
+        const dialog = Object.assign(document.createElement('dialog'), { className: 'lx-dialog' });
+        const close = Object.assign(document.createElement('button'), { textContent: GI_EN ? 'Close' : 'Fermer', onclick: () => dialog.close() });
+        dialog.append(button.closest('.lx-panel').querySelector('.lx-flow').cloneNode(true), close);
+        dialog.addEventListener('close', () => dialog.remove());
+        root.append(dialog);
+        dialog.showModal();
+    }));
+}

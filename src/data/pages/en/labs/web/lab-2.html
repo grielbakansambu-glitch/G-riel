@@ -1,34 +1,67 @@
-<div id="reading-progress"></div>
+<section id="presentation" data-nav="Overview" data-icon="info">
+  <h2 data-icon="info">1. Overview</h2>
+  <p>TaskFlow is a small web application for planning study and work tasks, built without a framework. It addresses the needs of Oracles, a student persona who has to organise classes, exercises, reading, practical work and projects.</p>
+  <p><strong>Work in progress:</strong> the HTML structure is complete, the CSS is being developed, and work on the JavaScript features has not started yet.</p>
+  <div class="lx-panel">
+    <header>Journey of a task <button type="button" data-lx-zoom>View full screen</button></header>
+    <ol class="lx-flow">
+      <li>Form<br><small>HTML in place</small></li>
+      <li>Styling<br><small>CSS in progress</small></li>
+      <li class="todo">Adding and checking<br><small>JavaScript to come</small></li>
+      <li class="todo">Saved list<br><small>to come</small></li>
+    </ol>
+  </div>
+</section>
+<section id="objectifs" data-nav="Objectives" data-icon="target">
+  <h2 data-icon="target">2. Objectives and concepts</h2>
+  <p>The first version should make it possible to:</p>
+  <ul>
+    <li>create a task with a date, a start time, an end time and an optional goal;</li>
+    <li>calculate its duration and prevent overlaps;</li>
+    <li>view, complete and delete tasks;</li>
+    <li>keep them after the page is reloaded.</li>
+  </ul>
+  <p>Concepts studied step by step: HTML, CSS, JavaScript, the DOM, events, browser storage, responsive design and debugging.</p>
+</section>
+<section id="html" data-nav="HTML structure" data-icon="tree">
+  <h2 data-icon="tree">3. HTML structure</h2>
+  <p>The page contains a header with a logo, a form inside a <code>fieldset</code>, a list area that is still empty and a footer.</p>
+  <div class="lx-panel"><header>index.html (excerpt, app interface in French)</header>
+<pre><code>&lt;label for="task-name"&gt;Nom de la tâche :&lt;/label&gt;
+&lt;input type="text" id="task-name" name="task-name" required&gt;
 
-    <div class="lab-layout">
-      <div class="lab-container">
-        <header class="lab-header">
-          <div class="lab-meta-badges">
-            <span class="badge badge-blue">Web development</span>
-            <span class="badge badge-difficulty">In preparation</span>
-          </div>
-
-          <h1>Laboratory 2: TaskFlow</h1>
-          <p>This laboratory will be available soon.</p>
-        </header>
-
-        <div class="prereq-box">
-          <h2>Content unavailable</h2>
-          <p>
-            This laboratory is currently in preparation. Come back soon to discover its content.
-          </p>
-        </div>
-
-        <nav class="lab-footer-nav">
-          <a href="/en/labs/web/lab-1" class="action-btn"
-            >← Previous lab</a>
-          <a href="/en/labs" class="action-btn">All laboratories</a>
-        </nav>
-      </div>
-
-      <aside class="lab-sidebar">
-        <h3>Laboratory 2</h3>
-        <p>TaskFlow</p>
-        <p>Status: In preparation.</p>
-      </aside>
-    </div>
+&lt;div id="task-list"&gt;
+  &lt;!-- Les tâches seront ajoutées ici par JavaScript --&gt;
+&lt;/div&gt;</code></pre></div>
+</section>
+<section id="css" data-nav="CSS" data-icon="gear">
+  <h2 data-icon="gear">4. CSS work</h2>
+  <p>The stylesheet defines the compact layout, the navigation bar, the fields and their focus state, the buttons and the list area. This work is ongoing.</p>
+  <div class="lx-panel"><header>style.css (excerpt)</header>
+<pre><code>#task-list {
+    margin-top: 15px;
+    min-height: 40px;
+    border-left: 4px solid #0047ab;
+}</code></pre></div>
+</section>
+<section id="javascript" data-nav="JavaScript" data-icon="chart">
+  <h2 data-icon="chart">5. Upcoming interactions</h2>
+  <p>For now, <code>script.js</code> only logs a loading message to the console. Adding and deleting tasks, calculating durations and saving data still have to be written.</p>
+</section>
+<section id="analyse" data-nav="Analysis" data-icon="bulb">
+  <h2 data-icon="bulb">6. Difficulties and improvements</h2>
+  <p>Points noted while reviewing the current code:</p>
+  <ul>
+    <li>the closing <code>&lt;/form&gt;</code> tag is missing;</li>
+    <li>the delete button (“Supprimer la tâche”) has the <code>submit</code> type and would submit the form;</li>
+    <li>the <code>viewport</code> meta tag needed for mobile display is missing;</li>
+    <li>removing the <code>outline</code> on focus calls for an accessibility check.</li>
+  </ul>
+</section>
+<section id="ressources" data-nav="Resources" data-icon="folder">
+  <h2 data-icon="folder">7. Resources</h2>
+  <ul>
+    <li><a href="https://github.com/grielbakansambu-glitch/TASKFLOW">TaskFlow GitHub repository (in French)</a></li>
+    <li><a href="/en/labs/web/lab-1/">Another web lab: interactive interface</a></li>
+  </ul>
+</section>

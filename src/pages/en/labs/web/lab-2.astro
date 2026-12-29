@@ -1,9 +1,12 @@
 ---
-// Version anglaise de la page V1 : labs/web/lab-2.html (contenu : src/data/pages/en, généré par scripts/i18n-extract.py)
 import DocLayout from "../../../../layouts/DocLayout.astro";
+import LabPage from "../../../../components/LabPage.astro";
 import content from "../../../../data/pages/en/labs/web/lab-2.html?raw";
 ---
 
 <DocLayout title={"TaskFlow — G-RIEL IT Garden"} description={"TaskFlow — G-RIEL IT Garden"} lang="en">
-  <Fragment set:html={content} />
+  <LabPage content={content} lang="en" code="LAB 01" domain="Web development" title="LAB 01: TaskFlow, planning your tasks"
+    summary="Building a small application, without a framework, to organise study and work activities."
+    status="In progress" date="24 Sept 2026" repo="https://github.com/grielbakansambu-glitch/TASKFLOW" />
+  <script>import "../../../../scripts/labs.js";</script>
 </DocLayout>
